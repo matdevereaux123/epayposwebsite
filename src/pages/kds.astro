@@ -28,6 +28,23 @@ import kds from "../../content/kds.json";
 >
   <section class="band band--deck kitchen">
     <div class="wrap">
+      {/*
+        The icon first, because it is what they are about to install.
+
+        Eager rather than lazy: it is the only image on the page and it is
+        above the fold on every size, so deferring it buys nothing and costs
+        a flash of empty box on a kitchen tablet's wifi. `width` and
+        `height` are on it for the same reason they are everywhere else —
+        the box is reserved before the bytes land, so the heading under it
+        does not jump.
+      */}
+      <img
+        class="kitchen__icon"
+        src={kds.icon.file}
+        alt={kds.icon.alt}
+        width={kds.icon.width}
+        height={kds.icon.height}
+      />
       <p class="mono-label">{kds.eyebrow}</p>
       <h1>{kds.heading}</h1>
       <p class="lede">{kds.lede}</p>
@@ -55,6 +72,17 @@ import kds from "../../content/kds.json";
 
 <style>
   .kitchen { padding-block: clamp(4rem, 10vw, 7rem); }
+
+  /* Shown at the size a launcher draws it, not at the size it was exported.
+     The file is 512px so it stays sharp on a high-density tablet, which is
+     the only kind of screen this page is read on. */
+  .kitchen__icon {
+    display: block;
+    width: 88px;
+    height: auto;
+    margin-block-end: 1.25rem;
+    border-radius: 20px;
+  }
   .kitchen .lede { max-width: 46ch; }
   .kitchen .actions { margin-block: 1.75rem 0.5rem; }
   .kitchen .tiny { color: var(--text-muted); font-size: 0.875rem; }

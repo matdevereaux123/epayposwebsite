@@ -3,6 +3,12 @@
   "eyebrow": "Kitchen display",
   "heading": "Put the kitchen screen on your tablet",
   "lede": "Orders land the moment a server sends them. Works on any Android tablet from the last few years — you do not need to buy hardware from us.",
+  "icon": {
+    "file": "/img/apps/epay-kitchen-icon.webp",
+    "width": 512,
+    "height": 512,
+    "alt": "The EPAY Kitchen app icon: a white chef's hat with the EPAY mark on it, on navy"
+  },
   "download_label": "Download for Android",
   "file": "/downloads/EPAY-Kitchen.apk",
   "requirements": "Android 7.0 or newer · about 1 MB · free with your EPAY account",
@@ -25,5 +31,6 @@
   "_needs_from_matt": [
     "Should this page be linked from the main nav, or only reachable from the back office QR?",
     "Once there is a signed release build, this file should be the signed one — the current APK is debug-signed."
-  ]
+  ],
+  "_note_on_the_icon": "The app icon shown above the download button. It is generated, not drawn by hand: android/tools/kds-icon.py in the POS repo composites the real EPAY mark onto the hat and writes the launcher PNGs. This WebP is the squircle tile a tablet actually draws, exported from the same script, so the picture on this page and the icon somebody ends up with on their home screen cannot drift apart. Re-export it if that script changes."
 }
