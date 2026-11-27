@@ -1,0 +1,100 @@
+---
+/**
+ * The kitchen display download.
+ *
+ * This is a utility page, not a sales page. The person reading it is holding
+ * a tablet in a kitchen, has scanned a QR code off their back office, and
+ * wants to be finished. So: the button first, the three things that will
+ * happen next, and nothing else competing for the tap.
+ *
+ * `noLeadMagnets` for the same reason the application page sets it — a row
+ * of free downloads under someone who is mid-install is an invitation to
+ * leave before they are done.
+ *
+ * Indexed rather than hidden: "epay kitchen display download" is a thing a
+ * restaurant will search for at 9pm when the screen has been replaced, and
+ * the file is no use to anyone without a setup code from their own account.
+ *
+ * Every word on the page comes from content/kitchen.json.
+ */
+import Base from "../layouts/Base.astro";
+import kds from "../../content/kds.json";
+---
+
+<Base
+  noLeadMagnets
+  title="Download EPAY Kitchen Display for Android | EPAY POS"
+  description="Install the EPAY kitchen display on any Android tablet. Free, takes a minute, and pairs to your tills with the setup code from your back office."
+>
+  <section class="band band--deck kitchen">
+    <div class="wrap">
+      <p class="mono-label">{kds.eyebrow}</p>
+      <h1>{kds.heading}</h1>
+      <p class="lede">{kds.lede}</p>
+
+      <div class="actions">
+        <a class="btn btn--primary" href={kds.file} download>{kds.download_label}</a>
+      </div>
+      <p class="tiny">{kds.requirements}</p>
+
+      <ol class="steps">
+        {
+          kds.steps.map((step) => (
+            <li>
+              <strong>{step.title}</strong>
+              {step.body}
+            </li>
+          ))
+        }
+      </ol>
+
+      <p class="tiny">{kds.no_code_yet}</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .kitchen { padding-block: clamp(4rem, 10vw, 7rem); }
+  .kitchen .lede { max-width: 46ch; }
+  .kitchen .actions { margin-block: 1.75rem 0.5rem; }
+  .kitchen .tiny { color: var(--text-muted); font-size: 0.875rem; }
+
+  .steps {
+    margin-block: 2.5rem 1.5rem;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+    display: grid;
+    gap: 1.25rem;
+    max-width: 58ch;
+  }
+
+  .steps li {
+    counter-increment: step;
+    position: relative;
+    padding-inline-start: 2.75rem;
+    line-height: 1.55;
+  }
+
+  /* The number in a filled circle, so the three steps read as a sequence
+     rather than three paragraphs that happen to be near each other.
+     `inset-inline-start` rather than `left`, so the numbers stay on the
+     reading side if this is ever mirrored. */
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0.1em;
+    width: 1.85rem;
+    height: 1.85rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 0.95rem;
+    font-weight: 700;
+    background: var(--accent-deep);
+    color: var(--canvas);
+  }
+
+  .steps strong { display: block; }
+</style>

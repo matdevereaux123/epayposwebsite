@@ -1,0 +1,29 @@
+{
+  "_instructions": "The kitchen display download page (/kds). This is the page the back office QR code points at — a merchant scans it from their tablet while setting a kitchen screen up, so the copy is instructions, not selling. Keep the three steps as three steps; the Android install warning is step two on purpose, because that warning is the moment people give up.",
+  "eyebrow": "Kitchen display",
+  "heading": "Put the kitchen screen on your tablet",
+  "lede": "Orders land the moment a server sends them. Works on any Android tablet from the last few years — you do not need to buy hardware from us.",
+  "download_label": "Download for Android",
+  "file": "/downloads/EPAY-Kitchen.apk",
+  "requirements": "Android 7.0 or newer · about 1 MB · free with your EPAY account",
+  "steps": [
+    {
+      "title": "Tap Download.",
+      "body": "Your tablet saves the file. Open it from the notification, or find it in Files under Downloads."
+    },
+    {
+      "title": "Android will ask whether to allow the install. Allow it.",
+      "body": "It asks this about anything that did not come from the Play Store. That is expected here, and you only answer it once."
+    },
+    {
+      "title": "Open EPAY Kitchen and type your setup code.",
+      "body": "The six digits are in your back office, beside the kitchen screen you added. The screen stays paired after that — it comes back on its own after a power cut."
+    }
+  ],
+  "no_code_yet": "No setup code yet? Add a kitchen screen in your back office under Settings, then Stations. The code appears beside it.",
+  "_note_on_the_file": "content/kitchen.json names the APK; the file itself is committed at public/downloads/. Replacing the app means replacing that file and nothing here, so long as the name does not change. If the name has to change, change it in both places — the back office QR points at the PAGE, not the file, so it keeps working either way.",
+  "_needs_from_matt": [
+    "Should this page be linked from the main nav, or only reachable from the back office QR?",
+    "Once there is a signed release build, this file should be the signed one — the current APK is debug-signed."
+  ]
+}
