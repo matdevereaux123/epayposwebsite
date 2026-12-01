@@ -22,12 +22,12 @@
     },
     {
       "title": "Stand it where the queue starts.",
-      "body": "It takes orders on its own from then on. Nobody signs in, and it comes back by itself after a power cut."
+      "body": "It takes orders on its own from then on. Nobody signs in, and it comes back by itself after a power cut. To get out of it later, tap the pencil, type a manager PIN, and the way to the home screen is at the foot of that screen."
     }
   ],
   "no_code_yet": "No setup code yet? A kiosk is added to your account by EPAY rather than from the portal, because it ships as hardware. Ask your rep and we will get it moving.",
   "_note_on_the_file": "content/kiosk.json names the APK; the file itself is committed at public/downloads/. Replacing the app means replacing that file and nothing here, so long as the name does not change. The back office points at the PAGE and not the file, so it keeps working either way.",
-  "_note_on_the_build": "versionCode 2, 30 November 2026, release-signed with EPAY's own key (CN=EPAY POS) and package net.epaypos.register.kiosk. It installs beside the register and the kitchen app rather than replacing either. Portrait and locked there, because every kiosk machine EPAY sells is portrait and a tablet that rotates under a stranger mid-order is a layout changing under their hands. It carries no update channel: a kiosk on a test bench quietly updating itself mid-test is the opposite of useful. Give it one before any of these go out to a merchant. versionCode 1 was the landscape-following build and was behind this link for about twenty minutes; 2 replaces it rather than reusing the number.",
+  "_note_on_the_build": "versionCode 3, 30 November 2026, release-signed with EPAY's own key (CN=EPAY POS) and package net.epaypos.register.kiosk. It installs beside the register and the kitchen app rather than replacing either. Portrait and locked there, because every kiosk machine EPAY sells is portrait. There is one way out, at the foot of the editor behind the manager PIN the pencil already asks for. It carries no update channel: a kiosk on a test bench quietly updating itself mid-test is the opposite of useful. Give it one before any of these go out to a merchant. 1 was the landscape-following build and 2 had no way out; each number moves rather than being reused, because Android compares versionCode and nothing else.",
   "_needs_from_matt": [
     "An icon. It borrows the register's for now, so a tablet with both installed shows two identical tiles and only the names differ. android/tools/kds-icon.py is the script that drew the kitchen one.",
     "Whether this page should be linked from the main nav, or only reachable from the back office."
