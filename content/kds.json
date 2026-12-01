@@ -33,5 +33,11 @@
     "Should this page be linked from the main nav, or only reachable from the back office QR?",
     "Settled 30 November 2026: the published APK is the release-signed one now (versionCode 20, CN=EPAY POS). See _note_on_the_package_change for what that cost."
   ],
-  "_note_on_the_icon": "The app icon shown above the download button. It is generated, not drawn by hand: android/tools/kds-icon.py in the POS repo composites the real EPAY mark onto the hat and writes the launcher PNGs. This WebP is the squircle tile a tablet actually draws, exported from the same script, so the picture on this page and the icon somebody ends up with on their home screen cannot drift apart. Re-export it if that script changes."
+  "_note_on_the_icon": "The app icon shown above the download button. It is generated, not drawn by hand: android/tools/kds-icon.py in the POS repo composites the real EPAY mark onto the hat and writes the launcher PNGs. This WebP is the squircle tile a tablet actually draws, exported from the same script, so the picture on this page and the icon somebody ends up with on their home screen cannot drift apart. Re-export it if that script changes.",
+  "_temporary_kiosk": {
+    "_why": "TEMPORARY, 30 November 2026. Matthew asked for a download on this page so he can put the self-service kiosk on a tablet he already owns, before a pedestal is bought. It is on /kds rather than a page of its own because a kiosk is not a thing a merchant downloads — a real one arrives on an SK700 with the software already on it — and a public page inviting anybody to install a kiosk is a page we would have to explain. DELETE THIS BLOCK, the markup it feeds, and the `kiosk` flavour in the POS repo together. A download link to a flavour nobody builds any more is worse than no link.",
+    "label": "Download the kiosk (test build)",
+    "file": "/downloads/EPAY-Kiosk.apk",
+    "note": "Temporary test build · versionCode 1 · about 770 KB · installs beside the kitchen app, it does not replace it."
+  }
 }

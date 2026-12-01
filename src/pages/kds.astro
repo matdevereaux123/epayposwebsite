@@ -54,6 +54,24 @@ import kds from "../../content/kds.json";
       </div>
       <p class="tiny">{kds.requirements}</p>
 
+      {/*
+        TEMPORARY. A second download, for testing the self-service kiosk on
+        an ordinary tablet before a pedestal is bought.
+
+        Quiet and secondary on purpose: the person this page is written for
+        is a cook halfway through installing a kitchen screen, and the one
+        thing that must not happen is them tapping the wrong button. So it
+        is below the fold of the decision, visually a link rather than a
+        button, and it says what it is in its own label.
+
+        Delete this block, `_temporary_kiosk` in content/kds.json, and the
+        `kiosk` flavour in the POS repo together.
+      */}
+      <p class="kiosk-temp">
+        <a href={kds._temporary_kiosk.file} download>{kds._temporary_kiosk.label}</a>
+        <span class="tiny">{kds._temporary_kiosk.note}</span>
+      </p>
+
       <ol class="steps">
         {
           kds.steps.map((step) => (
@@ -86,6 +104,19 @@ import kds from "../../content/kds.json";
   .kitchen .lede { max-width: 46ch; }
   .kitchen .actions { margin-block: 1.75rem 0.5rem; }
   .kitchen .tiny { color: var(--text-muted); font-size: 0.875rem; }
+
+  /* TEMPORARY, with the markup above. Deliberately not a `.btn`: a second
+     primary button on a page whose whole job is one tap is how somebody
+     installs the wrong app. */
+  .kiosk-temp {
+    margin-block: 1.75rem 0;
+    padding-block-start: 1.25rem;
+    border-block-start: 1px dashed var(--rule, #d8e8f2);
+    display: grid;
+    gap: 0.35rem;
+    max-width: 46ch;
+  }
+  .kiosk-temp a { font-weight: 600; }
 
   .steps {
     margin-block: 2.5rem 1.5rem;
