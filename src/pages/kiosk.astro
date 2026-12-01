@@ -1,0 +1,106 @@
+---
+/**
+ * The self-service kiosk download.
+ *
+ * The same shape as /kds and for the same reason: a utility page, not a
+ * sales page. Whoever reads it is standing at a tablet they are trying to
+ * finish setting up. So: the button first, the four things that happen
+ * next, and nothing else competing for the tap.
+ *
+ * ## Reached by typing, not by scanning
+ *
+ * The kitchen page has a QR in the back office beside it, because a cook
+ * holds a tablet and whoever read the code is at a computer across the
+ * room. A kiosk is a tablet bolted into a frame: its camera faces the
+ * customer, or is covered, or cannot be aimed at a monitor. So the back
+ * office shows this address as text and somebody types it into the kiosk's
+ * own browser - which is why the address is short and has no path on it.
+ *
+ * `noLeadMagnets` for the same reason the kitchen page sets it: a row of
+ * free downloads under somebody mid-install is an invitation to leave
+ * before they are done.
+ *
+ * Every word on the page comes from content/kiosk.json.
+ */
+import Base from "../layouts/Base.astro";
+import kiosk from "../../content/kiosk.json";
+---
+
+<Base
+  noLeadMagnets
+  title="Download EPAY Kiosk for Android | EPAY POS"
+  description="Install the EPAY self-service kiosk on any Android tablet. Customers order and pay themselves, straight into your till and your kitchen."
+>
+  <section class="band band--deck kiosk">
+    <div class="wrap">
+      <p class="mono-label">{kiosk.eyebrow}</p>
+      <h1>{kiosk.heading}</h1>
+      <p class="lede">{kiosk.lede}</p>
+
+      <div class="actions">
+        <a class="btn btn--primary" href={kiosk.file} download>{kiosk.download_label}</a>
+      </div>
+      <p class="tiny">{kiosk.requirements}</p>
+
+      <ol class="steps">
+        {
+          kiosk.steps.map((step) => (
+            <li>
+              <strong>{step.title}</strong>
+              {step.body}
+            </li>
+          ))
+        }
+      </ol>
+
+      <p class="tiny">{kiosk.no_code_yet}</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .kiosk { padding-block: clamp(4rem, 10vw, 7rem); }
+  .kiosk .lede { max-width: 46ch; }
+  .kiosk .actions { margin-block: 1.75rem 0.5rem; }
+  .kiosk .tiny { color: var(--text-muted); font-size: 0.875rem; }
+
+  /* The same numbered sequence the kitchen page uses. Four steps here
+     rather than three: a kiosk has nowhere to stand until somebody puts it
+     somewhere, and that is the step people forget. */
+  .steps {
+    margin-block: 2.5rem 1.5rem;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+    display: grid;
+    gap: 1.25rem;
+    max-width: 58ch;
+  }
+
+  .steps li {
+    counter-increment: step;
+    position: relative;
+    padding-inline-start: 2.75rem;
+    line-height: 1.55;
+  }
+
+  /* `inset-inline-start` rather than `left`, so the numbers stay on the
+     reading side if this is ever mirrored. */
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0.1em;
+    width: 1.85rem;
+    height: 1.85rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 0.95rem;
+    font-weight: 700;
+    background: var(--accent-deep);
+    color: var(--canvas);
+  }
+
+  .steps strong { display: block; }
+</style>

@@ -1,0 +1,35 @@
+{
+  "_instructions": "The self-service kiosk download page (/kiosk). Written for whoever is standing at the kiosk setting it up - usually the owner or a manager, not a customer. The copy is instructions, not selling. Keep the four steps as four steps; the Android install warning is step two on purpose, because that warning is the moment people give up.",
+  "_why_no_qr": "The kitchen page is reached by scanning a QR off the back office, because a cook holds a tablet and whoever read the code is at a computer across the room. A kiosk is a tablet bolted into a frame: its camera faces the customer, or is covered, or cannot be aimed at a monitor. So the back office shows this address as text and somebody types it into the kiosk browser. Matthew's call, 30 November 2026. If a QR is ever added here it should be as well as the address and not instead of it.",
+  "eyebrow": "Self-service kiosk",
+  "heading": "Put the kiosk on your screen",
+  "lede": "Customers order and pay themselves, straight into the same till and the same kitchen. Works on any Android tablet from the last few years.",
+  "download_label": "Download for Android",
+  "file": "/downloads/EPAY-Kiosk.apk",
+  "requirements": "Android 7.0 or newer · about 770 KB · free with your EPAY account",
+  "steps": [
+    {
+      "title": "Tap Download.",
+      "body": "The tablet saves the file. Open it from the notification, or find it in Files under Downloads."
+    },
+    {
+      "title": "Android will ask whether to allow the install. Allow it.",
+      "body": "It asks this about anything that did not come from the Play Store. That is expected here, and you only answer it once."
+    },
+    {
+      "title": "Open EPAY Kiosk and type your setup code.",
+      "body": "The six digits are in your back office, beside the kiosk you added. The code works once and lasts fifteen minutes - if it runs out, press the button again."
+    },
+    {
+      "title": "Stand it where the queue starts.",
+      "body": "It takes orders on its own from then on. Nobody signs in, and it comes back by itself after a power cut."
+    }
+  ],
+  "no_code_yet": "No setup code yet? A kiosk is added to your account by EPAY rather than from the portal, because it ships as hardware. Ask your rep and we will get it moving.",
+  "_note_on_the_file": "content/kiosk.json names the APK; the file itself is committed at public/downloads/. Replacing the app means replacing that file and nothing here, so long as the name does not change. The back office points at the PAGE and not the file, so it keeps working either way.",
+  "_note_on_the_build": "versionCode 1, 30 November 2026, release-signed with EPAY's own key (CN=EPAY POS) and package net.epaypos.register.kiosk. It installs beside the register and the kitchen app rather than replacing either. It carries no update channel: a kiosk on a test bench quietly updating itself mid-test is the opposite of useful. Give it one before any of these go out to a merchant.",
+  "_needs_from_matt": [
+    "An icon. It borrows the register's for now, so a tablet with both installed shows two identical tiles and only the names differ. android/tools/kds-icon.py is the script that drew the kitchen one.",
+    "Whether this page should be linked from the main nav, or only reachable from the back office."
+  ]
+}
