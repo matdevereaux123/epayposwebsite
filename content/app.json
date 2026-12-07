@@ -1,0 +1,47 @@
+{
+  "_instructions": "The app hub at /app — one page carrying every EPAY Android app so a field install needs one address, not three. Add an app by adding an entry to `apps`. A `file` of null means we have not published that APK yet: the page says so and shows no button rather than offering a dead link. Size, date and version are NOT written here — the page reads them off the real files at build time, so they cannot go stale or disagree with what downloads. Do not add them.",
+  "eyebrow": "EPAY apps",
+  "heading": "Every EPAY app, in one place",
+  "lede": "Download straight to any Android tablet or terminal. Each one pairs to your account with a setup code from your back office, and keeps itself up to date after that.",
+  "title": "Download EPAY apps for Android | EPAY POS",
+  "description": "Download the EPAY kitchen display, kiosk and register apps for Android. Free with your EPAY account, installs in a minute, pairs with a setup code.",
+  "updates_heading": "You only download once",
+  "updates_body": "Every EPAY app checks for new software on its own and updates in the background — a kitchen screen does it within seconds and restarts itself; a register and a kiosk pick it up the next time they are opened. So the download below is always current, and nobody needs to reinstall anything to get a fix.",
+  "apps": [
+    {
+      "name": "EPAY Kitchen",
+      "what": "The kitchen display. Orders land the moment a server sends them, on any Android tablet.",
+      "for": "Kitchen screens, expo, bar",
+      "channel": "kds",
+      "file": "/downloads/EPAY-Kitchen.apk",
+      "guide": "/kds",
+      "icon": {
+        "file": "/img/apps/epay-kitchen-icon.webp",
+        "alt": "The EPAY Kitchen app icon: a white chef's hat with the EPAY mark on it, on navy"
+      }
+    },
+    {
+      "name": "EPAY Kiosk",
+      "what": "Self-order at the counter. Portrait, locked down, takes the card itself.",
+      "for": "Lobby and counter kiosks",
+      "channel": "kiosk",
+      "file": "/downloads/EPAY-Kiosk.apk",
+      "guide": "/kiosk",
+      "icon": null,
+      "_note_on_the_icon": "No icon of its own yet — it borrows the register launcher icon on a device, so there is nothing distinct to show here. content/kiosk.json records the same gap. Give it one and add it here."
+    },
+    {
+      "name": "EPAY Register",
+      "what": "The till itself — tables, checks, tips, cash discount. The full station, a mini, a handheld or a smart terminal all run this.",
+      "for": "Stations, handhelds, smart terminals",
+      "channel": "register",
+      "file": null,
+      "not_yet": "On EPAY hardware already. Ask us for the installer for a tablet of your own — on a PAX handheld or smart terminal it is pushed to the unit rather than downloaded.",
+      "guide": null,
+      "icon": null
+    }
+  ],
+  "requirements": "Android 7.0 or newer · free with your EPAY account",
+  "install_note": "Android asks whether to allow an install from outside the Play Store. That is expected, and you answer it once.",
+  "no_code_yet": "No setup code yet? Add the station in your back office under Settings, then Stations. The code appears beside it."
+}

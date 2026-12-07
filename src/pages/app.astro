@@ -1,0 +1,315 @@
+---
+/**
+ * The app hub — every EPAY Android app at one address.
+ *
+ *   Matthew, 6 December 2026: *"we also need a place where we can upload all
+ *   of our apps to the web link. i think we should call it epaypos.net/app
+ *   and it carries all of our software apps ready for download on any
+ *   android device and when we release new updates it auto sends them to the
+ *   web link to be updated so if someone used the download link they get the
+ *   most updated one"*.
+ *
+ * `/kds` and `/kiosk` already existed, one app each, written for somebody
+ * mid-install with a tablet in their hands. Those stay exactly as they are
+ * and this does not replace them: it is the address you give somebody who
+ * needs *an* EPAY app and does not yet know which, and the one address that
+ * stays right when a fourth app exists.
+ *
+ * ## Nothing on this page is typed in, and that is the whole point
+ *
+ * The request was that a release reach this page on its own. The way it does
+ * is that there is nothing here to update:
+ *
+ * - **Size and date** are read off the real `.apk` in `public/downloads` at
+ *   build time. The page cannot claim 330 KB while a 788 KB file downloads.
+ *   `content/kds.json` carries "about 330 KB" in a sentence somebody typed,
+ *   which is exactly the thing that goes quietly wrong.
+ * - **The software version** is read out of `public/shell/<channel>/
+ *   manifest.json` — the same file the installed apps read to update
+ *   themselves. So the version shown here is the version a device will be
+ *   running a minute after it installs, by construction rather than by
+ *   somebody remembering.
+ *
+ * Both are read at build time, and the site rebuilds on every push. A
+ * release is a push to this repository, so a release updates this page.
+ *
+ * ## What a download does *not* need to be current for
+ *
+ * An APK is the Android shell; the software inside it arrives over the
+ * channel and updates itself. So an APK from a fortnight ago installs and is
+ * current within seconds of first launch — `updates_body` in the JSON says
+ * so on the page, because "do I have the latest version" is the question
+ * everybody asks and the honest answer is "it does not matter".
+ *
+ * A new APK is only needed when the shell itself changes, which is rare and
+ * is a Gradle build rather than a release.
+ *
+ * Every word comes from content/app.json.
+ */
+import { readFileSync, statSync } from "node:fs";
+import { resolve } from "node:path";
+
+import Base from "../layouts/Base.astro";
+import app from "../../content/app.json";
+
+/**
+ * Where `public/` is, from the working directory rather than from this file.
+ *
+ * `new URL("../../public", import.meta.url)` was the obvious way to write
+ * this and it is wrong. A page is compiled before it runs, so during a build
+ * `import.meta.url` is a chunk under `dist/`, two levels above which is not
+ * the repository — every read failed, every `catch` returned null, and the
+ * page shipped with three blank lines where the sizes should have been. It
+ * looked like a styling bug.
+ *
+ * Astro runs from the project root, so this is right in `dev` and in
+ * `build`. And it is checked rather than assumed: a path mistake fails the
+ * build with a sentence, instead of quietly producing a page that says
+ * nothing. The per-file catches below stay soft, because one missing
+ * installer is a content mistake and should not stop a deploy.
+ */
+const PUBLIC = resolve("public");
+try {
+  statSync(`${PUBLIC}/downloads`);
+} catch {
+  throw new Error(
+    `/app cannot find ${PUBLIC}/downloads. The sizes and versions on that ` +
+      `page are read off the real files, so a wrong path here is a page of ` +
+      `blanks rather than an error. Check the working directory.`,
+  );
+}
+
+/** Kilobytes, as a person reads them. Null where there is no file. */
+function sizeOf(file: string | null): string | null {
+  if (file === null) return null;
+  try {
+    const bytes = statSync(`${PUBLIC}${file}`).size;
+    return bytes >= 1_000_000
+      ? `${(bytes / 1_048_576).toFixed(1)} MB`
+      : `${Math.round(bytes / 1024)} KB`;
+  } catch {
+    /* A missing file is a content mistake, not a reason for the build to
+       fall over at two in the morning. The entry renders without a size. */
+    return null;
+  }
+}
+
+/** The day the installer was built, which is what "how old is this" means. */
+function dateOf(file: string | null): string | null {
+  if (file === null) return null;
+  try {
+    return statSync(`${PUBLIC}${file}`).mtime.toLocaleDateString("en-US", {
+      month: "long",
+      day: "numeric",
+      year: "numeric",
+    });
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * The software version on this app's channel.
+ *
+ * The same manifest the installed app reads, so this is not a second record
+ * of the version — it is the record, read from here as well.
+ */
+function versionOn(channel: string): string | null {
+  try {
+    const raw: unknown = JSON.parse(
+      readFileSync(`${PUBLIC}/shell/${channel}/manifest.json`, "utf8"),
+    );
+    if (typeof raw !== "object" || raw === null) return null;
+    const version = (raw as Record<string, unknown>)["version"];
+    return typeof version === "string" && version !== "" ? version : null;
+  } catch {
+    return null;
+  }
+}
+
+const apps = app.apps.map((one) => ({
+  ...one,
+  size: sizeOf(one.file),
+  built: dateOf(one.file),
+  version: versionOn(one.channel),
+}));
+---
+
+<Base noLeadMagnets title={app.title} description={app.description}>
+  <section class="band band--deck hub">
+    <div class="wrap">
+      <p class="mono-label">{app.eyebrow}</p>
+      <h1>{app.heading}</h1>
+      <p class="lede">{app.lede}</p>
+
+      <ul class="apps">
+        {
+          apps.map((one) => (
+            <li class="app">
+              {one.icon !== null && (
+                <img
+                  class="app__icon"
+                  src={one.icon.file}
+                  alt={one.icon.alt}
+                  width="512"
+                  height="512"
+                  loading="lazy"
+                />
+              )}
+              <div class="app__body">
+                <h2>{one.name}</h2>
+                <p class="app__for">{one.for}</p>
+                <p>{one.what}</p>
+
+                {one.file !== null ? (
+                  <>
+                    <div class="actions">
+                      <a class="btn btn--primary" href={one.file} download>
+                        Download for Android
+                      </a>
+                      {one.guide !== null && (
+                        <a class="btn btn--ghost" href={one.guide}>
+                          How to install it
+                        </a>
+                      )}
+                    </div>
+                    {/*
+                      Read off the file and off the channel, never typed. See
+                      the note at the top: a size in prose is the thing that
+                      goes quietly wrong, and a version in prose is worse,
+                      because the app will have moved past it by the time
+                      anybody reads the page.
+                    */}
+                    <p class="tiny">
+                      {[
+                        one.size,
+                        one.built === null ? null : `installer built ${one.built}`,
+                        one.version === null ? null : `software ${one.version}`,
+                      ]
+                        .filter((bit) => bit !== null)
+                        .join(" · ")}
+                    </p>
+                  </>
+                ) : (
+                  <p class="tiny">{one.not_yet}</p>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="note">
+        <h2>{app.updates_heading}</h2>
+        <p>{app.updates_body}</p>
+      </div>
+
+      <p class="tiny">{app.requirements}</p>
+      <p class="tiny">{app.install_note}</p>
+      <p class="tiny">{app.no_code_yet}</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hub {
+    padding-block: clamp(4rem, 10vw, 7rem);
+  }
+  .hub .lede {
+    max-width: 52ch;
+  }
+
+  .apps {
+    margin-block: 2.5rem;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  /*
+   * One row per app, icon beside the words.
+   *
+   * A grid rather than three cards across, because the list is read top to
+   * bottom by somebody looking for one name — and because a fourth app
+   * should lengthen the page rather than reflow it into a shape nobody
+   * chose.
+   */
+  .app {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.25rem;
+    align-items: start;
+    padding: 1.5rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    background: var(--canvas);
+  }
+
+  /* No icon is a column that collapses, not an empty gap. */
+  .app:has(.app__body:only-child) {
+    grid-template-columns: 1fr;
+  }
+
+  .app__icon {
+    width: 72px;
+    height: auto;
+    border-radius: 16px;
+  }
+
+  .app__body h2 {
+    margin-block: 0 0.25rem;
+    font-size: 1.25rem;
+  }
+
+  .app__for {
+    margin-block: 0 0.5rem;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .app__body p {
+    margin-block: 0 0.75rem;
+    max-width: 52ch;
+    line-height: 1.55;
+  }
+
+  .app .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-block: 1rem 0.5rem;
+  }
+
+  .tiny {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+  }
+
+  .note {
+    margin-block: 2.5rem 1.5rem;
+    padding: 1.5rem;
+    border-inline-start: 3px solid var(--accent-deep);
+    background: var(--surface);
+  }
+  .note h2 {
+    margin-block: 0 0.5rem;
+    font-size: 1.1rem;
+  }
+  .note p {
+    margin: 0;
+    max-width: 58ch;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 40rem) {
+    .app {
+      grid-template-columns: 1fr;
+    }
+    .app__icon {
+      width: 56px;
+    }
+  }
+</style>
