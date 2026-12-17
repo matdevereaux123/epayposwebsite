@@ -1,9 +1,9 @@
 {
-  "version": "EP0.2.16.23",
-  "revision": "0215307e",
-  "sha256": "026efd7000e0b15371efed68909a5c8fa5a6e3ad961d4755c4d24f6f42eeccdd",
-  "bytes": 2305402,
+  "version": "EP0.2.16.24",
+  "revision": "d666af34",
+  "sha256": "45c9d7bc2273d9efda975557757faa6afb533e0cdf5810ff67be77100fd298a0",
+  "bytes": 2305537,
   "url": "https://epaypos.net/shell/register/index.html",
   "force": false,
-  "signature": "ckB+npa5rEiVXdSZELggznjUoMt7yjeUdsBEFs/HFXh0Jc687MzXLLY+86LqebblPKEEJr6LhYw+2zU/W76rTd8isKwJOykRnnbXIAOezSeA4nAGHHKlBsu4zyDUOJUwEX9aRavIiE7ZDJuqyelnQCsOYgX35VuBXnUK+7eLrVdrWRgyRmPdcSu0mmFjkHW6NlzfF100JaCBla0/+SB1yaWgoxdOhMB1JtdWRQWNQSNLk438gu7X2MZpGMFaeGA8pit05/m/OrAphbuP9dcaN64Sd48WdXHXSv3bwzrYhjRqedT+uBPkGI7x+Col688KZkgslCithtmXhT90OT7n62ERGYiXriGUH/spXb4Szw91YXiMCAuOLagDs5p53RvoS8otHPm9rmAQ6Tw9fPcMm0pxMtadb8I2yDWZIcPBlt4nExEDAEr7MFocZfptTYlTKPkFx6efLNpzv82MQ0Ys3UaoaKzctT/Trhh49Y2rv+XAVpAC1n0Pnt6/bnoZruUM"
+  "signature": "GWRtNfwTQ8Imksvbf5mF3Ow4U5FFS2/NhiThkOi9a8oe7g1nQqQdTLeV9yE6yy3rdg/fHYnqF3+zapQSL8m/BGo/jHZRYFBhvIQLIrw0WXzCZao4Iwop4mm9cdRuI/T7ACD+Vxscoz0avDxwKmdtNrc2ZeSZXa9Ne5eQvwAEwvcvJzF2TKaghw9jYf3O6PafsWPR4L8gDAGwlhyZ8pDK2HsdxN0XocdoyPW5TLOqU0Q3elhVe5GsdplVooWcaWbZ6dEjijPDjjs/h3A6TEEv7c9gchgYICqfu8yZxRsUw7QZPJlaW/0zNBF3Z08ql2rnsC76fmY2urs3Cvl+NbFVBtcFmd4eUHijLoCSd0OxhnccGTi63leSqB5v0CKm0/C+5pseM0zc16vxkLUpb1djYntiATA3Y6WE0SkgcaoREnm4HI0td4Jg/ceOAxj7OhyKQthEPDSBVsBwpKPsaCVUBfsO9r38ARFAva7ztkKnCDGwEBi/TIxtAVBfCJapOzkv"
 }
