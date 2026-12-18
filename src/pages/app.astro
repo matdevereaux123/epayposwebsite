@@ -1,6 +1,14 @@
 ---
 /**
- * The app hub — every EPAY Android app at one address.
+ * The app hub — every EPAY app at one address.
+ *
+ *   Matthew, 18 December 2026: *"any apps like KDS, Kiosk, Ipad app, back
+ *   office app coming soon can we put it all on one page in the website for
+ *   app downloads and then we need to make a seperate page for each in case
+ *   the back office portal needs to reference one to download a app and set
+ *   it up"*. So every card links to that app's own page — /kds, /kiosk, or
+ *   /app/<slug> from `app/[app].astro` — and the ones not out yet say so with
+ *   a tag rather than a button.
  *
  *   Matthew, 6 December 2026: *"we also need a place where we can upload all
  *   of our apps to the web link. i think we should call it epaypos.net/app
@@ -157,7 +165,10 @@ const apps = app.apps.map((one) => ({
                 />
               )}
               <div class="app__body">
-                <h2>{one.name}</h2>
+                <h2>
+                  {one.name}
+                  {one.status === "coming_soon" && <span class="soon">Coming soon</span>}
+                </h2>
                 <p class="app__for">{one.for}</p>
                 <p>{one.what}</p>
 
@@ -191,7 +202,16 @@ const apps = app.apps.map((one) => ({
                     </p>
                   </>
                 ) : (
-                  <p class="tiny">{one.not_yet}</p>
+                  <>
+                    <p class="tiny">{one.not_yet}</p>
+                    {one.guide !== null && (
+                      <div class="actions">
+                        <a class="btn btn--ghost" href={one.guide}>
+                          {one.status === "coming_soon" ? "What is coming" : "How to set it up"}
+                        </a>
+                      </div>
+                    )}
+                  </>
                 )}
               </div>
             </li>
@@ -260,6 +280,23 @@ const apps = app.apps.map((one) => ({
   .app__body h2 {
     margin-block: 0 0.25rem;
     font-size: 1.25rem;
+  }
+
+  /* Said in words on a tag rather than by greying the card out: a card that
+     looks disabled reads as broken, and this one is simply early. */
+  .soon {
+    display: inline-block;
+    margin-inline-start: 0.5rem;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid var(--rule-strong);
+    background: var(--surface);
+    color: var(--accent-deep);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    vertical-align: middle;
   }
 
   .app__for {

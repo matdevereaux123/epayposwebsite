@@ -20,6 +20,21 @@
 
 # /copy-of-free-processing was a Wix page with ranking history. The page is
 # retired but the URL must not 404 — a 301 hands its history to /sign-up.
+# Every app's page at /app/<name>, so the back office can point at one
+# pattern. The kitchen and kiosk pages were /kds and /kiosk first and keep
+# those addresses; these send the /app spelling to them.
+[[redirects]]
+  from = "/app/kds"
+  to = "/kds"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/app/kiosk"
+  to = "/kiosk"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/copy-of-free-processing"
   to = "/sign-up"

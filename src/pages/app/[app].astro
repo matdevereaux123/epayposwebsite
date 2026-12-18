@@ -1,0 +1,165 @@
+---
+/**
+ * One page per EPAY app, at /app/<slug>.
+ *
+ *   Matthew, 18 December 2026: *"we need to make a seperate page for each in
+ *   case the back office portal needs to reference one to download a app and
+ *   set it up"*.
+ *
+ * /kds and /kiosk were already their own pages and keep their addresses —
+ * the back office prints them, and a slug with history is never changed
+ * (`netlify.toml` sends /app/kds and /app/kiosk to them, so the pattern
+ * holds either way). This route builds the rest: every entry in
+ * content/app.json that carries a `page` block gets a page here.
+ *
+ * Two shapes, picked by `status`. An app somebody can set up today gets the
+ * numbered steps, the same sequence as /kds. One that is coming soon says
+ * so in its heading, says what to use until then, and offers the one thing
+ * worth doing: asking to be told.
+ *
+ * Every word comes from content/app.json. `noLeadMagnets` for the reason
+ * /kds sets it: somebody mid-setup should not be offered a reason to leave.
+ */
+import Base from "../../layouts/Base.astro";
+import app from "../../../content/app.json";
+
+export function getStaticPaths() {
+  return app.apps
+    .filter((one) => "page" in one && one.page !== undefined)
+    .map((one) => ({ params: { app: (one as { page: { slug: string } }).page.slug }, props: { one } }));
+}
+
+type Step = { title: string; body: string };
+type Page = {
+  slug: string;
+  title: string;
+  description: string;
+  eyebrow: string;
+  heading: string;
+  lede: string;
+  steps?: Step[];
+  meanwhile_heading?: string;
+  meanwhile_body?: string;
+  meanwhile_link?: string;
+  meanwhile_label?: string;
+  cta_label: string;
+};
+
+const { one } = Astro.props as { one: (typeof app.apps)[number] & { page: Page } };
+const page = one.page;
+const soon = one.status === "coming_soon";
+---
+
+<Base noLeadMagnets title={page.title} description={page.description}>
+  <section class="band band--deck one">
+    <div class="wrap">
+      <p class="mono-label">
+        {page.eyebrow}
+        {soon && <span class="soon">Coming soon</span>}
+      </p>
+      <h1>{page.heading}</h1>
+      <p class="lede">{page.lede}</p>
+
+      {
+        page.steps !== undefined && (
+          <ol class="steps">
+            {page.steps.map((step) => (
+              <li>
+                <strong>{step.title}</strong>
+                {step.body}
+              </li>
+            ))}
+          </ol>
+        )
+      }
+
+      {
+        page.meanwhile_heading !== undefined && (
+          <div class="note">
+            <h2>{page.meanwhile_heading}</h2>
+            <p>{page.meanwhile_body}</p>
+            {page.meanwhile_link !== undefined && (
+              <a class="btn btn--ghost" href={page.meanwhile_link}>
+                {page.meanwhile_label}
+              </a>
+            )}
+          </div>
+        )
+      }
+
+      <div class="actions">
+        <a class="btn btn--primary" href="/contact">{page.cta_label}</a>
+        <a class="btn btn--ghost" href="/app">Every EPAY app</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .one { padding-block: clamp(4rem, 10vw, 7rem); }
+  .one .lede { max-width: 50ch; }
+
+  .soon {
+    display: inline-block;
+    margin-inline-start: 0.6rem;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid var(--rule-strong);
+    background: var(--surface);
+    color: var(--accent-deep);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    vertical-align: middle;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-block: 2rem 0.75rem;
+  }
+
+  /* The same numbered sequence /kds and /kiosk use. */
+  .steps {
+    margin-block: 2.5rem 1.5rem;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+    display: grid;
+    gap: 1.25rem;
+    max-width: 58ch;
+  }
+  .steps li {
+    counter-increment: step;
+    position: relative;
+    padding-inline-start: 2.75rem;
+    line-height: 1.55;
+  }
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0.1em;
+    width: 1.85rem;
+    height: 1.85rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 0.95rem;
+    font-weight: 700;
+    background: var(--accent-deep);
+    color: var(--canvas);
+  }
+  .steps strong { display: block; }
+
+  .note {
+    margin-block: 2.5rem 0.5rem;
+    padding: 1.5rem;
+    border-inline-start: 3px solid var(--accent-deep);
+    background: var(--surface);
+    max-width: 62ch;
+  }
+  .note h2 { margin-block: 0 0.5rem; font-size: 1.1rem; }
+  .note p { margin-block: 0 1rem; line-height: 1.55; }
+</style>
