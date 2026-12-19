@@ -2,9 +2,9 @@
   "_instructions": "The app hub at /app — one page carrying every EPAY app, so a field install needs one address. Add an app by adding an entry to `apps`. A `file` of null means there is no download to offer yet: the page shows `not_yet` instead of a button rather than a dead link. `status` is `available`, `on_request` or `coming_soon`; `coming_soon` puts a Coming soon tag on the card. `guide` is the app's own page — the address the back office gives somebody setting that one app up. /kds and /kiosk are their own files; an entry with a `page` block gets its page at /app/<slug> from src/pages/app/[app].astro. Size, date and version are NOT written here — the page reads them off the real files at build time, so they cannot go stale or disagree with what downloads. Do not add them.",
   "eyebrow": "EPAY apps",
   "heading": "Every EPAY app, in one place",
-  "lede": "The kitchen screen and the kiosk download straight to any Android tablet. Each app has its own page with the steps to set it up, and pairs to your account with a setup code from your back office.",
+  "lede": "The kitchen screen, the kiosk and the Back Office app download straight to Android. Each app has its own page with the steps to set it up.",
   "title": "EPAY app downloads: kitchen, kiosk, register | EPAY POS",
-  "description": "Download the EPAY kitchen display and kiosk for Android, set up the register, and see what is coming for iPad and the back office.",
+  "description": "Download the EPAY Back Office app, kitchen display and kiosk for Android, set up the register, and see what is coming for iPhone and iPad.",
   "updates_heading": "You only download once",
   "updates_body": "Every EPAY app checks for new software on its own and updates in the background — a kitchen screen does it within seconds and restarts itself; a register and a kiosk pick it up the next time they are opened. So the download below is always current, and nobody needs to reinstall anything to get a fix.",
   "apps": [
@@ -96,30 +96,52 @@
     },
     {
       "name": "EPAY Back Office app",
-      "what": "Your back office in an app — sales, reports, the menu and your staff, from your phone.",
+      "what": "Your back office on your phone: today's sales, reports, orders, approvals and EPAY AI, with an alert the moment a station cannot print.",
       "for": "Owners and managers",
       "channel": "backoffice",
-      "status": "coming_soon",
-      "file": null,
-      "not_yet": "Coming soon. Until then, the back office works in any browser.",
+      "status": "available",
+      "file": "/downloads/EPAY-Back-Office.apk",
       "guide": "/app/back-office",
       "icon": null,
       "page": {
         "slug": "back-office",
-        "title": "EPAY Back Office app, coming soon | EPAY POS",
-        "description": "The EPAY back office is coming to an app for your phone. Until then it works in any browser. Here is where to find it.",
+        "title": "EPAY Back Office app for iPhone and Android | EPAY POS",
+        "description": "Your EPAY back office on your phone: sales, reports, orders and approvals, linked to your stations. Download for Android; iPhone is coming to the App Store.",
         "eyebrow": "Back Office",
-        "heading": "The Back Office app is coming soon",
-        "lede": "Your sales, reports, menu and staff, in an app on your phone. It is not out yet — this page is where it will be when it is.",
-        "meanwhile_heading": "Until then",
-        "meanwhile_body": "Everything the app will do, the back office already does in a browser, on your phone or your computer. Sign in with the same email and password.",
-        "meanwhile_link": "https://portal.epaypos.net",
+        "heading": "Your back office, on your phone",
+        "lede": "The same back office you use on a computer, with the same sign-in and the same numbers, made for one hand. Your stations feed it live.",
+        "steps": [
+          {
+            "title": "Download it on the phone.",
+            "body": "Press Download for Android on the phone itself."
+          },
+          {
+            "title": "Allow the install once.",
+            "body": "Android asks whether your browser may install apps. Say yes for this one; it does not ask again."
+          },
+          {
+            "title": "Open EPAY Back Office and sign in.",
+            "body": "Use the email and password you use for the back office on a computer. Everything you can see there, you can see here."
+          },
+          {
+            "title": "Keep it on your home screen.",
+            "body": "It stays up to date by itself: every improvement to the back office is in the app the next time you open it."
+          }
+        ],
+        "meanwhile_heading": "On a computer, or an iPhone for now",
+        "meanwhile_body": "The back office works in any browser, with the same sign-in. The iPhone app is on its way to the App Store.",
+        "meanwhile_link": "https://epayportal.epaypos.net",
         "meanwhile_label": "Open the back office",
-        "cta_label": "Tell me when it is out"
-      }
+        "cta_label": "Questions? Talk to us"
+      },
+      "app_store": null
     }
   ],
   "requirements": "Android 7.0 or newer · free with your EPAY account",
   "install_note": "Android asks whether to allow an install from outside the Play Store. That is expected, and you answer it once.",
-  "no_code_yet": "No setup code yet? Add the station in your back office under Settings, then Stations. The code appears beside it."
+  "no_code_yet": "No setup code yet? Add the station in your back office under Settings, then Stations. The code appears beside it.",
+  "_note_on_app_store": "`app_store` on an app is its App Store address. Null means it is not on the App Store yet: the page shows `app_store_not_yet` in place of the button, never a link to a listing that does not exist. Paste the apps.apple.com address in when Apple approves it.",
+  "app_store_label": "App Store",
+  "app_store_not_yet": "Coming soon",
+  "android_label": "Download for Android"
 }

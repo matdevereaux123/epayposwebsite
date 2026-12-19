@@ -598,7 +598,10 @@
   },
   "apps": {
     "ios": "https://apps.apple.com/us/app/epay-pos/id6708242210",
-    "android": "https://portal.epaypos.net/download/"
+    "android": "https://portal.epaypos.net/download/",
+    "back_office": "/app/back-office",
+    "back_office_label": "Back Office app",
+    "_note": "ios and android are the existing EPAY POS app (Envision's App Store listing, net.epaypos.epaypos) and the old portal's download. back_office is the new EPAY Back Office app, added 19 December 2026."
   },
   "value_props": [
     {

@@ -61,6 +61,26 @@ const soon = one.status === "coming_soon";
       <p class="lede">{page.lede}</p>
 
       {
+        one.file !== null && (
+          <div class="actions">
+            <a class="btn btn--primary" href={one.file} download>
+              {app.android_label}
+            </a>
+            {"app_store" in one &&
+              (one.app_store ? (
+                <a class="btn btn--ghost" href={one.app_store} rel="noopener">
+                  {app.app_store_label}
+                </a>
+              ) : (
+                <span class="btn btn--ghost btn--waiting" aria-disabled="true">
+                  {app.app_store_label} · {app.app_store_not_yet}
+                </span>
+              ))}
+          </div>
+        )
+      }
+
+      {
         page.steps !== undefined && (
           <ol class="steps">
             {page.steps.map((step) => (
@@ -111,6 +131,15 @@ const soon = one.status === "coming_soon";
     font-weight: 700;
     letter-spacing: 0.04em;
     vertical-align: middle;
+  }
+
+  /* Not a link yet: the same shape, no fill, a dashed edge, full-strength ink. */
+  .btn--waiting,
+  .btn--waiting:hover {
+    cursor: default;
+    background: var(--surface);
+    outline: 1px dashed var(--rule-strong);
+    outline-offset: -1px;
   }
 
   .actions {

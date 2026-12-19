@@ -176,8 +176,24 @@ const apps = app.apps.map((one) => ({
                   <>
                     <div class="actions">
                       <a class="btn btn--primary" href={one.file} download>
-                        Download for Android
+                        {app.android_label}
                       </a>
+                      {/*
+                        Only an app that will be on the App Store carries
+                        `app_store` at all. Null until Apple approves it, and
+                        then no link: a button to a listing that is not there
+                        is worse than none.
+                      */}
+                      {"app_store" in one &&
+                        (one.app_store ? (
+                          <a class="btn btn--ghost" href={one.app_store} rel="noopener">
+                            {app.app_store_label}
+                          </a>
+                        ) : (
+                          <span class="btn btn--ghost btn--waiting" aria-disabled="true">
+                            {app.app_store_label} · {app.app_store_not_yet}
+                          </span>
+                        ))}
                       {one.guide !== null && (
                         <a class="btn btn--ghost" href={one.guide}>
                           How to install it
@@ -234,6 +250,14 @@ const apps = app.apps.map((one) => ({
 <style>
   .hub {
     padding-block: clamp(4rem, 10vw, 7rem);
+  }
+  /* Not a link yet: the same shape, no fill, a dashed edge, full-strength ink. */
+  .btn--waiting,
+  .btn--waiting:hover {
+    cursor: default;
+    background: var(--surface);
+    outline: 1px dashed var(--rule-strong);
+    outline-offset: -1px;
   }
   .hub .lede {
     max-width: 52ch;
