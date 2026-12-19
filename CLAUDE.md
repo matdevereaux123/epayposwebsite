@@ -84,7 +84,7 @@ Every page, no exceptions:
 
 ## External pieces — don't rebuild these
 
-- Customer portal: `portal.epaypos.net` (separate, linked from header "Login")
+- Customer portal: `epayportal.epaypos.net`, the EPAY back office (linked from header "Login" since 19 December 2026; the old `portal.epaypos.net` is the previous system)
 - Floor plan generator: calls a Node/Express server on Render (`epay-pos-server`)
 - Savings calculator, statement analyzer, Maverick payment widget: existing embeds
 - iOS app: App Store link in footer

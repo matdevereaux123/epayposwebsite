@@ -35,6 +35,23 @@
   status = 301
   force = true
 
+# The EPAY app's download was EPAY-Back-Office.apk for its first afternoon,
+# 19 December 2026, before Matthew named the app EPAY.
+[[redirects]]
+  from = "/downloads/EPAY-Back-Office.apk"
+  to = "/downloads/EPAY.apk"
+  status = 301
+  force = true
+
+# EPAY for iPad was listed as coming soon at /app/ipad until 19 December 2026,
+# when Matthew took it off the site. The address had been live, so it lands on
+# every app rather than a 404.
+[[redirects]]
+  from = "/app/ipad"
+  to = "/app"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/copy-of-free-processing"
   to = "/sign-up"

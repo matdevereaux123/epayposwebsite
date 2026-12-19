@@ -2,9 +2,9 @@
   "_instructions": "The app hub at /app — one page carrying every EPAY app, so a field install needs one address. Add an app by adding an entry to `apps`. A `file` of null means there is no download to offer yet: the page shows `not_yet` instead of a button rather than a dead link. `status` is `available`, `on_request` or `coming_soon`; `coming_soon` puts a Coming soon tag on the card. `guide` is the app's own page — the address the back office gives somebody setting that one app up. /kds and /kiosk are their own files; an entry with a `page` block gets its page at /app/<slug> from src/pages/app/[app].astro. Size, date and version are NOT written here — the page reads them off the real files at build time, so they cannot go stale or disagree with what downloads. Do not add them.",
   "eyebrow": "EPAY apps",
   "heading": "Every EPAY app, in one place",
-  "lede": "The kitchen screen, the kiosk and the Back Office app download straight to Android. Each app has its own page with the steps to set it up.",
+  "lede": "The kitchen screen, the kiosk and the EPAY app download straight to Android. Each app has its own page with the steps to set it up.",
   "title": "EPAY app downloads: kitchen, kiosk, register | EPAY POS",
-  "description": "Download the EPAY Back Office app, kitchen display and kiosk for Android, set up the register, and see what is coming for iPhone and iPad.",
+  "description": "Download the EPAY app for your phone, the kitchen display and the kiosk for Android, and set up the register.",
   "updates_heading": "You only download once",
   "updates_body": "Every EPAY app checks for new software on its own and updates in the background — a kitchen screen does it within seconds and restarts itself; a register and a kiosk pick it up the next time they are opened. So the download below is always current, and nobody needs to reinstall anything to get a fix.",
   "apps": [
@@ -28,19 +28,24 @@
       "channel": "kiosk",
       "file": "/downloads/EPAY-Kiosk.apk",
       "guide": "/kiosk",
-      "icon": null,
-      "_note_on_the_icon": "No icon of its own yet — it borrows the register launcher icon on a device, so there is nothing distinct to show here. content/kiosk.json records the same gap. Give it one and add it here.",
+      "icon": {
+        "file": "/img/apps/epay-kiosk-icon.webp",
+        "alt": "The EPAY Kiosk app icon: a tall white kiosk screen on a post, with the EPAY mark on it, on navy"
+      },
       "status": "available"
     },
     {
       "name": "EPAY Register",
       "what": "The till itself — tables, checks, tips, cash discount. The full station, a mini, a handheld or a smart terminal all run this.",
-      "for": "Stations, handhelds, smart terminals",
+      "for": "Stations, minis, smart terminals",
       "channel": "register",
       "file": null,
       "not_yet": "On EPAY hardware already. Ask us for the installer for a tablet of your own — on a PAX handheld or smart terminal it is pushed to the unit rather than downloaded.",
       "guide": "/app/register",
-      "icon": null,
+      "icon": {
+        "file": "/img/apps/epay-register-icon.webp",
+        "alt": "The EPAY Register app icon: a white station screen on a stand, with the EPAY mark on it, on navy"
+      },
       "status": "on_request",
       "page": {
         "slug": "register",
@@ -71,43 +76,63 @@
       }
     },
     {
-      "name": "EPAY for iPad",
-      "what": "The EPAY register on an iPad — the same screens, tables and checks as every other EPAY station.",
-      "for": "iPad",
+      "name": "EPAY Lite & Handheld",
+      "what": "The register on a handheld, for ordering and paying at the table, and EPAY Lite, the quick numpad register for a counter.",
+      "for": "Handhelds, EPAY Lite counters",
       "channel": "register",
-      "status": "coming_soon",
       "file": null,
-      "not_yet": "Coming soon. Until then, the register runs on any Android tablet.",
-      "guide": "/app/ipad",
-      "icon": null,
+      "not_yet": "On EPAY handhelds already. Ask us for the installer for a device of your own; on a PAX handheld it is pushed to the unit rather than downloaded.",
+      "guide": "/app/handheld",
+      "icon": {
+        "file": "/img/apps/epay-handheld-icon.webp",
+        "alt": "The EPAY Lite and Handheld app icon: a white handheld with a keypad and a receipt coming out of the top, with the EPAY mark on it, on navy"
+      },
+      "status": "on_request",
       "page": {
-        "slug": "ipad",
-        "title": "EPAY for iPad, coming soon | EPAY POS",
-        "description": "The EPAY register is coming to iPad. Here is what to use until then, and how to hear when it is out.",
-        "eyebrow": "iPad",
-        "heading": "EPAY for iPad is coming soon",
-        "lede": "The same register you run on an EPAY station, on an iPad. It is not out yet — this page is where it will be when it is.",
-        "meanwhile_heading": "Until then",
-        "meanwhile_body": "The EPAY register runs on any Android tablet from the last few years, and on every EPAY station, handheld and smart terminal.",
-        "meanwhile_link": "/app/register",
-        "meanwhile_label": "Set up the register",
-        "cta_label": "Tell me when it is out"
+        "slug": "handheld",
+        "title": "Set up EPAY Lite and the handheld | EPAY POS",
+        "description": "How to get EPAY onto a handheld or an EPAY Lite counter and pair it to your account with a setup code from your back office.",
+        "eyebrow": "Lite & Handheld",
+        "heading": "Set up EPAY Lite and the handheld",
+        "lede": "The same register, made for one hand at the table or a numpad at the counter. On EPAY hardware it is already installed. Either way it pairs to your account with a setup code.",
+        "steps": [
+          {
+            "title": "Get the app onto the handheld.",
+            "body": "EPAY handhelds and EPAY Lite counters arrive with it. For a device of your own, contact us and we send the installer."
+          },
+          {
+            "title": "Open EPAY POS. It asks you to set this one up.",
+            "body": "It shows a keypad for a six-digit setup code. You only do this once per device."
+          },
+          {
+            "title": "Type the setup code from your back office.",
+            "body": "Open your EPAY portal, go to Setup → Your stations, and read the code off the handheld or counter you are setting up. No code on the station? Press “New code” beside it. A code lasts fifteen minutes."
+          },
+          {
+            "title": "Staff sign in with their four-digit PIN.",
+            "body": "From then on it stays paired, comes back on its own after a power cut, and updates itself."
+          }
+        ],
+        "cta_label": "Ask us for the installer"
       }
     },
     {
-      "name": "EPAY Back Office app",
+      "name": "EPAY",
       "what": "Your back office on your phone: today's sales, reports, orders, approvals and EPAY AI, with an alert the moment a station cannot print.",
       "for": "Owners and managers",
       "channel": "backoffice",
       "status": "available",
-      "file": "/downloads/EPAY-Back-Office.apk",
+      "file": "/downloads/EPAY.apk",
       "guide": "/app/back-office",
-      "icon": null,
+      "icon": {
+        "file": "/img/apps/epay-epay-icon.webp",
+        "alt": "The EPAY app icon: a white phone with the EPAY mark on it, on navy"
+      },
       "page": {
         "slug": "back-office",
-        "title": "EPAY Back Office app for iPhone and Android | EPAY POS",
+        "title": "EPAY app for iPhone and Android | EPAY POS",
         "description": "Your EPAY back office on your phone: sales, reports, orders and approvals, linked to your stations. Download for Android; iPhone is coming to the App Store.",
-        "eyebrow": "Back Office",
+        "eyebrow": "EPAY app",
         "heading": "Your back office, on your phone",
         "lede": "The same back office you use on a computer, with the same sign-in and the same numbers, made for one hand. Your stations feed it live.",
         "steps": [
@@ -120,7 +145,7 @@
             "body": "Android asks whether your browser may install apps. Say yes for this one; it does not ask again."
           },
           {
-            "title": "Open EPAY Back Office and sign in.",
+            "title": "Open EPAY and sign in.",
             "body": "Use the email and password you use for the back office on a computer. Everything you can see there, you can see here."
           },
           {
