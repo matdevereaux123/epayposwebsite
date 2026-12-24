@@ -314,8 +314,8 @@ const defaultPlan = c.plans.find((p: any) => p.id === c.defaults.plan_id) ?? c.p
           <input type="hidden" name="epay_annual" data-hidden="new_annual" />
 
           <button class="btn btn--primary sc__submit" type="submit">{c.form.submit}</button>
-          <p class="sc__msg" data-lead-msg role="status"></p>
         </form>
+        <p class="sc__msg" data-lead-msg role="status"></p>
 
         <p class="sc__fine">
           {c.form.prefer_talk}
@@ -427,12 +427,12 @@ const defaultPlan = c.plans.find((p: any) => p.id === c.defaults.plan_id) ?? c.p
       const max = Math.max(curYr, newYr, 1);
       $<HTMLElement>("[data-bar-now]")!.style.width = Math.max(2, (curYr / max) * 100) + "%";
       $<HTMLElement>("[data-bar-epay]")!.style.width = Math.max(2, (newYr / max) * 100) + "%";
-      $("[data-t-cur-proc]")!.textContent = money(curProc);
-      $("[data-t-new-proc]")!.textContent = money(newProc);
-      $("[data-t-cur-pos]")!.textContent = money(pos);
-      $("[data-t-new-pos]")!.textContent = money(software);
-      $("[data-t-cur-tot]")!.textContent = money(curMo);
-      $("[data-t-new-tot]")!.textContent = money(newMo);
+      $("[data-t-cur-proc]")!.textContent = money2(curProc);
+      $("[data-t-new-proc]")!.textContent = money2(newProc);
+      $("[data-t-cur-pos]")!.textContent = money2(pos);
+      $("[data-t-new-pos]")!.textContent = money2(software);
+      $("[data-t-cur-tot]")!.textContent = money2(curMo);
+      $("[data-t-new-tot]")!.textContent = money2(newMo);
 
       const parts = [`${plan.name} ${money2(plan.price)}/mo`];
       if (taps) {
@@ -632,6 +632,7 @@ const defaultPlan = c.plans.find((p: any) => p.id === c.defaults.plan_id) ?? c.p
         }
         form.hidden = true;
         msg.textContent = cfg.form.success;
+        msg.scrollIntoView({ block: "nearest" });
       } else {
         if (submit) {
           submit.disabled = false;
