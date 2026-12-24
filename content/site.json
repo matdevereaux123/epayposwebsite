@@ -464,6 +464,11 @@
           "group": "Get started"
         },
         {
+          "label": "Savings calculator",
+          "href": "/statement-savings-calculator",
+          "group": "Get started"
+        },
+        {
           "label": "Contact",
           "href": "/contact",
           "group": "Get started"
@@ -546,6 +551,7 @@
     "/app/back-office",
     "/offers/consumer-choice",
     "/offers/statement-review",
+    "/statement-savings-calculator",
     "/offers/free-placement",
     "/offers/menu-buildout",
     "/offers/flat-rate",

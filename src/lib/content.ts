@@ -16,6 +16,7 @@ import storeData from "../../content/store.json";
 import thirdPartyData from "../../content/third-party.json";
 import enquiryData from "../../content/enquiry.json";
 import statementAnalyzerData from "../../content/statement-analyzer.json";
+import statementSavingsCalculatorData from "../../content/statement-savings-calculator.json";
 import partnersData from "../../content/partners.json";
 
 export const site = siteData;
@@ -144,6 +145,7 @@ export const store = storeData;
 export const thirdPartyPlatforms = (thirdPartyData as any).platforms;
 export const enquiry = enquiryData;
 export const statementAnalyzer = statementAnalyzerData;
+export const statementSavingsCalculator = statementSavingsCalculatorData;
 export const partners = partnersData;
 
 /** What the browser needs to attribute a visit: ids, slugs, nothing else. */

@@ -194,6 +194,7 @@ export const GET: APIRoute = async () => {
   L.push("## Key pages");
   L.push("");
   L.push(`- Free statement analysis (we read a processing statement line by line, no obligation): ${url("/offers/statement-review")}`);
+  L.push(`- Statement savings calculator (estimate current processing and POS cost against EPAY POS dual pricing): ${url("/statement-savings-calculator")}`);
   L.push(`- Pricing and full FAQ: ${url("/pricing")}`);
   L.push(`- Hardware: ${url("/epay-products-1")}`);
   L.push(`- Book a demo: ${url("/book-a-demo")}`);
