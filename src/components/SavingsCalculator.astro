@@ -1,0 +1,875 @@
+---
+// Interactive statement savings calculator.
+// Copy, plan prices, and ranges live in content/statement-savings-calculator.json.
+// Lead capture posts to the same public_submit_landing_lead RPC the statement
+// review landing pages use, then to Netlify Forms so sales still gets email
+// and any attached statement.
+
+import { statementSavingsCalculator as calc } from "../lib/content";
+import applicationData from "../../content/application.json";
+
+const c = calc as any;
+const crm = {
+  url: (applicationData as any).crm.url,
+  key: (applicationData as any).crm.anon_key,
+};
+const defaultPlan = c.plans.find((p: any) => p.id === c.defaults.plan_id) ?? c.plans[0];
+---
+
+<div
+  class="sc"
+  data-savings-calc
+  data-config={JSON.stringify({
+    plans: c.plans,
+    addons: c.addons,
+    defaults: c.defaults,
+    ranges: c.ranges,
+    results: c.results,
+    form: c.form,
+    crm,
+  })}
+>
+  <div class="sc__grid">
+    <div class="sc__inputs">
+      <section class="card sc__card">
+        <h2>{c.plans_heading}</h2>
+
+        <label class="sc__label" for="sc-plan">{c.fields.plan}</label>
+        <select id="sc-plan" data-plan>
+          {c.plans.map((plan: any) => (
+            <option value={plan.id} selected={plan.id === defaultPlan.id}>
+              {plan.name} (${plan.price.toFixed(2)}/mo)
+            </option>
+          ))}
+        </select>
+
+        <label class="sc__label" for="sc-taps">{c.addons.tap.label}</label>
+        <div class="sc__row">
+          <input
+            type="range"
+            id="sc-taps"
+            min="0"
+            max={c.addons.tap.max}
+            step="1"
+            value={c.defaults.taps}
+            data-range="taps"
+            aria-label={c.addons.tap.label}
+          />
+          <input
+            type="number"
+            id="sc-taps-n"
+            min="0"
+            max={c.addons.tap.max}
+            step="1"
+            value={c.defaults.taps}
+            data-num="taps"
+            aria-label={c.addons.tap.label}
+          />
+        </div>
+
+        <label class="sc__check">
+          <input type="checkbox" data-profit />
+          <span>{c.addons.profit.label}</span>
+        </label>
+        <label class="sc__check">
+          <input type="checkbox" data-promote />
+          <span>
+            {c.addons.promote.label}
+            <span class="sc__badge">{c.addons.promote.badge}</span>
+          </span>
+        </label>
+        <p class="sc__help">{c.addons.promote.note}</p>
+      </section>
+
+      <section class="card sc__card">
+        <h2>{c.today_heading}</h2>
+
+        <label class="sc__label" for="sc-vol">{c.fields.volume}</label>
+        <div class="sc__row">
+          <input
+            type="range"
+            id="sc-vol"
+            min={c.ranges.volume.min}
+            max={c.ranges.volume.max}
+            step={c.ranges.volume.step}
+            value={c.defaults.volume}
+            data-range="volume"
+            aria-label={c.fields.volume}
+          />
+          <input
+            type="number"
+            id="sc-vol-n"
+            min={c.ranges.volume.min}
+            max={c.ranges.volume.max}
+            step={c.ranges.volume.step}
+            value={c.defaults.volume}
+            data-num="volume"
+            aria-label={`${c.fields.volume} in dollars`}
+          />
+        </div>
+
+        <label class="sc__label" for="sc-rate">{c.fields.rate}</label>
+        <div class="sc__row">
+          <input
+            type="range"
+            id="sc-rate"
+            min={c.ranges.rate.min}
+            max={c.ranges.rate.max}
+            step={c.ranges.rate.step}
+            value={c.defaults.rate}
+            data-range="rate"
+            aria-label={c.fields.rate}
+          />
+          <input
+            type="number"
+            id="sc-rate-n"
+            min={c.ranges.rate.min}
+            max={c.ranges.rate.max}
+            step={c.ranges.rate.step}
+            value={c.defaults.rate}
+            data-num="rate"
+            aria-label={`${c.fields.rate} in percent`}
+          />
+        </div>
+        <p class="sc__help">{c.fields.rate_help}</p>
+
+        <label class="sc__label" for="sc-pos">{c.fields.pos_fee}</label>
+        <div class="sc__row">
+          <input
+            type="range"
+            id="sc-pos"
+            min={c.ranges.pos_fee.min}
+            max={c.ranges.pos_fee.max}
+            step={c.ranges.pos_fee.step}
+            value={c.defaults.pos_fee}
+            data-range="pos"
+            aria-label={c.fields.pos_fee}
+          />
+          <input
+            type="number"
+            id="sc-pos-n"
+            min={c.ranges.pos_fee.min}
+            max={c.ranges.pos_fee.max}
+            step={c.ranges.pos_fee.step}
+            value={c.defaults.pos_fee}
+            data-num="pos"
+            aria-label={`${c.fields.pos_fee} in dollars`}
+          />
+        </div>
+
+        <label class="sc__label" for="sc-card">{c.fields.card_share}</label>
+        <div class="sc__row">
+          <input
+            type="range"
+            id="sc-card"
+            min={c.ranges.card_share.min}
+            max={c.ranges.card_share.max}
+            step={c.ranges.card_share.step}
+            value={c.defaults.card_share}
+            data-range="card"
+            aria-label={c.fields.card_share}
+          />
+          <input
+            type="number"
+            id="sc-card-n"
+            min={c.ranges.card_share.min}
+            max={c.ranges.card_share.max}
+            step={c.ranges.card_share.step}
+            value={c.defaults.card_share}
+            data-num="card"
+            aria-label={`${c.fields.card_share} in percent`}
+          />
+        </div>
+        <p class="sc__help">{c.fields.card_share_help}</p>
+      </section>
+    </div>
+
+    <div class="sc__side">
+      <section class="card sc__card" aria-live="polite">
+        <h2>{c.estimate_heading}</h2>
+        <div class="sc__stats">
+          <div class="sc__stat">
+            <p class="figure sc__num" data-cur-annual>$0</p>
+            <p class="sc__lbl">{c.results.current_annual}</p>
+          </div>
+          <div class="sc__stat">
+            <p class="figure sc__num" data-new-annual>$0</p>
+            <p class="sc__lbl">{c.results.epay_annual}</p>
+          </div>
+          <div class="sc__stat sc__stat--save">
+            <p class="figure sc__num" data-save-mo>$0</p>
+            <p class="sc__lbl">{c.results.save_month}</p>
+          </div>
+          <div class="sc__stat sc__stat--save">
+            <p class="figure sc__num" data-save-yr>$0</p>
+            <p class="sc__lbl">{c.results.save_year}</p>
+          </div>
+        </div>
+
+        <div class="sc__bar">
+          <div class="sc__bar-label">
+            <span>{c.results.bar_today}</span>
+            <span class="figure" data-bar-now-l>$0 / yr</span>
+          </div>
+          <div class="sc__track"><div class="sc__fill sc__fill--now" data-bar-now></div></div>
+        </div>
+        <div class="sc__bar">
+          <div class="sc__bar-label">
+            <span>{c.results.bar_epay}</span>
+            <span class="figure" data-bar-epay-l>$0 / yr</span>
+          </div>
+          <div class="sc__track"><div class="sc__fill sc__fill--epay" data-bar-epay></div></div>
+        </div>
+
+        <table class="sc__table">
+          <thead>
+            <tr>
+              <th>{c.results.table_heading}</th>
+              <th class="n">{c.results.col_today}</th>
+              <th class="n">{c.results.col_epay}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>{c.results.row_processing}</td>
+              <td class="n figure" data-t-cur-proc>$0</td>
+              <td class="n figure" data-t-new-proc>$0</td>
+            </tr>
+            <tr>
+              <td>{c.results.row_software}</td>
+              <td class="n figure" data-t-cur-pos>$0</td>
+              <td class="n figure" data-t-new-pos>$0</td>
+            </tr>
+            <tr>
+              <td><strong>{c.results.row_total}</strong></td>
+              <td class="n figure" data-t-cur-tot>$0</td>
+              <td class="n figure" data-t-new-tot>$0</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="sc__plan" data-plan-line></p>
+        <p class="sc__fine">{c.results.disclaimer}</p>
+      </section>
+
+      <section class="card sc__card" id="quote">
+        <h2>{c.form.heading}</h2>
+        <p class="sc__help">{c.form.body}</p>
+
+        <form
+          class="sc__form"
+          name={c.form.name}
+          method="POST"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+          enctype="multipart/form-data"
+          data-lead-form
+        >
+          <input type="hidden" name="form-name" value={c.form.name} />
+          <p class="sc__hp">
+            <label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+          </p>
+          <input type="hidden" name="subject" value={c.form.email_subject} />
+
+          <label class="sc__label" for="sc-name">Your name</label>
+          <input type="text" id="sc-name" name="name" autocomplete="name" required />
+
+          <label class="sc__label" for="sc-biz">Business name</label>
+          <input type="text" id="sc-biz" name="business" autocomplete="organization" required />
+
+          <label class="sc__label" for="sc-email">Email</label>
+          <input type="email" id="sc-email" name="email" autocomplete="email" required />
+
+          <label class="sc__label" for="sc-phone">Phone <span class="sc__opt">optional</span></label>
+          <input type="tel" id="sc-phone" name="phone" autocomplete="tel" />
+
+          <label class="sc__check">
+            <input type="checkbox" name="sms_opt_in" value="yes" data-sms />
+            <span>{c.form.sms_label}</span>
+          </label>
+
+          <p class="sc__label" id="sc-upload-label">{c.form.upload_label}</p>
+          <div class="sc__drop" data-drop aria-labelledby="sc-upload-label">
+            <p>{c.form.upload_hint}</p>
+            <input
+              type="file"
+              id="sc-statement"
+              name="statement"
+              accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
+              data-file
+              aria-labelledby="sc-upload-label"
+            />
+            <p class="sc__file" data-file-name aria-live="polite"></p>
+            <p class="sc__err" data-file-err role="alert"></p>
+          </div>
+          <p class="sc__help">{c.form.upload_note}</p>
+
+          <input type="hidden" name="plan" data-hidden="plan" />
+          <input type="hidden" name="monthly_volume" data-hidden="volume" />
+          <input type="hidden" name="effective_rate" data-hidden="rate" />
+          <input type="hidden" name="current_pos_fee" data-hidden="pos" />
+          <input type="hidden" name="card_share" data-hidden="card" />
+          <input type="hidden" name="estimated_monthly_savings" data-hidden="save_mo" />
+          <input type="hidden" name="estimated_annual_savings" data-hidden="save_yr" />
+          <input type="hidden" name="current_annual" data-hidden="cur_annual" />
+          <input type="hidden" name="epay_annual" data-hidden="new_annual" />
+
+          <button class="btn btn--primary sc__submit" type="submit">{c.form.submit}</button>
+        </form>
+        <p class="sc__msg" data-lead-msg role="status"></p>
+
+        <p class="sc__fine">
+          {c.form.prefer_talk}
+          {" "}
+          <a href="/book-a-demo/">{c.form.prefer_talk_link}</a>
+        </p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+  const roots = document.querySelectorAll<HTMLElement>("[data-savings-calc]");
+  roots.forEach((root) => {
+    const cfg = JSON.parse(root.dataset.config || "{}");
+    const $ = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel);
+    const money = (n: number) =>
+      (n < 0 ? "-$" : "$") + Math.abs(Math.round(n)).toLocaleString("en-US");
+    const money2 = (n: number) =>
+      n.toLocaleString("en-US", { style: "currency", currency: "USD" });
+
+    const clamp = (v: string | number, min: number, max: number, fallback: number) => {
+      const n = typeof v === "number" ? v : parseFloat(v);
+      if (Number.isNaN(n)) return fallback;
+      return Math.min(max, Math.max(min, n));
+    };
+
+    const keys = {
+      taps: { min: 0, max: cfg.addons.tap.max, fallback: cfg.defaults.taps },
+      volume: { ...cfg.ranges.volume, fallback: cfg.defaults.volume },
+      rate: { ...cfg.ranges.rate, fallback: cfg.defaults.rate },
+      pos: { min: cfg.ranges.pos_fee.min, max: cfg.ranges.pos_fee.max, fallback: cfg.defaults.pos_fee },
+      card: { min: cfg.ranges.card_share.min, max: cfg.ranges.card_share.max, fallback: cfg.defaults.card_share },
+    } as Record<string, { min: number; max: number; fallback: number }>;
+
+    const rangeEl = (key: string) => root.querySelector<HTMLInputElement>(`[data-range="${key}"]`)!;
+    const numEl = (key: string) => root.querySelector<HTMLInputElement>(`[data-num="${key}"]`)!;
+
+    Object.keys(keys).forEach((key) => {
+      const spec = keys[key];
+      const range = rangeEl(key);
+      const num = numEl(key);
+      range.addEventListener("input", () => {
+        num.value = range.value;
+        calcNow();
+      });
+      num.addEventListener("input", () => {
+        range.value = String(clamp(num.value, spec.min, spec.max, spec.fallback));
+        calcNow();
+      });
+      num.addEventListener("change", () => {
+        const v = clamp(num.value, spec.min, spec.max, spec.fallback);
+        num.value = String(v);
+        range.value = String(v);
+        calcNow();
+      });
+    });
+
+    ["[data-plan]", "[data-profit]", "[data-promote]"].forEach((sel) => {
+      $(sel)?.addEventListener("change", calcNow);
+    });
+
+    let snapshot = {
+      planName: "",
+      planLine: "",
+      volume: 0,
+      rate: 0,
+      pos: 0,
+      card: 0,
+      taps: 0,
+      profit: false,
+      promote: false,
+      curAnnual: "",
+      newAnnual: "",
+      saveMo: "",
+      saveYr: "",
+    };
+
+    function calcNow() {
+      const planSel = $<HTMLSelectElement>("[data-plan]")!;
+      const plan = cfg.plans.find((p: any) => p.id === planSel.value) ?? cfg.plans[0];
+      const taps = Math.round(clamp(rangeEl("taps").value, 0, cfg.addons.tap.max, 0));
+      const profit = $<HTMLInputElement>("[data-profit]")!.checked;
+      const promote = $<HTMLInputElement>("[data-promote]")!.checked;
+      const vol = clamp(rangeEl("volume").value, cfg.ranges.volume.min, cfg.ranges.volume.max, cfg.defaults.volume);
+      const ratePct = clamp(rangeEl("rate").value, cfg.ranges.rate.min, cfg.ranges.rate.max, cfg.defaults.rate);
+      const pos = clamp(rangeEl("pos").value, cfg.ranges.pos_fee.min, cfg.ranges.pos_fee.max, cfg.defaults.pos_fee);
+      const cardShare = clamp(rangeEl("card").value, cfg.ranges.card_share.min, cfg.ranges.card_share.max, cfg.defaults.card_share) / 100;
+
+      const curProc = vol * (ratePct / 100);
+      const curMo = curProc + pos;
+      const software =
+        plan.price +
+        taps * cfg.addons.tap.price +
+        (profit ? cfg.addons.profit.price : 0) +
+        (promote ? cfg.addons.promote.price : 0);
+      const newProc = curProc * (1 - cardShare);
+      const newMo = software + newProc;
+      const curYr = curMo * 12;
+      const newYr = newMo * 12;
+      const saveMo = curMo - newMo;
+
+      $("[data-cur-annual]")!.textContent = money(curYr);
+      $("[data-new-annual]")!.textContent = money(newYr);
+      $("[data-save-mo]")!.textContent = money(saveMo);
+      $("[data-save-yr]")!.textContent = money(saveMo * 12);
+      $("[data-bar-now-l]")!.textContent = money(curYr) + " / yr";
+      $("[data-bar-epay-l]")!.textContent = money(newYr) + " / yr";
+      const max = Math.max(curYr, newYr, 1);
+      $<HTMLElement>("[data-bar-now]")!.style.width = Math.max(2, (curYr / max) * 100) + "%";
+      $<HTMLElement>("[data-bar-epay]")!.style.width = Math.max(2, (newYr / max) * 100) + "%";
+      $("[data-t-cur-proc]")!.textContent = money2(curProc);
+      $("[data-t-new-proc]")!.textContent = money2(newProc);
+      $("[data-t-cur-pos]")!.textContent = money2(pos);
+      $("[data-t-new-pos]")!.textContent = money2(software);
+      $("[data-t-cur-tot]")!.textContent = money2(curMo);
+      $("[data-t-new-tot]")!.textContent = money2(newMo);
+
+      const parts = [`${plan.name} ${money2(plan.price)}/mo`];
+      if (taps) {
+        parts.push(
+          `${taps} EPAY Tap handheld${taps > 1 ? "s" : ""} ${money2(taps * cfg.addons.tap.price)}/mo`
+        );
+      }
+      if (profit) parts.push(`${cfg.addons.profit.name} ${money2(cfg.addons.profit.price)}/mo`);
+      if (promote) {
+        parts.push(
+          `${cfg.addons.promote.name} ${money2(cfg.addons.promote.price)}/mo (${cfg.addons.promote.badge})`
+        );
+      }
+      const planLine = "Selected plan: " + parts.join(" + ") + ".";
+      $("[data-plan-line]")!.textContent = planLine;
+
+      snapshot = {
+        planName: plan.name,
+        planLine,
+        volume: vol,
+        rate: ratePct,
+        pos,
+        card: cardShare * 100,
+        taps,
+        profit,
+        promote,
+        curAnnual: money(curYr),
+        newAnnual: money(newYr),
+        saveMo: money(saveMo),
+        saveYr: money(saveMo * 12),
+      };
+
+      const setHidden = (key: string, value: string) => {
+        const el = root.querySelector<HTMLInputElement>(`[data-hidden="${key}"]`);
+        if (el) el.value = value;
+      };
+      setHidden("plan", planLine);
+      setHidden("volume", String(vol));
+      setHidden("rate", String(ratePct));
+      setHidden("pos", String(pos));
+      setHidden("card", String(cardShare * 100));
+      setHidden("save_mo", snapshot.saveMo);
+      setHidden("save_yr", snapshot.saveYr);
+      setHidden("cur_annual", snapshot.curAnnual);
+      setHidden("new_annual", snapshot.newAnnual);
+    }
+
+    const MAX_FILE_BYTES = cfg.form.max_mb * 1024 * 1024;
+    const ALLOWED_EXT = ["pdf", "jpg", "jpeg", "png"];
+    let statementFile: File | null = null;
+    const fileInput = $<HTMLInputElement>("[data-file]")!;
+    const fileName = $("[data-file-name]")!;
+    const fileErr = $("[data-file-err]")!;
+
+    function fileSize(b: number) {
+      return b >= 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB";
+    }
+    function showFile() {
+      fileName.textContent = "";
+      if (!statementFile) return;
+      fileName.appendChild(
+        document.createTextNode(`Selected: ${statementFile.name} (${fileSize(statementFile.size)}) `)
+      );
+      const rm = document.createElement("button");
+      rm.type = "button";
+      rm.className = "sc__remove";
+      rm.textContent = "Remove";
+      rm.addEventListener("click", () => {
+        statementFile = null;
+        fileInput.value = "";
+        showFile();
+      });
+      fileName.appendChild(rm);
+    }
+    function takeFile(f: File | undefined) {
+      fileErr.textContent = "";
+      if (!f) return;
+      const ext = (f.name.split(".").pop() || "").toLowerCase();
+      if (!ALLOWED_EXT.includes(ext)) {
+        statementFile = null;
+        fileInput.value = "";
+        showFile();
+        fileErr.textContent = cfg.form.wrong_type;
+        return;
+      }
+      if (f.size > MAX_FILE_BYTES) {
+        statementFile = null;
+        fileInput.value = "";
+        showFile();
+        fileErr.textContent = cfg.form.too_big;
+        return;
+      }
+      statementFile = f;
+      showFile();
+    }
+    fileInput.addEventListener("change", () => takeFile(fileInput.files?.[0]));
+    const drop = $("[data-drop]")!;
+    ["dragenter", "dragover"].forEach((t) =>
+      drop.addEventListener(t, (e) => {
+        e.preventDefault();
+        drop.classList.add("is-over");
+      })
+    );
+    ["dragleave", "dragend"].forEach((t) =>
+      drop.addEventListener(t, () => drop.classList.remove("is-over"))
+    );
+    drop.addEventListener("drop", (e: Event) => {
+      const de = e as DragEvent;
+      de.preventDefault();
+      drop.classList.remove("is-over");
+      takeFile(de.dataTransfer?.files?.[0]);
+    });
+
+    const form = $<HTMLFormElement>("[data-lead-form]")!;
+    const msg = $("[data-lead-msg]")!;
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const hp = (form.querySelector('[name="bot-field"]') as HTMLInputElement | null)?.value;
+      if (hp) return;
+
+      const name = ($<HTMLInputElement>("#sc-name")?.value || "").trim();
+      const business = ($<HTMLInputElement>("#sc-biz")?.value || "").trim();
+      const email = ($<HTMLInputElement>("#sc-email")?.value || "").trim();
+      const phone = ($<HTMLInputElement>("#sc-phone")?.value || "").trim();
+      const sms = $<HTMLInputElement>("[data-sms]")!.checked;
+      if (!name || !business || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+        msg.textContent = cfg.form.invalid;
+        return;
+      }
+
+      calcNow();
+      const details: [string, string][] = [
+        ["Plan", snapshot.planLine],
+        ["Monthly card volume", "$" + snapshot.volume.toLocaleString("en-US")],
+        ["Effective processing rate", snapshot.rate + "%"],
+        ["Current POS software fee", money2(snapshot.pos) + "/mo"],
+        ["Share of sales paid by card", snapshot.card + "%"],
+        ["EPAY Tap handhelds", String(snapshot.taps)],
+        ["EPAY Profit", snapshot.profit ? "Yes" : "No"],
+        ["EPAY Promote (waitlist)", snapshot.promote ? "Yes" : "No"],
+        ["Current annual cost (estimate)", snapshot.curAnnual],
+        ["EPAY annual cost (estimate)", snapshot.newAnnual],
+        ["Estimated monthly savings", snapshot.saveMo],
+        ["Estimated annual savings", snapshot.saveYr],
+        ["SMS opt-in", sms ? "Yes" : "No"],
+      ];
+      if (statementFile) details.push(["Statement filename", statementFile.name]);
+
+      const submit = form.querySelector<HTMLButtonElement>("button[type='submit']");
+      const original = submit?.textContent || "";
+      if (submit) {
+        submit.disabled = true;
+        submit.textContent = "Sending…";
+      }
+      msg.textContent = "Sending…";
+
+      const crmBody = {
+        p_page: cfg.form.crm_page,
+        p_name: name,
+        p_business: business,
+        p_phone: phone,
+        p_email: email,
+        p_details: details,
+      };
+
+      const sendCrm = fetch(cfg.crm.url + "/rest/v1/rpc/public_submit_landing_lead", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          apikey: cfg.crm.key,
+          Authorization: "Bearer " + cfg.crm.key,
+        },
+        body: JSON.stringify(crmBody),
+      }).then((res) => {
+        if (!res.ok) throw new Error("CRM " + res.status);
+      });
+
+      const netlifyData = new FormData(form);
+      if (statementFile) netlifyData.set("statement", statementFile, statementFile.name);
+      const sendNetlify = fetch("/", {
+        method: "POST",
+        body: netlifyData,
+      }).then((res) => {
+        if (!res.ok) throw new Error("Netlify " + res.status);
+      });
+
+      const results = await Promise.allSettled([sendCrm, sendNetlify]);
+      const ok = results.some((r) => r.status === "fulfilled");
+      if (ok) {
+        const gtag = (window as any).gtag;
+        if (typeof gtag === "function") {
+          gtag("event", "form_submit", {
+            form_id: cfg.form.name,
+            form_name: cfg.form.name,
+            page_path: location.pathname,
+          });
+        }
+        form.hidden = true;
+        msg.textContent = cfg.form.success;
+        msg.scrollIntoView({ block: "nearest" });
+      } else {
+        if (submit) {
+          submit.disabled = false;
+          submit.textContent = original;
+        }
+        msg.textContent = cfg.form.error;
+      }
+    });
+
+    calcNow();
+  });
+</script>
+
+<style>
+  .sc__grid {
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 960px) {
+    .sc__grid {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+  }
+
+  .sc__card h2 {
+    font-size: var(--heading);
+    margin-bottom: 0.85rem;
+  }
+
+  .sc__label {
+    display: block;
+    font-family: var(--font-data);
+    font-size: var(--mono-label);
+    letter-spacing: var(--track-label);
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 1rem 0 0.4rem;
+  }
+
+  .sc__opt {
+    letter-spacing: 0;
+    text-transform: none;
+    font-size: 0.75rem;
+  }
+
+  .sc input[type="number"],
+  .sc input[type="text"],
+  .sc input[type="email"],
+  .sc input[type="tel"],
+  .sc select {
+    width: 100%;
+    font-family: var(--font-body);
+    font-size: var(--body);
+    padding: 0.8rem 1rem;
+    background: var(--canvas);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius);
+    color: var(--text);
+  }
+
+  .sc input:focus,
+  .sc select:focus {
+    border-color: var(--epay);
+    outline: none;
+    box-shadow: var(--ring);
+  }
+
+  .sc__row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .sc__row input[type="range"] {
+    flex: 1 1 160px;
+    accent-color: var(--accent-deep);
+  }
+  .sc__row input[type="number"] {
+    flex: 0 0 7.5rem;
+    width: 7.5rem;
+  }
+
+  .sc__check {
+    display: flex;
+    gap: 0.7rem;
+    align-items: flex-start;
+    margin: 0.9rem 0 0;
+    font-weight: 400;
+    color: var(--text);
+  }
+  .sc__check input {
+    margin-top: 0.3rem;
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: var(--accent-deep);
+    flex: 0 0 auto;
+  }
+
+  .sc__badge {
+    display: inline-block;
+    margin-left: 0.35rem;
+    padding: 0.1rem 0.5rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: var(--weight-ui);
+    color: var(--accent-deep);
+    background: var(--glass);
+    vertical-align: middle;
+  }
+
+  .sc__help,
+  .sc__fine,
+  .sc__plan {
+    margin: 0.55rem 0 0;
+    font-size: var(--small);
+    color: var(--text-muted);
+  }
+  .sc__fine a {
+    color: var(--accent-deep);
+    text-decoration: underline;
+  }
+
+  .sc__stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .sc__stat {
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 0.85rem;
+  }
+  .sc__num {
+    margin: 0;
+    font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+    font-weight: 700;
+    color: var(--text);
+  }
+  .sc__stat--save .sc__num { color: var(--accent-deep); }
+  .sc__lbl {
+    margin: 0.25rem 0 0;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .sc__bar { margin: 0.75rem 0; }
+  .sc__bar-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    font-size: var(--small);
+    margin-bottom: 0.3rem;
+  }
+  .sc__track {
+    background: var(--surface);
+    border-radius: var(--radius-sm);
+    height: 1.15rem;
+    overflow: hidden;
+  }
+  .sc__fill {
+    height: 100%;
+    width: 10%;
+    border-radius: var(--radius-sm);
+  }
+  .sc__fill--now { background: var(--rule-strong); }
+  .sc__fill--epay { background: var(--epay); }
+  @media (prefers-reduced-motion: no-preference) {
+    .sc__fill { transition: width var(--dur) var(--ease); }
+  }
+
+  .sc__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--small);
+    margin-top: 0.75rem;
+  }
+  .sc__table th,
+  .sc__table td {
+    text-align: left;
+    padding: 0.45rem 0.2rem;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  .sc__table .n { text-align: right; }
+
+  .sc__form { margin-top: 0.5rem; }
+  .sc__submit { margin-top: 1.1rem; }
+  .sc__msg {
+    margin: 0.75rem 0 0;
+    font-weight: var(--weight-ui);
+  }
+
+  .sc__drop {
+    border: 1.5px dashed var(--glass-line);
+    border-radius: var(--radius);
+    background: var(--glass);
+    padding: 1.1rem 0.9rem;
+    text-align: center;
+  }
+  .sc__drop.is-over {
+    border-style: solid;
+    background: var(--glass-hover);
+  }
+  .sc__drop:focus-within {
+    outline: 2px solid var(--accent-deep);
+    outline-offset: 2px;
+  }
+  .sc__drop p { margin: 0 0 0.5rem; }
+  .sc__drop input[type="file"] {
+    max-width: 100%;
+    font-size: var(--small);
+  }
+  .sc__file { font-weight: var(--weight-ui); word-break: break-all; }
+  .sc__err { color: var(--text); font-weight: var(--weight-ui); }
+  .sc__remove {
+    background: none;
+    border: 0;
+    color: var(--accent-deep);
+    text-decoration: underline;
+    cursor: pointer;
+    font: inherit;
+    padding: 0 0.25rem;
+  }
+
+  .sc__hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  @media (max-width: 420px) {
+    .sc__stats { grid-template-columns: 1fr; }
+  }
+</style>

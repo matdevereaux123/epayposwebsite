@@ -1,0 +1,151 @@
+{
+  "_instructions": "Copy, V2 plan prices, and form labels for /statement-savings-calculator. Change a number or a sentence here and the page follows. These V2 monthly prices are the approved calculator figures; they are not the current published plans in pricing.json.",
+  "path": "/statement-savings-calculator",
+  "meta_title": "Statement Savings Calculator | EPAY POS",
+  "meta_description": "Estimate what you pay today for card processing and POS software, then compare it with EPAY POS dual pricing. Free estimate, not a quote.",
+  "eyebrow": "Savings calculator",
+  "heading": "See what dual pricing could save you",
+  "lede": "Enter what you process and what you pay for software today. The calculator estimates your current cost against EPAY POS with cash discount / dual pricing. Figures are estimates, not a quote.",
+  "hero_cta_primary": {
+    "label": "Book a demo",
+    "href": "/book-a-demo/"
+  },
+  "hero_cta_secondary": {
+    "label": "Free statement review",
+    "href": "/offers/statement-review/"
+  },
+  "plans_heading": "Your business and EPAY POS plan",
+  "today_heading": "What you pay today",
+  "estimate_heading": "Your estimate",
+  "plans": [
+    {
+      "id": "restaurant",
+      "name": "Full Service or Quick Serve Restaurant",
+      "price": 49.99
+    },
+    {
+      "id": "retail",
+      "name": "Express or Full Retail",
+      "price": 29.99
+    },
+    {
+      "id": "salon",
+      "name": "EPAY Salon",
+      "price": 69.99
+    }
+  ],
+  "addons": {
+    "tap": {
+      "name": "EPAY Tap handhelds",
+      "price": 14.99,
+      "max": 10,
+      "label": "EPAY Tap handhelds ($14.99/mo each)"
+    },
+    "profit": {
+      "name": "EPAY Profit",
+      "price": 99.99,
+      "label": "Add EPAY Profit ($99.99/mo)"
+    },
+    "promote": {
+      "name": "EPAY Promote",
+      "price": 29.99,
+      "label": "Add EPAY Promote ($29.99/mo)",
+      "badge": "Waitlist / coming soon — not yet live",
+      "note": "EPAY Promote is included in the estimate only if you tick it, so you can plan for it. It is not available yet."
+    }
+  },
+  "defaults": {
+    "plan_id": "restaurant",
+    "taps": 0,
+    "volume": 50000,
+    "rate": 3,
+    "pos_fee": 100,
+    "card_share": 100
+  },
+  "ranges": {
+    "volume": { "min": 10000, "max": 500000, "step": 1000 },
+    "rate": { "min": 2, "max": 4.5, "step": 0.05 },
+    "pos_fee": { "min": 0, "max": 600, "step": 5 },
+    "card_share": { "min": 0, "max": 100, "step": 5 }
+  },
+  "fields": {
+    "plan": "Business type / plan",
+    "volume": "Monthly card processing volume",
+    "rate": "Current effective processing rate",
+    "rate_help": "Your effective rate = total fees on your statement ÷ total card sales.",
+    "pos_fee": "Current monthly POS software fee",
+    "card_share": "Share of sales paid by card (%)",
+    "card_share_help": "Dual pricing offsets the fees on card sales. Leave at 100% for the simplest estimate."
+  },
+  "results": {
+    "current_annual": "Current annual processing + POS cost (estimate)",
+    "epay_annual": "EPAY POS + dual pricing, annual (estimate)",
+    "save_month": "Estimated monthly savings",
+    "save_year": "Estimated annual savings",
+    "bar_today": "Today",
+    "bar_epay": "EPAY POS + dual pricing",
+    "table_heading": "Monthly breakdown",
+    "col_today": "Today",
+    "col_epay": "EPAY POS",
+    "row_processing": "Card processing fees",
+    "row_software": "POS software",
+    "row_total": "Total per month",
+    "disclaimer": "Estimate only, not a quote or guarantee. Actual savings depend on your statement, card mix, and how dual pricing is set up and disclosed. EPAY POS will confirm with a free review of your current processing statement."
+  },
+  "form": {
+    "heading": "Free side-by-side savings quote",
+    "body": "Upload your latest processing statement and we'll send a free side-by-side quote comparing what you pay today with EPAY POS and dual pricing. We never ask for passwords, bank logins, card numbers, or Social Security numbers here.",
+    "name": "statement-savings-calculator",
+    "crm_page": "Statement Savings Calculator",
+    "submit": "Get my free side-by-side quote",
+    "success": "Thanks. We'll send your free side-by-side savings quote soon.",
+    "error": "Something went wrong sending your request. Please call 947-228-7226 ext. 3, or try again.",
+    "invalid": "Please add your name, business name, and a valid email.",
+    "prefer_talk": "Prefer to talk it through?",
+    "prefer_talk_link": "Book a demo",
+    "upload_label": "Upload your latest processing statement (PDF, JPG, PNG)",
+    "upload_hint": "Drag and drop your statement here, or choose a file",
+    "upload_note": "Never upload SSNs, bank logins, or full card numbers. Feel free to black out account numbers. Up to 8 MB.",
+    "wrong_type": "Please choose a PDF, JPG, or PNG file.",
+    "too_big": "That file is over 8 MB. Please upload a smaller copy.",
+    "max_mb": 8,
+    "sms_label": "Yes, EPAY POS may text me about my savings quote. Text follow-up is opt-in only; message and data rates may apply, and you can reply STOP at any time. Leave this unchecked and we'll follow up by email or phone call.",
+    "email_subject": "New EPAY POS Lead — Statement Savings Calculator",
+    "email_cc": "aleshia@epaypos.net",
+    "email_to": "sales@epaypos.net"
+  },
+  "faqs": [
+    {
+      "q": "How does the EPAY POS savings calculator work?",
+      "a": "You enter monthly card volume, your current effective processing rate, and your current POS software fee. The calculator estimates what you pay today, then estimates EPAY POS software plus dual pricing, where card-paying customers cover the processing cost on card sales."
+    },
+    {
+      "q": "Is the savings estimate a quote?",
+      "a": "No. The figures are estimates only. Actual savings depend on your statement, card mix, and how dual pricing is set up and disclosed. EPAY POS confirms the numbers with a free review of your current processing statement."
+    },
+    {
+      "q": "What is dual pricing, and how does it change processing cost?",
+      "a": "Dual pricing, also called cash discount or Consumer Choice, posts a card price and a cash price. Customers who pay by card cover the processing cost, which can bring your effective processing rate on those sales toward zero. Cash sales are not charged that card price."
+    },
+    {
+      "q": "Can I send my processing statement with the calculator?",
+      "a": "Yes. After you run the estimate you can upload a PDF, JPG, or PNG of a recent statement and request a free side-by-side quote. Do not upload passwords, bank logins, card numbers, or Social Security numbers."
+    },
+    {
+      "q": "Which EPAY POS plan prices does the calculator use?",
+      "a": "The calculator uses the approved monthly software prices: EPAY Tap $14.99, Express or Full Retail $29.99, Full Service or Quick Serve Restaurant $49.99, EPAY Salon $69.99, and EPAY Profit $99.99. EPAY Promote at $29.99 is waitlist / coming soon and is counted only if you tick it."
+    }
+  ],
+  "cta_band": {
+    "heading": "Want the numbers confirmed from your statement?",
+    "body": "Book a short demo, or send a recent processing statement and we'll read it line by line.",
+    "primary": {
+      "label": "Book a demo",
+      "href": "/book-a-demo/"
+    },
+    "secondary": {
+      "label": "Free statement review",
+      "href": "/offers/statement-review/"
+    }
+  }
+}

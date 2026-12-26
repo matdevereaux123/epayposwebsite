@@ -1,0 +1,82 @@
+---
+// Statement savings calculator. Static page so it wins over [slug].astro.
+// Copy and V2 plan prices live in content/statement-savings-calculator.json.
+
+import Base from "../layouts/Base.astro";
+import FaqBlock from "../components/FaqBlock.astro";
+import SavingsCalculator from "../components/SavingsCalculator.astro";
+import { site, statementSavingsCalculator as calc, faqSchema } from "../lib/content";
+
+const c = calc as any;
+const canonical = new URL("/statement-savings-calculator/", site.brand.domain).href;
+const pageFaqs = c.faqs;
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "EPAY POS Statement Savings Calculator",
+    url: canonical,
+    applicationCategory: "FinanceApplication",
+    operatingSystem: "Any",
+    description: c.meta_description,
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+    },
+    provider: {
+      "@type": "LocalBusiness",
+      name: site.brand.name,
+      url: site.brand.domain,
+    },
+  },
+  faqSchema(pageFaqs),
+].filter(Boolean);
+---
+
+<Base
+  title={c.meta_title}
+  description={c.meta_description}
+  schema={schema}
+  crumbs={[
+    { name: "Home", href: "/" },
+    { name: "Statement savings calculator", href: "/statement-savings-calculator/" },
+  ]}
+  noLeadMagnets
+>
+  <section class="band band--deck hero">
+    <div class="wrap">
+      <p class="mono-label">{c.eyebrow}</p>
+      <h1>{c.heading}</h1>
+      <p class="lede">{c.lede}</p>
+      <div class="actions">
+        <a class="btn btn--primary" href={c.hero_cta_primary.href}>{c.hero_cta_primary.label}</a>
+        <a class="btn btn--ghost" href={c.hero_cta_secondary.href}>{c.hero_cta_secondary.label}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <SavingsCalculator />
+    </div>
+  </section>
+
+  <FaqBlock
+    faqs={pageFaqs}
+    heading="Questions about the savings estimate"
+    moreHref="/offers/statement-review/"
+    moreLabel="Free statement review"
+  />
+
+  <section class="band band--brand">
+    <div class="wrap">
+      <h2>{c.cta_band.heading}</h2>
+      <p class="lede">{c.cta_band.body}</p>
+      <div class="actions">
+        <a class="btn btn--primary" href={c.cta_band.primary.href}>{c.cta_band.primary.label}</a>
+        <a class="btn btn--ghost" href={c.cta_band.secondary.href}>{c.cta_band.secondary.label}</a>
+      </div>
+    </div>
+  </section>
+</Base>
