@@ -1259,7 +1259,7 @@
         },
         {
           "t": "p",
-          "x": "We do not send card numbers. We do not send customer details unless you type or attach them."
+          "x": "We do not send card numbers or customer details unless you type or attach them."
         },
         {
           "t": "p",
