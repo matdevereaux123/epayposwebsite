@@ -1170,7 +1170,7 @@
     },
     "privacy": {
       "heading": "Privacy Policy",
-      "updated": "1/24/24",
+      "updated": "12/28/26",
       "updated_label": "Effective Date",
       "body": [
         {
@@ -1248,6 +1248,26 @@
         {
           "t": "p",
           "x": "If you have any questions or concerns about this Privacy Policy, please contact us at info@envisionprocessing.com."
+        },
+        {
+          "t": "h",
+          "x": "9. EPAY AI"
+        },
+        {
+          "t": "p",
+          "x": "EPAY AI is an optional assistant in EPAY POS and the EPAY Portal. To answer, it uses Claude, an AI service from Anthropic, PBC. When you use it, we send Anthropic what you type or attach, your name, and the business records needed to answer, such as your menu, prices, stock, settings and sales. When the answer needs them, that includes staff names, jobs, pay and shifts."
+        },
+        {
+          "t": "p",
+          "x": "We do not send card numbers. We do not send customer details unless you type or attach them."
+        },
+        {
+          "t": "p",
+          "x": "Anthropic handles this for us under its commercial terms, which do not allow it to train its models on what we send."
+        },
+        {
+          "t": "p",
+          "x": "In our iPhone and iPad apps, EPAY AI asks before it sends anything, and you can stop it at any time in EPAY AI. You do not need it to use EPAY POS."
         }
       ],
       "meta_description": "The privacy policy for epaypos.net and EPAY POS. Read how this website handles information and how to reach the EPAY POS team with questions."
