@@ -118,7 +118,7 @@
     },
     {
       "name": "EPAY",
-      "what": "Your back office on your phone: today's sales, reports, orders, approvals and EPAY AI, with an alert the moment a station cannot print.",
+      "what": "Your back office on your phone: today's sales, reports, orders, approvals and EPAY AI. The bell shows a station that cannot print or has gone offline.",
       "for": "Owners and managers",
       "channel": "backoffice",
       "status": "available",
@@ -138,7 +138,7 @@
         "steps": [
           {
             "title": "Download it on the phone.",
-            "body": "Press Download for Android on the phone itself."
+            "body": "Press Download for Android on the phone itself. It needs Android 8 or newer."
           },
           {
             "title": "Allow the install once.",
@@ -146,7 +146,7 @@
           },
           {
             "title": "Open EPAY and sign in.",
-            "body": "Use the email and password you use for the back office on a computer. Everything you can see there, you can see here."
+            "body": "Use the email and password you use for the back office on a computer. After that it opens with your fingerprint or face, on a phone that has one set up (Android 10 or newer)."
           },
           {
             "title": "Keep it on your home screen.",
