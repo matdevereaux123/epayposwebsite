@@ -30,6 +30,11 @@ export const GET: APIRoute = async () => {
   L.push("");
   L.push(`${site.contact.address} · ${site.contact.phone} · ${site.contact.email}`);
   L.push(`Website: ${home}`);
+  const postsForDate = await publishedPosts();
+  const latestPost = postsForDate[0]?.data.updated ?? postsForDate[0]?.data.published;
+  if (latestPost) {
+    L.push(`Last updated: ${latestPost.toISOString().slice(0, 10)}`);
+  }
   L.push("");
 
   L.push("## What EPAY POS sells");

@@ -6,7 +6,7 @@ import { site } from "../lib/content";
 
 const a = appData as any;
 ---
-<Base title="Apply for Processing | EPAY POS" description={a.meta_description} noLeadMagnets>
+<Base title={a.meta_title} description={a.meta_description} noLeadMagnets>
   <section class="band band--deck signup__top">
     <div class="wrap">
       <p class="mono-label">{a.eyebrow}</p>
@@ -27,6 +27,9 @@ const a = appData as any;
       <p>
         Call <a href={`tel:${site.contact.phone.replace(/[^\d+]/g, "")}`}>{site.contact.phone}</a> ext. 3
         and we'll take the application with you over the phone.
+        Prefer to see the numbers first?
+        <a href="/offers/statement-review">Send a statement for a free review</a>
+        or <a href="/book-a-demo">book a demo</a>.
       </p>
     </div>
   </section>

@@ -6,7 +6,8 @@ import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import LeadForm from "../../components/LeadForm.astro";
 import { site, enquiry } from "../../lib/content";
-import { publishedPosts, draftPosts, showDrafts, readingMinutes, formatDate, relatedLinks, type Post } from "../../lib/blog";
+import { publishedPosts, draftPosts, showDrafts, readingMinutes, formatDate, relatedLinks, faqsFromPost, type Post } from "../../lib/blog";
+import { faqSchema } from "../../lib/content";
 
 export async function getStaticPaths() {
   const posts = [...(await publishedPosts()), ...(showDrafts ? await draftPosts() : [])];
@@ -33,6 +34,7 @@ const articleSchema = {
   image: new URL(site.brand.share_image, site.brand.domain).href,
   mainEntityOfPage: { "@type": "WebPage", "@id": url },
 };
+const postFaqs = faqSchema(faqsFromPost(post.body ?? ""));
 ---
 
 <Base
@@ -43,7 +45,7 @@ const articleSchema = {
   modified={(d.updated ?? d.published).toISOString()}
   noindex={d.draft}
   crumbs={[{ name: "Home", href: "/" }, { name: "Blog", href: "/blog" }, { name: d.title, href: `/blog/${post.id}` }]}
-  schema={articleSchema}
+  schema={postFaqs ? [articleSchema, postFaqs] : articleSchema}
 >
   {d.draft && (
     <div class="bp-draft" role="note">
