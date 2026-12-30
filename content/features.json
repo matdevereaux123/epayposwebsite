@@ -216,16 +216,20 @@
     {
       "id": "integrations",
       "name": "Integrations",
-      "meta_title": "POS Integrations & Accounting Sync | EPAY POS",
-      "meta_description": "Connect EPAY POS to the tools you already run, including accounting exports, so sales data is not re-entered by hand at the end of the week.",
+      "meta_title": "POS Integrations: DoorDash, QuickBooks & More | EPAY POS",
+      "meta_description": "DoorDash, Uber Eats and Grubhub orders in one POS ticket queue, plus QuickBooks and accounting exports. See what connects to EPAY POS.",
       "faqs": [
         {
           "q": "Does EPAY POS integrate with accounting software?",
-          "a": "Accounting exports are supported, so sales data does not have to be re-entered by hand at the end of the week."
+          "a": "Accounting exports are supported, so sales data does not have to be re-entered by hand at the end of the week. A QuickBooks export is available as an add-on on the pricing page."
         },
         {
           "q": "Can it connect to the tools I already use?",
-          "a": "The system is built to connect to what you already run rather than replace all of it. Tell us what you use and we will confirm what connects before you switch."
+          "a": "The system is built to connect to what you already run rather than replace all of it. Tell us what you use and we will confirm what connects before you switch.",
+          "links": [
+            {"href": "/blog/epay-pos-vs-clover-restaurant-retail-pricing/", "label": "Coming from Clover? See EPAY POS vs. Clover"},
+            {"href": "/offers/statement-review/", "label": "Get a free statement review"}
+          ]
         },
         {
           "q": "Do delivery apps count as integrations?",

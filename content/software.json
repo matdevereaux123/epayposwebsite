@@ -63,5 +63,5 @@
     }
   ],
   "_note_on_rename": "Renamed from 'EPAY Applications' to 'EPAY Software' and the slug moved from /epay-applications to /epay-software. Safe to rename because the page was created in this build and has never been published — it has no ranking history. Do NOT rename any slug that was on the Wix site.",
-  "_note_on_terminal": "EPAY Terminal is software, not a device — it runs on the EPAY Mini. It pairs with the $17.99 Terminal plan in pricing.json."
+  "_note_on_terminal": "EPAY Terminal is software, not a device — it runs on the EPAY Mini. It pairs with the EPAY Tap plan in pricing.json."
 }

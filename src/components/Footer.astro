@@ -1,5 +1,5 @@
 ---
-import { site } from "../lib/content";
+import { site, slash } from "../lib/content";
 
 const year = new Date().getFullYear();
 const socialLabels: Record<string, string> = {
@@ -9,6 +9,9 @@ const socialLabels: Record<string, string> = {
   youtube: "YouTube",
   tiktok: "TikTok",
 };
+const hideSocial = new Set(((site as any).footer_social_hide ?? []) as string[]);
+const compare = ((site as any).footer_compare ?? []) as { label: string; href: string }[];
+const partners = ((site as any).footer_partners ?? []) as { label: string; href: string }[];
 ---
 
 <footer class="ftr">
@@ -34,23 +37,48 @@ const socialLabels: Record<string, string> = {
           <p class="mono-label">{item.label}</p>
           <ul>
             {item.children!.map((c) => (
-              <li><a href={c.href} target={c.href.startsWith("http") ? "_blank" : undefined} rel={c.href.startsWith("http") ? "noopener" : undefined}>{c.label}</a></li>
+              <li><a href={slash(c.href)} target={c.href.startsWith("http") ? "_blank" : undefined} rel={c.href.startsWith("http") ? "noopener" : undefined}>{c.label}</a></li>
             ))}
           </ul>
         </div>
       ))}
   </div>
 
+  {(compare.length > 0 || partners.length > 0) && (
+    <div class="wrap ftr__compare">
+      {compare.length > 0 && (
+        <nav aria-label="Comparisons" class="ftr__group">
+          <p class="mono-label">Compare</p>
+          <ul>
+            {compare.map((c) => (
+              <li><a href={slash(c.href)}>{c.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      )}
+      {partners.length > 0 && (
+        <nav aria-label="Partners" class="ftr__group">
+          <p class="mono-label">Partners</p>
+          <ul>
+            {partners.map((c) => (
+              <li><a href={slash(c.href)}>{c.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      )}
+    </div>
+  )}
+
   <div class="wrap ftr__bottom">
     <ul class="ftr__social">
-      {Object.entries(site.social).map(([key, url]) => (
+      {Object.entries(site.social).filter(([key]) => !hideSocial.has(key)).map(([key, url]) => (
         <li><a href={url} rel="noopener" target="_blank">{socialLabels[key] ?? key}</a></li>
       ))}
     </ul>
     <div class="ftr__apps">
       <a href={site.apps.ios} rel="noopener">iOS app</a>
       <a href={site.apps.android} rel="noopener">Android app</a>
-      <a href={site.apps.back_office}>{site.apps.back_office_label}</a>
+      <a href={slash(site.apps.back_office)}>{site.apps.back_office_label}</a>
     </div>
     <p class="ftr__legal">© {year} {site.brand.name}. All rights reserved.</p>
   </div>
@@ -94,6 +122,17 @@ const socialLabels: Record<string, string> = {
     transition: color var(--dur-fast) var(--ease);
   }
   .ftr__col a:hover { color: var(--accent-deep); }
+
+  .ftr__compare {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 3rem;
+    padding-bottom: 1.5rem;
+  }
+  .ftr__group ul { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; font-size: 0.8125rem; }
+  .ftr__group a { color: var(--text-muted); }
+  .ftr__group a:hover { color: var(--accent-deep); }
+  .ftr__group .mono-label { margin-bottom: 0.5rem; }
 
   /* 1.5rem, not 0.75 — the "A division of" line used to carry the gap down
      to the address block and it is gone now. */

@@ -5,14 +5,24 @@
       "slug": "full-service-restaurant",
       "name": "Full Service Restaurant",
       "category": "restaurant",
-      "meta_title": "Full Service Restaurant POS System | EPAY POS",
-      "meta_description": "A restaurant POS built for table service — floor management, course firing, split checks, and 2.3% flat processing. Free placement available.",
+      "meta_title": "Full Service Restaurant POS, $49.99/mo | EPAY POS",
+      "meta_description": "Table-service POS: floor plans, course firing, split checks. 0% Consumer Choice dual pricing or flat rate. Free hardware for qualifying merchants.",
       "headline": "Run The Floor Without Running In Circles",
       "subhead": "Seating, courses, and checks all in one system your employees can learn in one shift.",
       "faqs": [
         {
           "q": "How much does a restaurant POS system cost?",
-          "a": "EPAY Table, the plan built for full service restaurants, is $69.99 a month. Processing is either a flat 2.3% + 5¢ per transaction or 0% under the Consumer Choice program, where card-paying customers cover the processing cost. Hardware is placed free for qualifying merchants."
+          "a": "The Full Service / Quick Serve Restaurant plan is $49.99 a month, part of the V2 lineup launching January 1, 2027. Processing is either a flat 2.3% + 5¢ per transaction or 0% under the Consumer Choice program, where card-paying customers cover the processing cost. Hardware is placed free for qualifying merchants.",
+          "links": [
+            {
+              "href": "/offers/statement-review/",
+              "label": "Get a free statement review"
+            },
+            {
+              "href": "/blog/full-service-restaurant-pos-dual-pricing-guide/",
+              "label": "Read the full-service POS and dual pricing guide"
+            }
+          ]
         },
         {
           "q": "Can servers take orders and payment at the table?",
@@ -21,6 +31,14 @@
         {
           "q": "How does the system handle split checks?",
           "a": "You can split by seat, by item or by percentage at any point in the ticket, without restarting it. Course firing is separate and holds items until the table is ready for them."
+        },
+        {
+          "q": "How much does a restaurant POS cost in Michigan?",
+          "a": "EPAY POS in Troy, Michigan publishes the Full Service / Quick Serve Restaurant plan at $49.99 a month. Processing is a flat 2.3% + 5¢ or 0% with Consumer Choice dual pricing. Qualifying restaurants can get hardware placed at no upfront cost."
+        },
+        {
+          "q": "What should a full service restaurant POS include?",
+          "a": "Table and floor management, course firing, split checks and seat-level ordering, plus kitchen display routing. Handhelds take the order and payment at the table, and DoorDash, Uber Eats and Grubhub land in the same ticket queue."
         }
       ],
       "pain_points": [
@@ -78,7 +96,14 @@
           "body": "Replaces paper tickets with a digital display. Orders flow from the POS or a handheld straight to the kitchen in real time, which cuts mistakes and speeds up prep."
         }
       ],
-      "on_home": true
+      "on_home": true,
+      "plan_lede": "Built for table service. Part of the V2 lineup launching January 1, 2027.",
+      "plan_features": [
+        "Table and floor management",
+        "Course firing",
+        "Split checks and seat-level ordering",
+        "Kitchen display (KDS) routing"
+      ]
     },
     {
       "slug": "bar-lounge",
@@ -99,7 +124,15 @@
         },
         {
           "q": "How are tips split across a shift?",
-          "a": "Tip pooling rules calculate automatically at close, so the split is done by the system rather than argued over at the end of the shift. The plan for bars is EPAY Table at $69.99 a month."
+          "a": "Tip pooling rules calculate automatically at close, so the split is done by the system rather than argued over at the end of the shift. The plan for bars is Full Service / Quick Serve Restaurant at $49.99 a month."
+        },
+        {
+          "q": "How much does a bar POS cost?",
+          "a": "Bars run on the Full Service / Quick Serve Restaurant plan at $49.99 a month. Tabs, pre-auth and tip handling sit on that plan. Processing is a flat 2.3% + 5¢ or 0% with Consumer Choice."
+        },
+        {
+          "q": "Can a bar POS hold a card to keep a tab open?",
+          "a": "Yes. A card pre-auth holds the tab until it is settled, and the tab can move from the rail to a table on the same system."
         }
       ],
       "pain_points": [
@@ -178,6 +211,14 @@
         {
           "q": "How does the system handle delivery drivers?",
           "a": "Delivery dispatch groups tickets by route with driver assignment, so a driver leaves with the right orders for the right run."
+        },
+        {
+          "q": "How much does a pizzeria POS cost?",
+          "a": "Pizzerias use the Full Service / Quick Serve Restaurant plan at $49.99 a month. Half-and-half modifiers, delivery dispatch and DoorDash, Uber Eats and Grubhub orders land in the same ticket queue."
+        },
+        {
+          "q": "Can a pizza shop POS handle half-and-half toppings?",
+          "a": "Yes. Modifier logic is built for pizza, including halves, so a split pie rings as one ticket instead of a workaround."
         }
       ],
       "pain_points": [
@@ -242,13 +283,13 @@
       "name": "Cafe & Bakery",
       "category": "restaurant",
       "meta_title": "Cafe & Bakery POS System | EPAY POS",
-      "meta_description": "Counter-service POS for cafes and bakeries — fast modifiers, mobile ordering, and loyalty. Plans from $39.99/mo.",
+      "meta_description": "Counter-service POS for cafes and bakeries — fast modifiers, mobile ordering, and loyalty. The Full Service / Quick Serve Restaurant plan is $49.99/mo.",
       "headline": "Keep the Morning Line Moving",
       "subhead": "Drink modifiers, mobile orders, and a customer display that handles the tip prompt for you.",
       "faqs": [
         {
           "q": "How much does a cafe POS system cost?",
-          "a": "EPAY Table Mobile, the plan suited to counter service and cafes, is $39.99 a month. Processing is a flat 2.3% + 5¢ or 0% with Consumer Choice, and installation and staff training are included."
+          "a": "The Full Service / Quick Serve Restaurant plan, suited to counter service and cafes, is $49.99 a month. Processing is a flat 2.3% + 5¢ or 0% with Consumer Choice, and installation and staff training are included."
         },
         {
           "q": "Can the register handle complicated drink orders quickly?",
@@ -257,6 +298,14 @@
         {
           "q": "Can regulars order ahead?",
           "a": "Yes. Online ordering lets them order ahead and skip the line. Sales-by-daypart reporting is separate and shows what to bake and when, instead of guessing at day-old inventory."
+        },
+        {
+          "q": "How much does a cafe POS cost?",
+          "a": "Cafes and bakeries use the Full Service / Quick Serve Restaurant plan at $49.99 a month, built for counter service. Processing is a flat 2.3% + 5¢ or 0% with Consumer Choice."
+        },
+        {
+          "q": "Can a bakery POS handle drink modifiers and morning rush?",
+          "a": "Nested modifiers ring a custom drink in a few taps, and online ordering lets regulars order ahead so the morning line keeps moving."
         }
       ],
       "pain_points": [
@@ -279,7 +328,7 @@
         "inventory",
         "analytics"
       ],
-      "recommended_plan": "lite",
+      "recommended_plan": "table",
       "product_ids": [
         "epay-retail",
         "epay-mini"
@@ -335,6 +384,14 @@
         {
           "q": "How long does it take to train seasonal staff?",
           "a": "The interface is simple enough to learn during one shift, which is the point for a property that takes on seasonal staff every spring. Installation and staff training are included with every plan."
+        },
+        {
+          "q": "How much does a hotel restaurant POS cost?",
+          "a": "Hotel dining uses the Full Service / Quick Serve Restaurant plan at $49.99 a month, with room charge posting and reporting across outlets."
+        },
+        {
+          "q": "Can hotel restaurant charges post to the guest room?",
+          "a": "Yes. Room charge posting is built in, and restaurant, bar, room service and poolside report up to the same place."
         }
       ],
       "pain_points": [
@@ -414,6 +471,14 @@
         {
           "q": "How do you keep franchisee setups consistent?",
           "a": "Locked templates keep the core setup identical everywhere, so operations do not drift between franchisees."
+        },
+        {
+          "q": "How much does a multi-location restaurant POS cost?",
+          "a": "High-volume and multi-location operations use EPAY Profit at $99.99 a month, with central menu control and reporting that compares stores side by side."
+        },
+        {
+          "q": "Can a franchise push a menu change to every store at once?",
+          "a": "Yes. Pricing, menus and permissions are controlled centrally, so a change goes out to every location together."
         }
       ],
       "pain_points": [
@@ -436,7 +501,7 @@
         "inventory",
         "integrations"
       ],
-      "recommended_plan": "table",
+      "recommended_plan": "profit",
       "product_ids": [
         "epay-table",
         "epay-retail",
@@ -488,11 +553,19 @@
         },
         {
           "q": "Can it manage thousands of SKUs?",
-          "a": "Real-time inventory covers every SKU with low-stock alerts and vendor tracking. The Retail plan, built for convenience and gas, is $74.99 a month."
+          "a": "Real-time inventory covers every SKU with low-stock alerts and vendor tracking. Express / Full Retail, built for convenience and gas, is $29.99 a month."
         },
         {
           "q": "How do you cut processing costs on thin margins?",
           "a": "The Consumer Choice cash discount program takes your effective processing rate to 0%, with card-paying customers covering the processing cost. The alternative is a flat 2.3% + 5¢ on every card."
+        },
+        {
+          "q": "How much does a convenience store POS cost?",
+          "a": "Convenience and gas stores use Express / Full Retail at $29.99 a month, with age verification, high-SKU inventory, and scanner support."
+        },
+        {
+          "q": "Does a c-store POS scan IDs for age-restricted items?",
+          "a": "Yes. ID scanning prompts and logs verification at the register so the age check is not a manual step that slows the counter."
         }
       ],
       "pain_points": [
@@ -551,7 +624,7 @@
       "on_home": true
     },
     {
-      "slug": "liqour-stores",
+      "slug": "liquor-stores",
       "name": "Liquor Stores",
       "category": "retail",
       "meta_title": "Liquor Store POS System | EPAY POS",
@@ -570,6 +643,14 @@
         {
           "q": "Is ID scanning required or optional?",
           "a": "Scanning is required before the item can ring, and it is logged, which is what keeps an ID check from being a compliance risk."
+        },
+        {
+          "q": "How much does a liquor store POS cost?",
+          "a": "Liquor stores use Express / Full Retail at $29.99 a month, with case-break inventory, mix-and-match pricing and age verification."
+        },
+        {
+          "q": "Can a liquor store POS break a case into singles without wrecking inventory?",
+          "a": "Yes. Case-break rules deduct the right units automatically when you sell singles out of a case."
         }
       ],
       "pain_points": [
@@ -595,19 +676,19 @@
       "product_ids": [
         "epay-retail"
       ],
-      "hero_image": "/img/industries/liqour-stores-hero.jpg",
+      "hero_image": "/img/industries/liquor-stores-hero.jpg",
       "gallery": [
         {
           "name": "Liquor Stores — floor / counter",
-          "file": "/img/industries/liqour-stores-1.jpg"
+          "file": "/img/industries/liquor-stores-1.jpg"
         },
         {
           "name": "Liquor Stores — the system in use",
-          "file": "/img/industries/liqour-stores-2.jpg"
+          "file": "/img/industries/liquor-stores-2.jpg"
         },
         {
           "name": "Liquor Stores — staff or detail shot",
-          "file": "/img/industries/liqour-stores-3.jpg"
+          "file": "/img/industries/liquor-stores-3.jpg"
         }
       ],
       "systems": [
@@ -646,6 +727,14 @@
         {
           "q": "How does age verification work?",
           "a": "A required ID scan runs before the item rings, with a stored audit trail behind it."
+        },
+        {
+          "q": "How much does a smoke shop POS cost?",
+          "a": "Smoke shops use Express / Full Retail at $29.99 a month, with age verification and variant-heavy catalogs."
+        },
+        {
+          "q": "Can I get a free POS system for my smoke shop?",
+          "a": "Qualifying merchants can get hardware placed at no upfront cost through Free Placement. It is a placement program, not a lease. Qualification is based on processing volume and confirmed in writing."
         }
       ],
       "pain_points": [
@@ -721,7 +810,15 @@
         },
         {
           "q": "Does it take EBT and WIC?",
-          "a": "EBT, WIC where applicable, and every card and wallet. The Retail plan, built for grocery, is $74.99 a month."
+          "a": "EBT, WIC where applicable, and every card and wallet. Express / Full Retail, built for grocery, is $29.99 a month."
+        },
+        {
+          "q": "How much does a grocery store POS cost?",
+          "a": "Grocery stores use Express / Full Retail at $29.99 a month, with scale support, department reporting and EBT."
+        },
+        {
+          "q": "Does a grocery POS take EBT and work with a scale?",
+          "a": "Yes. Direct scale integration prices weighed items at the register, and EBT is accepted along with cards and wallets. WIC is supported where applicable."
         }
       ],
       "pain_points": [
@@ -799,6 +896,14 @@
         {
           "q": "Can you tell which products actually make money?",
           "a": "Margin reporting breaks down by product, category and vendor."
+        },
+        {
+          "q": "How much does a specialty retail POS cost?",
+          "a": "Specialty retail stores use Express / Full Retail at $29.99 a month, with inventory that stays in sync across the counter and the storefront."
+        },
+        {
+          "q": "Can a retail POS keep store and online inventory in sync?",
+          "a": "Yes. One catalog covers the counter and the storefront, with promotions that run at the register."
         }
       ],
       "pain_points": [
@@ -861,7 +966,7 @@
       "slug": "quick-service",
       "name": "Quick Service",
       "category": "restaurant",
-      "recommended_plan": "lite",
+      "recommended_plan": "table",
       "meta_title": "Quick Service Restaurant POS System | EPAY POS",
       "meta_description": "POS built for quick service and fast casual — fast tickets, counter throughput, and delivery orders in the same queue as walk-ins.",
       "headline": "Move the Line Without Rushing the Order",
@@ -869,7 +974,7 @@
       "faqs": [
         {
           "q": "How much does a quick service restaurant POS cost?",
-          "a": "EPAY Table Mobile, suited to counter service, is $39.99 a month, and processing is a flat 2.3% + 5¢ or 0% under Consumer Choice. Free installation, staff training and 24/7 support are included with every plan."
+          "a": "The Full Service / Quick Serve Restaurant plan, suited to counter service, is $49.99 a month, and processing is a flat 2.3% + 5¢ or 0% under Consumer Choice. Free installation, staff training and 24/7 support are included with every plan."
         },
         {
           "q": "How do you stop the line backing up at lunch?",
@@ -878,6 +983,10 @@
         {
           "q": "Do delivery app orders need a separate tablet?",
           "a": "No. DoorDash, Uber Eats and Grubhub orders land in the same ticket queue as the counter, so delivery tablets do not pile up next to the register."
+        },
+        {
+          "q": "Can a QSR POS keep delivery orders in the same queue as walk-ins?",
+          "a": "Yes. Delivery app orders land in the same ticket queue as counter orders, so the kitchen sees one line of tickets."
         }
       ],
       "pain_points": [
@@ -940,7 +1049,7 @@
       "slug": "food-truck",
       "name": "Food Truck",
       "category": "restaurant",
-      "recommended_plan": "lite",
+      "recommended_plan": "table",
       "meta_title": "Food Truck POS System | EPAY POS",
       "meta_description": "A handheld POS for food trucks and mobile kitchens — works on LTE, keeps taking orders when signal drops, and handles a cash-heavy day.",
       "headline": "A Register That Fits in the Window",
@@ -956,7 +1065,11 @@
         },
         {
           "q": "Can you run a different menu at each event?",
-          "a": "You can swap menus per event without rebuilding the catalog each time. The plan for a truck is EPAY Table Mobile at $39.99 a month."
+          "a": "You can swap menus per event without rebuilding the catalog each time. A truck that needs a catalog uses Full Service / Quick Serve Restaurant at $49.99 a month. A truck that only needs to take cards can use EPAY Tap at $14.99 a month."
+        },
+        {
+          "q": "How much does a food truck POS cost?",
+          "a": "A truck that needs a catalog and modifiers uses the Full Service / Quick Serve Restaurant plan at $49.99 a month. A truck that only needs to take cards can use EPAY Tap at $14.99 a month."
         }
       ],
       "pain_points": [
@@ -1034,6 +1147,14 @@
         {
           "q": "Can guests pay at the table?",
           "a": "Payment at the table on a handheld, done in one trip, instead of the check being walked twice."
+        },
+        {
+          "q": "How much does a fine dining POS cost?",
+          "a": "Fine dining uses the Full Service / Quick Serve Restaurant plan at $49.99 a month, with coursing, seat numbers and payment at the table."
+        },
+        {
+          "q": "Can a fine dining POS course a meal without a terminal in the middle of the room?",
+          "a": "Yes. Coursing, seat-level ordering and tableside payment run on handhelds so the technology stays out of the dining room."
         }
       ],
       "pain_points": [
@@ -1113,6 +1234,14 @@
         {
           "q": "Can merch and to-go cans go on the same ticket as the taproom?",
           "a": "Yes. Retail inventory sits on the same ticket as the taproom, so merch and to-go cans are not rung on a separate system."
+        },
+        {
+          "q": "How much does a brewery taproom POS cost?",
+          "a": "Taprooms use the Full Service / Quick Serve Restaurant plan at $49.99 a month, with tabs, pour sizes and a taplist that can change mid-shift."
+        },
+        {
+          "q": "Can a taproom POS change the taplist without rebuilding the whole menu?",
+          "a": "Yes. The catalog can change as fast as the taplist, and retail can sales sit on the same ticket as pours."
         }
       ],
       "pain_points": [
@@ -1192,6 +1321,14 @@
         {
           "q": "Can two registers end up with different prices?",
           "a": "No. One catalog is pushed to every terminal at once."
+        },
+        {
+          "q": "How much does a pharmacy front-store POS cost?",
+          "a": "The retail floor uses Express / Full Retail at $29.99 a month. The pharmacy counter keeps its own system; EPAY runs the aisles, seasonal end caps and age-restricted shelf."
+        },
+        {
+          "q": "Does a pharmacy retail POS handle age-restricted items?",
+          "a": "Yes. Age verification runs at the register on the items that need it, alongside high-SKU inventory."
         }
       ],
       "pain_points": [
@@ -1270,6 +1407,14 @@
         {
           "q": "How are seasonal markdowns applied?",
           "a": "Promotions and mix-and-match pricing apply at the register automatically, rather than being worked out with a calculator."
+        },
+        {
+          "q": "How much does a boutique POS cost?",
+          "a": "Boutiques and apparel stores use Express / Full Retail at $29.99 a month, with size and color variants on one catalog."
+        },
+        {
+          "q": "Can an apparel POS tell a medium in black from a large in navy?",
+          "a": "Yes. Size and color variants are tracked separately, on the shop floor and online, so the stock count stays honest."
         }
       ],
       "pain_points": [
@@ -1348,6 +1493,14 @@
         {
           "q": "How do you catch a vendor cost increase?",
           "a": "Purchase orders and vendor cost tracking make a cost change visible, so margins do not quietly slip."
+        },
+        {
+          "q": "How much does a pet supply store POS cost?",
+          "a": "Pet supply stores use Express / Full Retail at $29.99 a month, with high SKU counts, bulk items and vendor cost tracking."
+        },
+        {
+          "q": "Can a pet store POS track what a regular bought last month?",
+          "a": "Yes. Customer purchase history sits with the catalog, which matters for pet retail where regulars buy on a cycle."
         }
       ],
       "pain_points": [
@@ -1506,6 +1659,14 @@
         {
           "q": "Can you take payment at the bay?",
           "a": "A handheld at the bay means payment happens where the work does, rather than at a desk nobody is standing at."
+        },
+        {
+          "q": "How much does an auto repair shop POS cost?",
+          "a": "See /pricing/ for the current software plans. Auto shops invoice by job, send a payment link, and take payment at the bay. Processing is a flat 2.3% + 5¢ or 0% with Consumer Choice."
+        },
+        {
+          "q": "Can an auto shop take payment when the job is done?",
+          "a": "Yes. Repair work is quoted, approved and finished at different moments, and the payment can be taken at the bay or by payment link."
         }
       ],
       "pain_points": [
@@ -1580,11 +1741,19 @@
         },
         {
           "q": "Does the card terminal need Wi-Fi?",
-          "a": "No. It runs on LTE, so it works in a basement or a new build. The Terminal plan is $17.99 a month."
+          "a": "No. It runs on LTE, so it works in a basement or a new build. EPAY Tap is $14.99 a month."
         },
         {
           "q": "How do you track a deposit against a final balance?",
           "a": "Both sit on the same customer record, so what is outstanding is never a guess."
+        },
+        {
+          "q": "How much does a card terminal for home services cost?",
+          "a": "EPAY Tap, the standalone terminal and handheld plan, is $14.99 a month. Processing is a flat 2.3% + 5¢ or 0% with Consumer Choice, and the Mini runs on LTE."
+        },
+        {
+          "q": "Can a contractor take a card payment at the customer's door?",
+          "a": "Yes. Send a payment link when the job is signed off, or take the card on the handheld. The Mini runs on LTE, so it works in a basement or a new build."
         }
       ],
       "pain_points": [
@@ -1661,7 +1830,15 @@
         },
         {
           "q": "Can you see what is outstanding without a spreadsheet?",
-          "a": "Open and paid invoices appear in the same reporting as everything else. The Terminal plan, suited to professional services, is $17.99 a month."
+          "a": "Open and paid invoices appear in the same reporting as everything else. EPAY Tap, suited to professional services, is $14.99 a month."
+        },
+        {
+          "q": "How much does invoicing and card payment cost for a professional office?",
+          "a": "EPAY Tap is $14.99 a month for businesses that mainly need to take payments. Payment links, invoices and next-day funding are part of the EPAY setup."
+        },
+        {
+          "q": "Can clients pay an invoice without mailing a cheque?",
+          "a": "Yes. Put a payment link on the invoice so most people pay the day they get it. Open and paid invoices appear in the same reporting."
         }
       ],
       "pain_points": [

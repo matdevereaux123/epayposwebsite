@@ -1,5 +1,5 @@
 [build]
-  command = "npm run build"
+  command = "npm run build && node scripts/indexnow.mjs"
   publish = "dist"
 
 [build.environment]
@@ -57,6 +57,42 @@
   to = "/sign-up"
   status = 301
   force = true
+
+# Misspelled liquor slug and the old hardware hub. The pages now live at
+# /liquor-stores/ and /hardware/; these 301s keep ranking history.
+[[redirects]]
+  from = "/liqour-stores"
+  to = "/liquor-stores/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/liqour-stores/"
+  to = "/liquor-stores/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/epay-products-1"
+  to = "/hardware/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/epay-products-1/"
+  to = "/hardware/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/epay-products-1/*"
+  to = "/hardware/:splat"
+  status = 301
+
+[[redirects]]
+  from = "/sitemap.xml"
+  to = "/sitemap-index.xml"
+  status = 301
 
 # Partner links. Someone arriving from Palm Tree Pay Tech uses epaypos.net/pt;
 # it lands on the ordinary homepage carrying the tag, which the site stores for

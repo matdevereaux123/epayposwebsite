@@ -5,7 +5,7 @@
 import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import LeadForm from "../../components/LeadForm.astro";
-import { site, enquiry } from "../../lib/content";
+import { site, enquiry, faqSchema } from "../../lib/content";
 import { publishedPosts, draftPosts, showDrafts, readingMinutes, formatDate, relatedLinks, type Post } from "../../lib/blog";
 
 export async function getStaticPaths() {
@@ -19,6 +19,21 @@ const d = post.data;
 const b = (site as any).blog;
 const url = new URL(`/blog/${post.id}`, site.brand.domain).href;
 const related = relatedLinks(d.related);
+const heading = d.heading ?? d.title;
+const body = post.body ?? "";
+const faqStart = body.search(/^## Common questions\s*$/m);
+const postFaqs: { q: string; a: string }[] = [];
+if (faqStart !== -1) {
+  const block = body.slice(faqStart);
+  const parts = block.split(/^### /m).slice(1);
+  for (const part of parts) {
+    const nl = part.indexOf("\n");
+    const q = (nl === -1 ? part : part.slice(0, nl)).trim();
+    const a = (nl === -1 ? "" : part.slice(nl)).replace(/^## .*/ms, "").trim();
+    if (q && a) postFaqs.push({ q, a });
+  }
+}
+const postFaqSchema = faqSchema(postFaqs);
 
 const articleSchema = {
   "@context": "https://schema.org",
@@ -43,7 +58,7 @@ const articleSchema = {
   modified={(d.updated ?? d.published).toISOString()}
   noindex={d.draft}
   crumbs={[{ name: "Home", href: "/" }, { name: "Blog", href: "/blog" }, { name: d.title, href: `/blog/${post.id}` }]}
-  schema={articleSchema}
+  schema={postFaqSchema ? [articleSchema, postFaqSchema] : articleSchema}
 >
   {d.draft && (
     <div class="bp-draft" role="note">
@@ -55,11 +70,11 @@ const articleSchema = {
     <header class="band band--deck bp-head">
       <div class="wrap bp-narrow rise">
         <p class="mono-label">
-          <a href="/blog">Blog</a>{" · "}
+          <a href="/blog/">Blog</a>{" · "}
           <time datetime={d.published.toISOString()}>{formatDate(d.published)}</time>
           {" · "}{readingMinutes(post)} min read
         </p>
-        <h1>{d.title}</h1>
+        <h1>{heading}</h1>
         <p class="lede">{d.description}</p>
       </div>
     </header>

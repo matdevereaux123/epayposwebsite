@@ -223,7 +223,26 @@ export function money(n: number): string {
 }
 
 export function planById(id: string) {
-  return pricing.plans.find((p) => p.id === id);
+  // salon-spa still recommends the retired "lite" id. Map it to EPAY Salon
+  // without editing that page's content.
+  const resolved = id === "lite" ? "salon" : id;
+  return pricing.plans.find((p) => p.id === resolved);
+}
+
+/** Internal paths get a trailing slash so a click does not take a 301 hop. */
+export function slash(href: string): string {
+  if (!href || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:") || href.startsWith("#")) {
+    return href;
+  }
+  const hash = href.indexOf("#");
+  const query = href.indexOf("?");
+  let cut = href.length;
+  if (hash !== -1) cut = Math.min(cut, hash);
+  if (query !== -1) cut = Math.min(cut, query);
+  const path = href.slice(0, cut);
+  const rest = href.slice(cut);
+  if (path === "/" || path.endsWith("/")) return href;
+  return path + "/" + rest;
 }
 
 /**
@@ -251,7 +270,8 @@ export function featureCategoryById(id: string) {
 
 /** Cheapest plan — used in hero copy so the number can never go stale. */
 export function startingPrice(): number {
-  return Math.min(...pricing.plans.map((p) => p.price));
+  const live = pricing.plans.filter((p: any) => !p.waitlist);
+  return Math.min(...live.map((p) => p.price));
 }
 
 /** Section headings. Never hardcode a heading into a page — add it to headings.json. */

@@ -68,7 +68,7 @@
       "faqs": [
         {
           "q": "How much does the EPAY Table POS cost?",
-          "a": "The hardware is $1,199.99 to buy or $59.99 a month on a lease, and the EPAY Table software plan is $69.99 a month. Hardware is placed free for merchants who qualify on volume."
+          "a": "The hardware is $1,199.99 to buy or $59.99 a month on a lease, and the Full Service / Quick Serve Restaurant software plan is $49.99 a month. Hardware is placed free for merchants who qualify on volume."
         },
         {
           "q": "Does EPAY Table handle split checks and seat-level ordering?",
@@ -122,7 +122,7 @@
       "faqs": [
         {
           "q": "How much does the EPAY Retail POS cost?",
-          "a": "$1,299.99 to buy or $59.99 a month on a lease, plus the Retail software plan at $74.99 a month. Free Placement covers the hardware for qualifying merchants."
+          "a": "$1,299.99 to buy or $59.99 a month on a lease, plus Express / Full Retail at $29.99 a month. Free Placement covers the hardware for qualifying merchants."
         },
         {
           "q": "Does it support a barcode scanner and a scale?",
@@ -267,7 +267,7 @@
     "eyebrow": "Our equipment",
     "heading": "The Full EPAY Lineup"
   },
-  "_note_on_carousel": "Heading for the carousel at the top of /epay-products-1. It shows every entry in `products`, in this order — reorder here to reorder the carousel.",
+  "_note_on_carousel": "Heading for the carousel at the top of /hardware. It shows every entry in `products`, in this order — reorder here to reorder the carousel.",
   "_note_on_stations": "EPAY Stations was removed — Matt confirmed it is the same unit as EPAY Retail. Every industry that listed epay-stations now lists epay-retail instead. The 'EPAY Station Receipt Rolls' accessory keeps its name because that is the SKU on the live store.",
   "_note_on_free_kds": "kitchen-display has free_with_lease: true — the builder charges no lease for it as long as at least one chargeable system is on the lease. Leasing a KDS on its own still costs the lease rate. It is still a normal purchase price on the buy-outright path.",
   "_note_on_feature_bullets": "Table and Kitchen Display bullets are taken verbatim from the live epaypos.net product page. EPAY MINI and EPAY RETAIL bullets were written from their `specs` here, NOT copied from the live site: that page currently lists Retail's features as 'drag-and-drop floor plans, split checks, merge tables, course firing' — the Table copy pasted onto the Retail product. Fix it on Wix too.",

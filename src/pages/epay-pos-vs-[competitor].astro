@@ -1,0 +1,141 @@
+---
+// Comparison pages. One template, one page per entry in content/compare.json.
+import Base from "../layouts/Base.astro";
+import FaqBlock from "../components/FaqBlock.astro";
+import compareData from "../../content/compare.json";
+import { pricing, money, site, faqSchema } from "../lib/content";
+
+export function getStaticPaths() {
+  return (compareData as any).pages.map((page: any) => ({
+    params: { competitor: page.slug },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props as any;
+const shared = (compareData as any).shared;
+const faqs = [shared.dual_faq, ...page.faqs];
+// Dual-pricing FAQ is shared wording; keep it after the cost question so the
+// first answer on each page stays unique to that competitor.
+const pageFaqs = [page.faqs[0], shared.dual_faq, ...page.faqs.slice(1)];
+const others = (compareData as any).pages.filter((p: any) => p.slug !== page.slug);
+const rows = [
+  ["Monthly software", shared.epay_software, page.competitor.software],
+  ["Card processing", shared.epay_processing, page.competitor.processing],
+  ["Dual pricing", shared.epay_dual, page.competitor.dual],
+  ["Hardware", shared.epay_hardware, page.competitor.hardware],
+  ["Setup", shared.epay_setup, page.competitor.setup],
+  ["Support", shared.epay_support, page.competitor.support],
+  ["Funding", shared.epay_funding, page.competitor.funding],
+  ["Contract", shared.epay_contract, page.competitor.contract],
+];
+const schema = faqSchema(pageFaqs);
+---
+
+<Base title={page.meta_title} description={page.meta_description} schema={schema ?? undefined}>
+  <section class="band band--deck hero">
+    <div class="wrap">
+      <p class="mono-label">{shared.eyebrow}</p>
+      <h1>{page.h1}</h1>
+      <p class="lede">{page.lede}</p>
+      <div class="actions">
+        <a class="btn btn--primary" href={shared.cta_primary.href}>{shared.cta_primary.label}</a>
+        <a class="btn btn--ghost" href={shared.cta_secondary.href}>{shared.cta_secondary.label}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--dark">
+    <div class="wrap">
+      <p class="mono-label">{shared.table_eyebrow}</p>
+      <h2>{page.table_heading}</h2>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Topic</th>
+              <th>EPAY POS</th>
+              <th>{page.name}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr>
+                <th>{row[0]}</th>
+                <td>{row[1]}</td>
+                <td>{row[2]}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="note">{page.note}</p>
+      {page.note_link && (
+        <p><a href={page.note_link.href}>{page.note_link.label}</a></p>
+      )}
+      <p class="fine">{page.disclaimer}</p>
+    </div>
+  </section>
+
+  <section class="band band--surface">
+    <div class="wrap">
+      <p class="mono-label">{shared.plans_eyebrow}</p>
+      <h2>{shared.plans_heading}</h2>
+      <p class="lede">{shared.plans_lede}</p>
+      <ul class="plans">
+        {pricing.plans.map((plan) => (
+          <li>
+            <strong>{plan.name}</strong>
+            {" "}
+            {plan.waitlist ? "· Waitlist / Coming Soon " : ""}
+            {money(plan.price)}/{plan.interval}
+          </li>
+        ))}
+      </ul>
+      <a class="btn btn--ghost" href={shared.plans_link.href}>{shared.plans_link.label}</a>
+    </div>
+  </section>
+
+  <section class="band band--brand">
+    <div class="wrap">
+      <p class="mono-label">{shared.quote_eyebrow}</p>
+      <h2>{page.quote_heading}</h2>
+      <p class="lede">{shared.quote_body}</p>
+      <div class="actions">
+        <a class="btn btn--primary" href={shared.cta_secondary.href}>{shared.cta_secondary.label}</a>
+        <a class="btn btn--ghost" href={shared.cta_primary.href}>{shared.cta_primary.label}</a>
+      </div>
+    </div>
+  </section>
+
+  <FaqBlock faqs={pageFaqs} heading={`${page.h1}: ${shared.faq_heading_suffix}`} moreHref="/pricing/" />
+
+  <section class="band band--dark">
+    <div class="wrap">
+      <p class="mono-label">{shared.others_label}</p>
+      <ul class="others">
+        {others.map((o: any) => (
+          <li><a href={`/epay-pos-vs-${o.slug}/`}>EPAY POS vs {o.name}</a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-block: clamp(4rem, 10vw, 8rem) clamp(2.5rem, 5vw, 4rem); }
+  .hero h1 { max-width: 18ch; }
+  .tablewrap { overflow-x: auto; margin-top: 1.5rem; }
+  table { width: 100%; border-collapse: collapse; font-size: var(--small); }
+  th, td { text-align: left; vertical-align: top; padding: 0.75rem 0.7rem; border-top: 1px solid var(--rule); }
+  thead th { color: var(--text); font-family: var(--font-display); }
+  tbody th { color: var(--text); width: 9rem; }
+  td { color: var(--text-muted); }
+  .note { margin-top: 1.5rem; max-width: 68ch; }
+  .fine { margin-top: 0.75rem; font-size: var(--small); color: var(--text-muted); max-width: 68ch; }
+  .plans { margin: 1.25rem 0 1.5rem; }
+  .plans li { padding-block: 0.55rem; border-top: 1px solid var(--rule); }
+  .others { margin-top: 1rem; }
+  .others li { padding-block: 0.45rem; }
+  .others a { color: var(--accent-deep); }
+</style>

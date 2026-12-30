@@ -1,0 +1,123 @@
+---
+import Base from "../layouts/Base.astro";
+import FaqBlock from "../components/FaqBlock.astro";
+import data from "../../content/sales-partners.json";
+import { pricing, money, faqSchema } from "../lib/content";
+
+const c = data as any;
+const schema = faqSchema(c.faqs);
+---
+
+<Base title={c.meta_title} description={c.meta_description} schema={schema ?? undefined}>
+  <section class="band band--deck hero">
+    <div class="wrap">
+      <p class="mono-label">{c.eyebrow}</p>
+      <h1>{c.h1}</h1>
+      <p class="lede">{c.lede}</p>
+      <div class="actions">
+        <a class="btn btn--primary" href={c.cta_primary.href}>{c.cta_primary.label}</a>
+        <a class="btn btn--ghost" href={c.cta_secondary.href}>{c.cta_secondary.label}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--dark">
+    <div class="wrap split">
+      <div>
+        <p class="mono-label">{c.who_eyebrow}</p>
+        <h2>{c.who_heading}</h2>
+        <ul>{c.who.map((item: string) => <li>{item}</li>)}</ul>
+      </div>
+      <div>
+        <p class="mono-label">{c.where_label}</p>
+        <ul>{c.where.map((item: string) => <li>{item}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--surface">
+    <div class="wrap">
+      <p class="mono-label">{c.lineup_eyebrow}</p>
+      <h2>{c.lineup_heading}</h2>
+      <p class="lede">{c.lineup_lede}</p>
+      <ul class="plans">
+        {pricing.plans.map((plan) => (
+          <li>
+            <strong>{plan.name}</strong>
+            {" "}
+            {plan.waitlist ? "· Waitlist / Coming Soon " : ""}
+            {money(plan.price)}/{plan.interval}
+          </li>
+        ))}
+      </ul>
+      <p>{c.promote_note}</p>
+      <a class="btn btn--ghost" href={c.pricing_link.href}>{c.pricing_link.label}</a>
+    </div>
+  </section>
+
+  <section class="band band--dark">
+    <div class="wrap">
+      <p class="mono-label">{c.why_eyebrow}</p>
+      <h2>{c.why_heading}</h2>
+      <div class="grid grid--2">
+        {c.why.map((item: any) => (
+          <article class="card">
+            <h3>{item.name}</h3>
+            <p>{item.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--light">
+    <div class="wrap">
+      <p class="mono-label">{c.residuals_eyebrow}</p>
+      <h2>{c.residuals_heading}</h2>
+      <p class="lede">{c.residuals_body}</p>
+      <a class="btn btn--primary" href={c.cta_primary.href}>{c.cta_primary.label}</a>
+    </div>
+  </section>
+
+  <section class="band band--dark">
+    <div class="wrap">
+      <p class="mono-label">{c.steps_eyebrow}</p>
+      <h2>{c.steps_heading}</h2>
+      <ol class="steps">
+        {c.steps.map((step: any) => (
+          <li>
+            <p class="mono-label">{step.n}</p>
+            <h3>{step.name}</h3>
+            <p>{step.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="band band--brand">
+    <div class="wrap">
+      <p class="mono-label">{c.close_eyebrow}</p>
+      <h2>{c.close_heading}</h2>
+      <p class="lede">{c.close_body}</p>
+      <div class="actions">
+        <a class="btn btn--primary" href={c.cta_primary.href}>{c.cta_primary.label}</a>
+        <a class="btn btn--ghost" href={c.cta_secondary.href}>{c.cta_secondary.label}</a>
+      </div>
+    </div>
+  </section>
+
+  <FaqBlock faqs={c.faqs} eyebrow={c.faq_eyebrow} heading={c.faq_heading} moreHref="/pricing/" />
+</Base>
+
+<style>
+  .hero { padding-block: clamp(4rem, 10vw, 8rem) clamp(2.5rem, 5vw, 4rem); }
+  .hero h1 { max-width: 20ch; }
+  .split { display: grid; gap: 2rem; }
+  @media (min-width: 800px) { .split { grid-template-columns: 1fr 1fr; } }
+  .split li, .plans li { padding-block: 0.55rem; border-top: 1px solid var(--rule); }
+  .plans { margin: 1.25rem 0; }
+  .steps { display: grid; gap: 1.25rem; margin-top: 1.5rem; }
+  @media (min-width: 800px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+  .steps h3 { margin: 0.35rem 0; }
+</style>

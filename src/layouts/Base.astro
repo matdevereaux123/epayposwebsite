@@ -3,7 +3,7 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import LeadMagnets from "../components/LeadMagnets.astro";
 import EnquiryDialog from "../components/EnquiryDialog.astro";
-import { site, partnerConfig, reviewSchema, postalAddress } from "../lib/content";
+import { site, partnerConfig, reviewSchema, postalAddress, slash } from "../lib/content";
 import applicationData from "../../content/application.json";
 
 const partnerCfg = partnerConfig();
@@ -68,38 +68,47 @@ const buildAt = new Date().toISOString();
 const lb = ((site as any).local_business ?? {}) as any;
 const localBusiness = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  name: site.brand.name,
-  url: site.brand.domain,
-  email: site.contact.email,
-  telephone: site.contact.phone,
-  address: postalAddress(),
-  logo: new URL(site.brand.logo, site.brand.domain).href,
-  image: new URL(site.brand.share_image, site.brand.domain).href,
-  sameAs: Object.values(site.social),
-  // The local-pack fields, from site.json > local_business. Each one is
-  // spread in only when it has a value, so a field Matt has not supplied yet
-  // leaves no empty property behind — a blank geo or a guessed set of opening
-  // hours is worse for local ranking than their absence.
-  ...(lb.description ? { description: lb.description } : {}),
-  ...(lb.price_range ? { priceRange: lb.price_range } : {}),
-  ...(lb.area_served?.length ? { areaServed: lb.area_served } : {}),
-  ...(lb.geo?.latitude && lb.geo?.longitude
-    ? { geo: { "@type": "GeoCoordinates", latitude: lb.geo.latitude, longitude: lb.geo.longitude } }
-    : {}),
-  // Review / aggregateRating, from real entries in testimonials.json. Empty
-  // file means these keys are absent entirely.
-  ...reviewSchema(),
-  ...(lb.hours?.spec?.length
-    ? {
-        openingHoursSpecification: lb.hours.spec.map((h: any) => ({
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: h.days,
-          opens: h.opens,
-          closes: h.closes,
-        })),
-      }
-    : {}),
+  "@graph": [
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://epaypos.net/#organization",
+      name: site.brand.name,
+      url: "https://epaypos.net/",
+      email: site.contact.email,
+      telephone: "+1-947-228-7226",
+      address: postalAddress(),
+      logo: new URL(site.brand.logo, site.brand.domain).href,
+      image: new URL(site.brand.share_image, site.brand.domain).href,
+      sameAs: (site as any).schema_same_as ?? Object.values(site.social),
+      ...((site as any).schema_disambiguating
+        ? { disambiguatingDescription: (site as any).schema_disambiguating }
+        : {}),
+      ...(lb.description ? { description: lb.description } : {}),
+      ...(lb.price_range ? { priceRange: lb.price_range } : {}),
+      ...(lb.area_served?.length ? { areaServed: lb.area_served } : {}),
+      ...(lb.geo?.latitude && lb.geo?.longitude
+        ? { geo: { "@type": "GeoCoordinates", latitude: lb.geo.latitude, longitude: lb.geo.longitude } }
+        : {}),
+      ...reviewSchema(),
+      ...(lb.hours?.spec?.length
+        ? {
+            openingHoursSpecification: lb.hours.spec.map((h: any) => ({
+              "@type": "OpeningHoursSpecification",
+              dayOfWeek: h.days,
+              opens: h.opens,
+              closes: h.closes,
+            })),
+          }
+        : {}),
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://epaypos.net/#website",
+      name: site.brand.name,
+      url: "https://epaypos.net/",
+      publisher: { "@id": "https://epaypos.net/#organization" },
+    },
+  ],
 };
 const shareImage = new URL(site.brand.share_image, Astro.site ?? site.brand.domain).href;
 
@@ -111,7 +120,7 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const pageName = title.split(" | ")[0].split(" — ")[0];
 const sectionFor: Record<string, Crumb> = {
   blog: { name: "Blog", href: "/blog" },
-  product: { name: "Products", href: "/epay-products-1" },
+  product: { name: "Products", href: "/hardware" },
 };
 const autoCrumbs: Crumb[] =
   path === "/"
@@ -131,17 +140,14 @@ const breadcrumbSchema =
           "@type": "ListItem",
           position: i + 1,
           name: c.name,
-          item: new URL(c.href, site.brand.domain).href,
+          item: new URL(slash(c.href), site.brand.domain).href,
         })),
       }
     : null;
 
 // The homepage also names the site itself, which helps Google show the
 // brand name in results.
-const websiteSchema =
-  path === "/"
-    ? { "@context": "https://schema.org", "@type": "WebSite", name: site.brand.name, url: site.brand.domain }
-    : null;
+const websiteSchema = null;
 
 // Typefaces come from src/lib/fonts.ts — the single place they're configured.
 const fontsHref = googleFontsHref();
@@ -201,8 +207,8 @@ const fontsHref = googleFontsHref();
 
     {/* Self-hosted body face. Preloaded so it is in hand before first paint —
         that is what stops the swap from reflowing the page. */}
-    <link rel="preload" href="/fonts/source-sans-pro-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/source-sans-pro-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/source-sans-pro-400.woff2/" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/source-sans-pro-600.woff2/" as="font" type="font/woff2" crossorigin />
 
     {/* Only emitted if a family is still set to load from Google — none are. */}
     {fontsHref && (
@@ -307,5 +313,6 @@ const fontsHref = googleFontsHref();
         window.EPAY_CRM = crm;
       })();
     </script>
+    <script is:inline src="/attribution.js"></script>
   </body>
 </html>

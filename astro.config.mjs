@@ -37,6 +37,7 @@ export default defineConfig({
   // declaring its real address to be one that bounces back. Keep this and the
   // Netlify host in agreement; changing it changes no page slug.
   site: "https://epaypos.net",
+  trailingSlash: "always",
 
   // Astro's default asset folder is "_astro". The leading underscore is a
   // reserved prefix when the built site is published as a Claude Artifact for

@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import BatchLine from "../components/BatchLine.astro";
-import { pricing, faqs, money, site, startingPrice, headings } from "../lib/content";
+import { pricing, faqs, money, site, startingPrice, headings, slash } from "../lib/content";
 
 const choose = (pricing as any).choose;
 const custom = (pricing as any).custom;
@@ -23,12 +23,38 @@ const faqSchema = {
     acceptedAnswer: { "@type": "Answer", text: f.a },
   })),
 };
+
+const softwareSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "EPAY POS",
+  applicationCategory: "BusinessApplication",
+  description:
+    "Point-of-sale software for independent restaurants, retail stores and salons, with flat 2.3% + 5¢ or 0% Consumer Choice dual-pricing card processing.",
+  url: "https://epaypos.net/pricing/",
+  publisher: { "@id": "https://epaypos.net/#organization" },
+  offers: pricing.plans.map((plan: any) => ({
+    "@type": "Offer",
+    name: plan.name,
+    price: plan.price.toFixed(2),
+    priceCurrency: "USD",
+    availability: plan.waitlist ? "https://schema.org/PreOrder" : "https://schema.org/InStock",
+    url: "https://epaypos.net/pricing/",
+    priceSpecification: {
+      "@type": "UnitPriceSpecification",
+      price: plan.price.toFixed(2),
+      priceCurrency: "USD",
+      unitCode: "MON",
+      referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" },
+    },
+  })),
+};
 ---
 
 <Base
   title={`POS Pricing & Processing Rates | ${site.brand.name}`}
   description={`Software from ${money(startingPrice())}/mo. Flat ${pricing.processing.flat_rate.display} processing or 0% with cash discount. No long-term contract.`}
-  schema={faqSchema}
+  schema={[faqSchema, softwareSchema]}
 >
   <section class="band band--deck hero">
     <div class="wrap">
@@ -74,18 +100,19 @@ const faqSchema = {
     <div class="wrap">
       <p class="mono-label">Software plans</p>
       <h2>{headings.shared.plans}</h2>
-      <div class="grid grid--4">
-        {pricing.plans.map((plan) => (
+      <div class="grid grid--3">
+        {pricing.plans.map((plan: any) => (
           <article class={`card reveal plan ${plan.highlight ? "plan--hl" : ""}`}>
             {plan.highlight && <p class="mono-label">{plan.badge}</p>}
+            {plan.waitlist && <p class="mono-label plan__status">{plan.status}</p>}
             <h2 class="plan__name">{plan.name}</h2>
             <p class="price">{money(plan.price)}<span class="plan__int">/{plan.interval}</span></p>
             <p class="plan__for">{plan.best_for}</p>
-            <a class={`btn ${plan.highlight ? "btn--primary" : "btn--ghost"} plan__cta`} href={site.cta.primary.href}>
-              {site.cta.primary.label}
+            <a class={`btn ${plan.highlight ? "btn--primary" : "btn--ghost"} plan__cta`} href={slash(site.cta.primary.href)}>
+              {plan.cta_label ?? site.cta.primary.label}
             </a>
             <ul class="plan__list">
-              {plan.features.map((f) => <li>{f}</li>)}
+              {plan.features.map((f: string) => <li>{f}</li>)}
             </ul>
           </article>
         ))}
