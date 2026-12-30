@@ -61,7 +61,7 @@ const schema = {
     <div class="wrap item__grid">
       <div class="rise">
         <p class="mono-label">
-          <a href="/shop">{s.page.heading}</a>{category ? ` · ${category.name}` : ""}
+          <a href="/shop/">{s.page.heading}</a>{category ? ` · ${category.name}` : ""}
         </p>
         <h1>{item.name}</h1>
         {(item.spec || item.pack) && (
@@ -77,7 +77,7 @@ const schema = {
           ) : (
             <a class="btn btn--primary" href="#ask">{ip.ask_label}</a>
           )}
-          <a class="btn btn--ghost" href="/shop">{ip.back_label}</a>
+          <a class="btn btn--ghost" href="/shop/">{ip.back_label}</a>
         </div>
         <p class="item__note">{ip.ships_note}</p>
       </div>
@@ -96,7 +96,7 @@ const schema = {
         <dt>Price</dt>
         <dd>{item.price !== null ? `${money(item.price)} plus tax` : "Ask us for a quote"}</dd>
         {item.in_builder && (
-          <><dt>System builder</dt><dd><a href="/epay-products-1#build">Add it while pricing a system</a></dd></>
+          <><dt>System builder</dt><dd><a href="/hardware/#build">Add it while pricing a system</a></dd></>
         )}
       </dl>
       {!canBuy && <p class="item__buynote">{ip.buy.note}</p>}

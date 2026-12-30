@@ -1,0 +1,12 @@
+---
+// Hidden attribution fields. Netlify only records fields present in the
+// deployed HTML, so they are rendered empty and filled by the Base script.
+const fields = [
+  "ft_source", "ft_medium", "ft_campaign", "ft_content", "ft_term",
+  "ft_referrer", "ft_landing", "ft_ai_platform", "ft_time",
+  "lt_source", "lt_medium", "lt_campaign", "lt_content", "lt_term",
+  "lt_referrer", "lt_landing", "lt_ai_platform",
+  "visit_count", "session_pages", "submit_page",
+];
+---
+{fields.map((name) => <input type="hidden" name={name} value="" data-attr={name} />)}

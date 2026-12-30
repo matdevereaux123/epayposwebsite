@@ -269,6 +269,26 @@ const defaultPlan = c.plans.find((p: any) => p.id === c.defaults.plan_id) ?? c.p
             <label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
           </p>
           <input type="hidden" name="subject" value={c.form.email_subject} />
+          <input type="hidden" name="ft_source" value="" />
+          <input type="hidden" name="ft_medium" value="" />
+          <input type="hidden" name="ft_campaign" value="" />
+          <input type="hidden" name="ft_content" value="" />
+          <input type="hidden" name="ft_term" value="" />
+          <input type="hidden" name="ft_referrer" value="" />
+          <input type="hidden" name="ft_landing" value="" />
+          <input type="hidden" name="ft_ai_platform" value="" />
+          <input type="hidden" name="ft_time" value="" />
+          <input type="hidden" name="lt_source" value="" />
+          <input type="hidden" name="lt_medium" value="" />
+          <input type="hidden" name="lt_campaign" value="" />
+          <input type="hidden" name="lt_content" value="" />
+          <input type="hidden" name="lt_term" value="" />
+          <input type="hidden" name="lt_referrer" value="" />
+          <input type="hidden" name="lt_landing" value="" />
+          <input type="hidden" name="lt_ai_platform" value="" />
+          <input type="hidden" name="visit_count" value="" />
+          <input type="hidden" name="session_pages" value="" />
+          <input type="hidden" name="submit_page" value="" />
 
           <label class="sc__label" for="sc-name">Your name</label>
           <input type="text" id="sc-name" name="name" autocomplete="name" required />
@@ -580,6 +600,12 @@ const defaultPlan = c.plans.find((p: any) => p.id === c.defaults.plan_id) ?? c.p
         ["SMS opt-in", sms ? "Yes" : "No"],
       ];
       if (statementFile) details.push(["Statement filename", statementFile.name]);
+      try {
+        if (typeof (window as any).epayAttr?.fill === "function") (window as any).epayAttr.fill(form);
+        if (typeof (window as any).epayAttr?.details === "function") {
+          (window as any).epayAttr.details().forEach((pair: [string, string]) => details.push(pair));
+        }
+      } catch (e) {}
 
       const submit = form.querySelector<HTMLButtonElement>("button[type='submit']");
       const original = submit?.textContent || "";

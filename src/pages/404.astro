@@ -9,9 +9,9 @@ import { industries, headings } from "../lib/content";
       <h1>{headings.system.not_found}</h1>
       <p class="lede">It may have moved. Here's where most people are headed:</p>
       <ul class="nf__list">
-        <li><a href="/pricing">Pricing</a></li>
-        <li><a href="/epay-products-1">Hardware</a></li>
-        <li><a href="/book-a-demo">Book a demo</a></li>
+        <li><a href="/pricing/">Pricing</a></li>
+        <li><a href="/hardware/">Hardware</a></li>
+        <li><a href="/book-a-demo/">Book a demo</a></li>
         {industries.slice(0, 4).map((i) => <li><a href={`/${i.slug}`}>{i.name}</a></li>)}
       </ul>
     </div>

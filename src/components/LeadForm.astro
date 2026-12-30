@@ -14,6 +14,7 @@
 // give you. Only two others exist: `lead-magnet` (gated downloads) and
 // `application-alert` (the sign-up flow posts it itself).
 import { industries, enquiry, equipmentOptions } from "../lib/content";
+import AttributionFields from "./AttributionFields.astro";
 
 interface Props {
   name: string;
@@ -97,6 +98,7 @@ const volumeBands = [
   <input type="hidden" name="source_button" data-source-button value={source} />
   <input type="hidden" name="source_page" data-source-page value={Astro.url.pathname} />
   <input type="hidden" name="partner" data-partner value="" />
+  <AttributionFields />
 
   <div class="lf__row">
     <label class="lf__field">
@@ -314,13 +316,23 @@ const volumeBands = [
       // First line names where the lead came from, so it reads as a Palm Tree
       // lead at a glance even before anyone checks the linked partner.
       const via = partnerRouted ? "Via " + partner.name : "Via epaypos.net";
+      try {
+        if (typeof (window as any).epayAttr?.fill === "function") (window as any).epayAttr.fill(form);
+      } catch (e) {}
+      let attrNote = "";
+      try {
+        if (typeof (window as any).epayAttr?.note === "function") attrNote = (window as any).epayAttr.note(form);
+      } catch (e) {}
       const notes = [
         via + " — " + (form.getAttribute("name") || "form") + " form, " + location.pathname,
         value("message"),
         value("current_pos") && "Currently on " + value("current_pos"),
         value("reason") && "Reason: " + value("reason"),
         value("item_name") && "Interested in: " + value("item_name"),
-      ].filter(Boolean).join(" · ");
+        value("source_button") && "Button: " + value("source_button"),
+        value("source_page") && "Source page: " + value("source_page"),
+        attrNote,
+      ].filter(Boolean).join(" · ").slice(0, 1000);
 
       try {
         const res = await fetch(crm.url + "/rest/v1/rpc/public_submit_lead_form", {

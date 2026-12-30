@@ -64,6 +64,26 @@ const items = lm.items as any[];
       >
         <input type="hidden" name="form-name" value={lm.form_name} />
         <input type="hidden" name="download" data-download-field />
+        <input type="hidden" name="ft_source" value="" />
+        <input type="hidden" name="ft_medium" value="" />
+        <input type="hidden" name="ft_campaign" value="" />
+        <input type="hidden" name="ft_content" value="" />
+        <input type="hidden" name="ft_term" value="" />
+        <input type="hidden" name="ft_referrer" value="" />
+        <input type="hidden" name="ft_landing" value="" />
+        <input type="hidden" name="ft_ai_platform" value="" />
+        <input type="hidden" name="ft_time" value="" />
+        <input type="hidden" name="lt_source" value="" />
+        <input type="hidden" name="lt_medium" value="" />
+        <input type="hidden" name="lt_campaign" value="" />
+        <input type="hidden" name="lt_content" value="" />
+        <input type="hidden" name="lt_term" value="" />
+        <input type="hidden" name="lt_referrer" value="" />
+        <input type="hidden" name="lt_landing" value="" />
+        <input type="hidden" name="lt_ai_platform" value="" />
+        <input type="hidden" name="visit_count" value="" />
+        <input type="hidden" name="session_pages" value="" />
+        <input type="hidden" name="submit_page" value="" />
         <p class="visually-hidden"><label>Leave this empty: <input name="bot-field" /></label></p>
         <label class="lm__field"><span>Your name</span><input type="text" name="name" required autocomplete="name" /></label>
         <label class="lm__field"><span>Email</span><input type="email" name="email" required autocomplete="email" /></label>
@@ -170,6 +190,9 @@ const items = lm.items as any[];
       if (!form.reportValidity()) return;
       const btn = form.querySelector("button[type=submit]");
       btn.disabled = true;
+      try {
+        if (typeof (window as any).epayAttr?.fill === "function") (window as any).epayAttr.fill(form);
+      } catch (e) {}
       try {
         await fetch("/", {
           method: "POST",
