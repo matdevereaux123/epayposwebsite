@@ -601,9 +601,9 @@ const defaultPlan = c.plans.find((p: any) => p.id === c.defaults.plan_id) ?? c.p
       ];
       if (statementFile) details.push(["Statement filename", statementFile.name]);
       try {
-        if (typeof (window as any).epayAttr?.fill === "function") (window as any).epayAttr.fill(form);
-        if (typeof (window as any).epayAttr?.details === "function") {
-          (window as any).epayAttr.details().forEach((pair: [string, string]) => details.push(pair));
+        if (window.epayAttr && typeof window.epayAttr.fill === "function") window.epayAttr.fill(form);
+        if (window.epayAttr && typeof window.epayAttr.details === "function") {
+          window.epayAttr.details().forEach((pair) => details.push(pair));
         }
       } catch (e) {}
 

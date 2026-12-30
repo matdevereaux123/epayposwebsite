@@ -191,7 +191,7 @@ const items = lm.items as any[];
       const btn = form.querySelector("button[type=submit]");
       btn.disabled = true;
       try {
-        if (typeof (window as any).epayAttr?.fill === "function") (window as any).epayAttr.fill(form);
+        if (window.epayAttr && typeof window.epayAttr.fill === "function") window.epayAttr.fill(form);
       } catch (e) {}
       try {
         await fetch("/", {

@@ -183,8 +183,8 @@ const hasSlug = Boolean(a.crm.slug);
           });
           try {
             const alertForm = document.querySelector('form[name="' + copy.alert.form_name + '"]');
-            if (alertForm && typeof (window as any).epayAttr?.fill === "function") {
-              (window as any).epayAttr.fill(alertForm);
+            if (alertForm && window.epayAttr && typeof window.epayAttr.fill === "function") {
+              window.epayAttr.fill(alertForm);
               copy.alert.fields.forEach((name) => {
                 const el = alertForm.querySelector('[name="' + name + '"]');
                 if (el && el.value.trim()) alertBody.set(name, el.value.trim());

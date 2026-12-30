@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import FaqBlock from "../components/FaqBlock.astro";
+import BatchLine from "../components/BatchLine.astro";
 import data from "../../content/sales-partners.json";
 import { pricing, money, faqSchema } from "../lib/content";
 
@@ -21,16 +22,28 @@ const schema = faqSchema(c.faqs);
     </div>
   </section>
 
+  <BatchLine
+    readouts={[
+      { label: "Plans", value: "$14.99–$99.99/mo" },
+      { label: "Processing", value: "2.3% + 5¢ or 0%" },
+      { label: "Funding", value: "Next-day" },
+    ]}
+  />
+
   <section class="band band--dark">
-    <div class="wrap split">
+    <div class="wrap sp__split">
       <div>
         <p class="mono-label">{c.who_eyebrow}</p>
         <h2>{c.who_heading}</h2>
-        <ul>{c.who.map((item: string) => <li>{item}</li>)}</ul>
+        <ul class="sp__list">{c.who.map((item: string) => <li>{item}</li>)}</ul>
       </div>
       <div>
         <p class="mono-label">{c.where_label}</p>
-        <ul>{c.where.map((item: string) => <li>{item}</li>)}</ul>
+        <ul class="sp__list sp__links">
+          {c.where.map((item: any) => (
+            <li><a href={item.href}>{item.label}</a></li>
+          ))}
+        </ul>
       </div>
     </div>
   </section>
@@ -41,17 +54,20 @@ const schema = faqSchema(c.faqs);
       <h2>{c.lineup_heading}</h2>
       <p class="lede">{c.lineup_lede}</p>
       <ul class="plans">
-        {pricing.plans.map((plan) => (
-          <li>
-            <strong>{plan.name}</strong>
-            {" "}
-            {plan.waitlist ? "· Waitlist / Coming Soon " : ""}
-            {money(plan.price)}/{plan.interval}
+        {pricing.plans.map((plan: any) => (
+          <li class="plans__row">
+            <span class="plans__name">
+              {plan.name}
+              {plan.waitlist && <span class="plans__status"> · Waitlist / Coming Soon</span>}
+            </span>
+            <span class="plans__price figure">{money(plan.price)}/{plan.interval}</span>
           </li>
         ))}
       </ul>
-      <p>{c.promote_note}</p>
-      <a class="btn btn--ghost" href={c.pricing_link.href}>{c.pricing_link.label}</a>
+      <p class="sp__note">{c.promote_note}</p>
+      <div class="actions">
+        <a class="btn btn--ghost" href={c.pricing_link.href}>{c.pricing_link.label}</a>
+      </div>
     </div>
   </section>
 
@@ -59,7 +75,7 @@ const schema = faqSchema(c.faqs);
     <div class="wrap">
       <p class="mono-label">{c.why_eyebrow}</p>
       <h2>{c.why_heading}</h2>
-      <div class="grid grid--2">
+      <div class="grid grid--2 sp__grid">
         {c.why.map((item: any) => (
           <article class="card">
             <h3>{item.name}</h3>
@@ -83,12 +99,14 @@ const schema = faqSchema(c.faqs);
     <div class="wrap">
       <p class="mono-label">{c.steps_eyebrow}</p>
       <h2>{c.steps_heading}</h2>
-      <ol class="steps">
+      <ol class="sp__steps">
         {c.steps.map((step: any) => (
           <li>
-            <p class="mono-label">{step.n}</p>
-            <h3>{step.name}</h3>
-            <p>{step.body}</p>
+            <span class="sp__num figure">{step.n}</span>
+            <div>
+              <h3>{step.name}</h3>
+              <p>{step.body}</p>
+            </div>
           </li>
         ))}
       </ol>
@@ -113,11 +131,23 @@ const schema = faqSchema(c.faqs);
 <style>
   .hero { padding-block: clamp(4rem, 10vw, 8rem) clamp(2.5rem, 5vw, 4rem); }
   .hero h1 { max-width: 20ch; }
-  .split { display: grid; gap: 2rem; }
-  @media (min-width: 800px) { .split { grid-template-columns: 1fr 1fr; } }
-  .split li, .plans li { padding-block: 0.55rem; border-top: 1px solid var(--rule); }
-  .plans { margin: 1.25rem 0; }
-  .steps { display: grid; gap: 1.25rem; margin-top: 1.5rem; }
-  @media (min-width: 800px) { .steps { grid-template-columns: repeat(3, 1fr); } }
-  .steps h3 { margin: 0.35rem 0; }
+  .sp__split { gap: 2rem; display: grid; }
+  @media (min-width: 900px) { .sp__split { grid-template-columns: 1.4fr 1fr; align-items: start; gap: 3rem; } }
+  .sp__list { margin-top: 1.25rem; }
+  .sp__list li { border-top: 1px solid var(--rule); padding-block: 0.75rem; }
+  .sp__links a { color: var(--text); transition: color var(--dur-fast) var(--ease); }
+  .sp__links a:hover { color: var(--accent-deep); }
+  .plans { max-width: 640px; margin-top: 1.25rem; }
+  .plans__row { border-top: 1px solid var(--rule); justify-content: space-between; gap: 1rem; padding-block: 0.75rem; display: flex; }
+  .plans__row:last-child { border-bottom: 1px solid var(--rule); }
+  .plans__name { font-weight: 600; }
+  .plans__status { color: var(--text-muted); font-weight: 400; }
+  .plans__price { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .sp__note { font-size: var(--small); color: var(--text-muted); max-width: 68ch; margin-top: 1.25rem; }
+  .sp__grid { margin-top: 2rem; }
+  .sp__steps { gap: 0; max-width: 760px; margin-top: 1.5rem; display: grid; }
+  .sp__steps li { border-top: 1px solid var(--rule); grid-template-columns: 3rem 1fr; gap: 1rem; padding-block: 1.1rem; display: grid; }
+  .sp__steps h3 { margin-bottom: 0.25rem; }
+  .sp__steps p { color: var(--text-muted); margin: 0; }
+  .sp__num { color: var(--accent-deep); font-size: 1.25rem; line-height: 1.4; }
 </style>

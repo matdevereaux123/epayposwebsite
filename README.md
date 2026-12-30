@@ -159,8 +159,9 @@ Claude Code hardcodes something, say: *"That belongs in /content. Move it and
 pull it through content.ts."*
 
 **2. Never change an existing URL.** The map is in `content/site.json`. Those
-pages have ranking history, including two misspelled slugs (`/liquor-stores`,
-`/pizzeria-s`) that stay misspelled on purpose.
+pages have ranking history. `/liquor-stores/` is the corrected liquor slug
+(the old `/liqour-stores/` address 301s there). `/pizzeria-s` stays as
+published because it has ranking history.
 
 **3. Run this monthly:**
 ```

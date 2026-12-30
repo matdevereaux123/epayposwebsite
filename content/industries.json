@@ -12,7 +12,7 @@
       "faqs": [
         {
           "q": "How much does a restaurant POS system cost?",
-          "a": "The Full Service / Quick Serve Restaurant plan is $49.99 a month, part of the V2 lineup launching January 1, 2027. Processing is either a flat 2.3% + 5¢ per transaction or 0% under the Consumer Choice program, where card-paying customers cover the processing cost. Hardware is placed free for qualifying merchants.",
+          "a": "The Full Service / Quick Serve Restaurant plan is $49.99 a month. Processing is either a flat 2.3% + 5¢ per transaction or 0% under the Consumer Choice program, where card-paying customers cover the processing cost. Hardware is placed free for qualifying merchants.",
           "links": [
             {
               "href": "/offers/statement-review/",
@@ -31,10 +31,6 @@
         {
           "q": "How does the system handle split checks?",
           "a": "You can split by seat, by item or by percentage at any point in the ticket, without restarting it. Course firing is separate and holds items until the table is ready for them."
-        },
-        {
-          "q": "How much does a restaurant POS cost in Michigan?",
-          "a": "EPAY POS in Troy, Michigan publishes the Full Service / Quick Serve Restaurant plan at $49.99 a month. Processing is a flat 2.3% + 5¢ or 0% with Consumer Choice dual pricing. Qualifying restaurants can get hardware placed at no upfront cost."
         },
         {
           "q": "What should a full service restaurant POS include?",
@@ -97,7 +93,7 @@
         }
       ],
       "on_home": true,
-      "plan_lede": "Built for table service. Part of the V2 lineup launching January 1, 2027.",
+      "plan_lede": "Built for table service.",
       "plan_features": [
         "Table and floor management",
         "Course firing",
@@ -676,19 +672,19 @@
       "product_ids": [
         "epay-retail"
       ],
-      "hero_image": "/img/industries/liquor-stores-hero.jpg",
+      "hero_image": "/img/industries/liqour-stores-hero.jpg",
       "gallery": [
         {
           "name": "Liquor Stores — floor / counter",
-          "file": "/img/industries/liquor-stores-1.jpg"
+          "file": "/img/industries/liqour-stores-1.jpg"
         },
         {
           "name": "Liquor Stores — the system in use",
-          "file": "/img/industries/liquor-stores-2.jpg"
+          "file": "/img/industries/liqour-stores-2.jpg"
         },
         {
           "name": "Liquor Stores — staff or detail shot",
-          "file": "/img/industries/liquor-stores-3.jpg"
+          "file": "/img/industries/liqour-stores-3.jpg"
         }
       ],
       "systems": [
@@ -1662,7 +1658,10 @@
         },
         {
           "q": "How much does an auto repair shop POS cost?",
-          "a": "See /pricing/ for the current software plans. Auto shops invoice by job, send a payment link, and take payment at the bay. Processing is a flat 2.3% + 5¢ or 0% with Consumer Choice."
+          "a": "Auto shops invoice by job, send a payment link, and take payment at the bay. Processing is a flat 2.3% + 5¢ or 0% with Consumer Choice.",
+          "links": [
+            { "href": "/pricing/", "label": "See current pricing" }
+          ]
         },
         {
           "q": "Can an auto shop take payment when the job is done?",

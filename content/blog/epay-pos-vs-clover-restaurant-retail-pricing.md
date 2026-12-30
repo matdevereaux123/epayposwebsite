@@ -27,8 +27,7 @@ guessing.
 
 ## What EPAY POS costs in 2027
 
-These are the V2 monthly software plans. V2 launches January 1, 2027, and they
-are the plans on the [pricing page](/pricing/).
+These are the monthly software plans on the [pricing page](/pricing/).
 
 | Plan | Monthly price |
 | --- | --- |
@@ -133,7 +132,7 @@ we will tell you.
 
 If you would rather see the system first, [book a demo](/book-a-demo/).
 
-The quickest way to settle EPAY POS vs. Clover is with your own numbers. [Upload your statement for a free savings review](https://epaypos.net/offers/statement-review/) or [book a demo](https://epaypos.net/book-a-demo/).
+The quickest way to settle EPAY POS vs. Clover is with your own numbers. [Upload your statement for a free savings review](/offers/statement-review/) or [book a demo](/book-a-demo/).
 
 ## Common questions
 

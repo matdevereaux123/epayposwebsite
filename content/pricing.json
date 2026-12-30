@@ -94,6 +94,24 @@
       ]
     }
   ],
+  "legacy_plans": [
+    {
+      "_note": "Unpublished. salon-spa still recommends id lite and that page stays as it is on main.",
+      "id": "lite",
+      "name": "EPAY Table Mobile",
+      "price": 39.99,
+      "interval": "mo",
+      "best_for": "Counter service, cafes, and small shops",
+      "highlight": false,
+      "features": [
+        "Full POS register",
+        "Catalog and inventory basics",
+        "Employee clock-in",
+        "Sales reporting",
+        "Customer-facing display support"
+      ]
+    }
+  ],
   "processing": {
     "flat_rate": {
       "label": "Flat Rate",

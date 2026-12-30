@@ -223,10 +223,11 @@ export function money(n: number): string {
 }
 
 export function planById(id: string) {
-  // salon-spa still recommends the retired "lite" id. Map it to EPAY Salon
-  // without editing that page's content.
-  const resolved = id === "lite" ? "salon" : id;
-  return pricing.plans.find((p) => p.id === resolved);
+  const published = pricing.plans.find((p) => p.id === id);
+  if (published) return published;
+  // salon-spa still recommends "lite". That page stays as it is on main, so
+  // the unpublished legacy plan is kept only for lookups, not for /pricing/.
+  return ((pricing as any).legacy_plans ?? []).find((p: any) => p.id === id);
 }
 
 /** Internal paths get a trailing slash so a click does not take a 301 hop. */
@@ -242,6 +243,8 @@ export function slash(href: string): string {
   const path = href.slice(0, cut);
   const rest = href.slice(cut);
   if (path === "/" || path.endsWith("/")) return href;
+  // File URLs keep their extension and must not gain a trailing slash.
+  if (/\.[a-z0-9]+$/i.test(path)) return href;
   return path + "/" + rest;
 }
 

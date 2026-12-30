@@ -15,7 +15,12 @@
     "POS sales partners and resellers"
   ],
   "where_label": "Where it sells",
-  "where": ["Restaurants", "Retail stores", "Liquor stores", "Salons"],
+  "where": [
+    { "label": "Restaurants", "href": "/full-service-restaurant/" },
+    { "label": "Retail stores", "href": "/misc-retail/" },
+    { "label": "Liquor stores", "href": "/liquor-stores/" },
+    { "label": "Salons", "href": "/salon-spa/" }
+  ],
   "lineup_eyebrow": "What you can sell",
   "lineup_heading": "One lineup, one monthly price per plan",
   "lineup_lede": "Every EPAY POS plan has one monthly software price. Merchants who only need card processing can run EPAY Processing without an EPAY POS system.",

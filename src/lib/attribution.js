@@ -195,14 +195,21 @@
   function note(form) {
     var snap = fill(form || document.createElement("form"));
     var button = form && form.querySelector('[name="source_button"]');
+    var firstLabel = snap.ft_ai_platform || snap.ft_source || "Direct";
+    var lastLabel = snap.lt_ai_platform || snap.lt_source || firstLabel;
+    var firstDiffers = firstLabel !== lastLabel || (snap.ft_referrer && snap.lt_referrer && snap.ft_referrer !== snap.lt_referrer);
     var parts = [
-      "Source: " + (snap.lt_ai_platform || snap.lt_source || snap.ft_source || "Direct") +
+      "Source: " + lastLabel +
         (snap.lt_referrer ? " (" + snap.lt_referrer + " / " + (snap.lt_medium || "") + ")" : ""),
+      firstDiffers
+        ? "First touch: " + firstLabel +
+          (snap.ft_referrer ? " (" + snap.ft_referrer + " / " + (snap.ft_medium || "") + ")" : "")
+        : "",
       "First landing: " + (snap.ft_landing || ""),
       "Submitted on: " + (snap.submit_page || location.pathname),
       button && button.value ? "Button: " + button.value : "",
       "Visits: " + (snap.visit_count || "1"),
-      snap.ft_time ? "First touch: " + snap.ft_time.slice(0, 10) : "",
+      snap.ft_time ? "First visit: " + snap.ft_time.slice(0, 10) : "",
       snap.session_pages ? "Pages: " + snap.session_pages : "",
     ].filter(Boolean);
     var text = parts.join(" · ");

@@ -74,8 +74,9 @@ export const GET: APIRoute = async () => {
   L.push("Software plans, per month:");
   L.push("");
   for (const plan of pricing.plans as any[]) {
-    const wait = plan.waitlist ? " Waitlist / coming soon; not available yet." : "";
-    L.push(`- **${plan.name}** — ${money(plan.price)}/${plan.interval}. For ${plan.best_for.toLowerCase()}.${wait}`);
+    const alreadyWaitlist = /waitlist/i.test(plan.best_for || "");
+    const wait = plan.waitlist && !alreadyWaitlist ? " Waitlist / coming soon; not available yet." : "";
+    L.push(`- **${plan.name}** — ${money(plan.price)}/${plan.interval}. For ${plan.best_for.replace(/\.$/, "").toLowerCase()}.${wait}`);
   }
   L.push("");
   L.push("Card processing — two choices, not one:");

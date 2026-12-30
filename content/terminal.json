@@ -23,10 +23,6 @@
     {
       "q": "What is the monthly cost of a card terminal for a small business in Michigan?",
       "a": "EPAY POS in Troy, Michigan publishes EPAY Tap at $14.99 a month. It runs on the EPAY Mini: key in the price, take the card, hand over the receipt. Processing is a flat 2.3% + 5¢ or 0% with Consumer Choice."
-    },
-    {
-      "q": "Can I start with a card terminal and add a full POS later?",
-      "a": "Yes. EPAY Terminal is a mode on the same handheld that runs the full POS, so a business can start on the keypad and turn the register on later without changing hardware."
     }
   ],
   "hero_image": "/img/pages/terminal-hero.jpg",

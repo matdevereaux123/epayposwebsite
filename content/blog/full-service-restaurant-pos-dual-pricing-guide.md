@@ -16,7 +16,7 @@ guests a cash price and a card price before they pay. Card-paying guests
 cover the processing cost, so your processing rate goes to 0%. Signage and
 receipt language are set up for your state, and service at the table doesn’t
 change. The EPAY POS Full Service Restaurant plan is $49.99/mo in the V2
-lineup launching January 1, 2027, with free hardware placement for
+lineup, with free hardware placement for
 qualifying merchants.
 
 Table service runs on thin margins and long nights. Processing is one of the
@@ -97,9 +97,8 @@ reporting. See [delivery app integrations](/grub-hub-doordash-uber-eats/).
 
 ## What it costs
 
-- **Software:** the EPAY POS Full Service Restaurant plan is $49.99/mo, part
-of the V2 lineup launching January 1, 2027. Every plan is on the [pricing
-page](/pricing/).
+- **Software:** the EPAY POS Full Service Restaurant plan is $49.99/mo.
+Every plan is on the [pricing page](/pricing/).
 - **Processing:** 0% with Consumer Choice, or a flat 2.3% + 5¢ per card.
 - **Hardware:** placed at no upfront cost for qualifying merchants through
 the Free Placement Program. That is $50K+ monthly processing on either
@@ -119,7 +118,7 @@ side by side, in writing. If neither beats what you pay now, we will say so.
 Want to see the floor plan, course firing and split checks on a real screen
 first? [Book a demo](/book-a-demo/).
 
-See what your dining room would actually pay before you change anything. [Upload your statement for a free savings review](https://epaypos.net/offers/statement-review/) or [book a demo](https://epaypos.net/book-a-demo/).
+See what your dining room would actually pay before you change anything. [Upload your statement for a free savings review](/offers/statement-review/) or [book a demo](/book-a-demo/).
 
 ## Common questions
 

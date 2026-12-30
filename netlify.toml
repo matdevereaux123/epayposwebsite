@@ -1,9 +1,14 @@
 [build]
-  command = "npm run build && node scripts/indexnow.mjs"
+  command = "npm run build"
   publish = "dist"
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Runs after the deploy is live. The plugin itself skips every context except
+# production, so a preview never pings IndexNow.
+[[plugins]]
+  package = "/plugins/indexnow"
 
 # Security + caching headers
 [[headers]]
