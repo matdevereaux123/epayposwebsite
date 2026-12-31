@@ -320,6 +320,30 @@
       ],
       "angle": "Variants/sizes if on page.",
       "status": "open"
+    },
+    {
+      "id": "how-to-apply-for-epay-pos-merchant-account",
+      "working_title": "How to Apply for an EPAY POS Merchant Account: Step-by-Step (2027)",
+      "keyword": "apply for epay",
+      "related": [
+        "offers-statement-review",
+        "book-a-demo",
+        "full-service-restaurant"
+      ],
+      "angle": "Walk through the sign-up application: what to have ready, what the form asks, what happens after submit, and what the statement review returns. No invented approval timeline.",
+      "status": "published"
+    },
+    {
+      "id": "integrating-epay-payments",
+      "working_title": "Integrating EPAY Payments With Your Business: What Connects to EPAY POS",
+      "keyword": "integrate epay payment",
+      "related": [
+        "integrations",
+        "grub-hub-doordash-uber-eats",
+        "e-commerce-websites"
+      ],
+      "angle": "Only connections the site already presents: delivery apps, online ordering, accounting exports, named partners, payment portal, and gateways. No invented integrations.",
+      "status": "published"
     }
   ]
 }
