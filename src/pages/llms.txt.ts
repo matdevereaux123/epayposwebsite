@@ -194,9 +194,6 @@ export const GET: APIRoute = async () => {
   L.push("");
   for (const ind of industries) {
     for (const f of (ind as any).faqs ?? []) {
-      // /salon-spa/ copy is frozen, including a leftover V1 plan price. Do not
-      // repeat that figure in llms.txt.
-      if (ind.slug === "salon-spa" && /\$39\.99|EPAY Table Mobile/.test(f.a)) continue;
       L.push(`### ${f.q}`);
       L.push("");
       L.push(`${f.a} (${ind.name}: ${url(`/${ind.slug}`)})`);

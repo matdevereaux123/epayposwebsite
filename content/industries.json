@@ -1558,7 +1558,7 @@
       "slug": "salon-spa",
       "name": "Salon & Spa",
       "category": "retail",
-      "recommended_plan": "lite",
+      "recommended_plan": "salon",
       "coming_soon": true,
       "meta_title": "Salon & Spa POS System | EPAY POS",
       "meta_description": "A POS built for salons, nail bars and spas — appointments, services and retail on one ticket. Coming soon from EPAY POS.",
@@ -1575,7 +1575,7 @@
         },
         {
           "q": "Can you track retail product sales separately from services?",
-          "a": "Services and products ring on the same ticket, with real inventory on the retail lines, so you can see what sells off the shelf. The plan for a salon is EPAY Table Mobile at $39.99 a month."
+          "a": "Services and products ring on the same ticket, with real inventory on the retail lines, so you can see what sells off the shelf. The plan for a salon is EPAY Salon at $69.99 a month."
         }
       ],
       "pain_points": [

@@ -223,11 +223,7 @@ export function money(n: number): string {
 }
 
 export function planById(id: string) {
-  const published = pricing.plans.find((p) => p.id === id);
-  if (published) return published;
-  // salon-spa still recommends "lite". That page stays as it is on main, so
-  // the unpublished legacy plan is kept only for lookups, not for /pricing/.
-  return ((pricing as any).legacy_plans ?? []).find((p: any) => p.id === id);
+  return pricing.plans.find((p) => p.id === id);
 }
 
 /** Internal paths get a trailing slash so a click does not take a 301 hop. */
