@@ -114,7 +114,7 @@ export const GET: APIRoute = async () => {
   for (const offer of (offersData as any).offers) {
     L.push(`### ${offer.eyebrow}`);
     L.push("");
-    L.push(offer.lede);
+    L.push(offer.llms_lede ?? offer.lede);
     L.push("");
     if (offer.checks?.length) {
       for (const c of offer.checks) L.push(`- ${c}`);

@@ -1,6 +1,15 @@
 {
   "_instructions": "Offer landing pages, generated at /offers/<slug>. Content taken verbatim where possible from the live standalone offer sites: consumerchoice.epaypos.net, epaybonussignup.epaypos.net and freestatementreview.netlify.app. Terms and eligibility are commercial claims — do not edit them without checking with whoever owns the offer. faqs: shown on the offer page and emitted as FAQPage schema. These target the questions people actually ask an AI assistant — 'will someone analyse my merchant statement', 'how does 0% processing work', 'can I get a free POS' — so keep the question wording close to how a merchant would phrase it, not to our internal programme names. Unique per offer; every answer must be supported by this entry's own lede, steps, eligibility or terms, or by a figure in pricing.json.",
   "_note_on_conflicts": "Those three sites all quote LEASE AT $49.99/mo for Table and Retail, as does the Wix products page. pricing.json currently uses $59.99 because that is what Matt said. Four sources against one — worth confirming. The bonus site also quotes 2.6% Interchange Plus for accounts under $50K/mo, which is a rate that does not exist anywhere in pricing.json.",
+  "promo": {
+    "slug": "half-off-software",
+    "href": "/offers/half-off-software/",
+    "label": "50% off software for life",
+    "notice": "Sign up before January 1, 2028 and get 50% off the monthly EPAY POS software subscription for as long as the account stays active. Processing rates, hardware, and EPAY Promote are not included.",
+    "fine_print": "Regular V2 software prices are shown. The 50% discount applies to the monthly software subscription only, for merchants who sign up before January 1, 2028, and lasts while the account stays active.",
+    "valid_through": "2027-12-31",
+    "signup_before": "January 1, 2028"
+  },
   "offers": [
     {
       "slug": "switch-bonus",
@@ -260,6 +269,104 @@
         "current_pos": false
       },
       "meta_description": "Upload your last processing statement and get a free, line-by-line breakdown of your fees from EPAY POS. No obligation, no sales pitch."
+    },
+    {
+      "slug": "half-off-software",
+      "badge": "50% Off Software for Life · Sign Up Before January 1, 2028",
+      "eyebrow": "50% off software for life",
+      "meta_title": "50% Off POS Software for Life | EPAY POS",
+      "heading": "50% off EPAY POS software for life",
+      "lede": "Sign up before January 1, 2028 and get 50% off the monthly EPAY POS software subscription for as long as the account stays active. The prices below are the regular V2 plan prices. Processing rates and hardware stay the same.",
+      "llms_lede": "Sign up before January 1, 2028 and get 50% off the monthly EPAY POS software subscription for as long as the account stays active. Processing rates and hardware stay the same.",
+      "steps_heading": "How the software discount works",
+      "faqs": [
+        {
+          "q": "What does 50% off EPAY POS software for life mean?",
+          "a": "If you sign up before January 1, 2028, the monthly EPAY POS software subscription is 50% off for as long as the account stays active. The pricing page still shows the regular V2 plan price. The discount is taken off that software subscription."
+        },
+        {
+          "q": "Which plans get 50% off?",
+          "a": "The offer applies to the V2 software plans: EPAY Tap, Express / Full Retail, Full Service / Quick Serve Restaurant, EPAY Salon, and EPAY Profit. It does not apply to EPAY Promote, which is a waitlist product and is not available yet."
+        },
+        {
+          "q": "Does 50% off apply to processing rates or hardware?",
+          "a": "No. Processing stays at a flat 2.3% + 5¢ or 0% with Consumer Choice. Hardware purchase prices and free placement terms do not change."
+        },
+        {
+          "q": "When do I have to sign up?",
+          "a": "You need to sign up before January 1, 2028. After the account is active, the 50% software discount continues for as long as the account stays active."
+        }
+      ],
+      "cta": "Book a demo",
+      "actions": [
+        { "label": "Book a demo", "href": "/book-a-demo/", "style": "primary" },
+        { "label": "Sign up", "href": "/sign-up/", "style": "ghost" },
+        { "label": "Free statement review", "href": "/offers/statement-review/", "style": "ghost" }
+      ],
+      "checks": [
+        "50% off the monthly software subscription",
+        "Sign up before January 1, 2028",
+        "Lasts while the account stays active"
+      ],
+      "show_plans": true,
+      "snapshot": {
+        "title": "Regular V2 software prices",
+        "rows": [],
+        "highlight": {
+          "label": "Software offer",
+          "value": "50% off for life"
+        },
+        "footnote": "Prices shown are the regular monthly V2 software prices. The 50% discount applies to the software subscription only."
+      },
+      "steps": [
+        {
+          "n": "1",
+          "title": "See the regular plan price",
+          "body": "Pick the V2 plan that fits the business. The price on this page and on the pricing page is the regular monthly software price."
+        },
+        {
+          "n": "2",
+          "title": "Sign up before January 1, 2028",
+          "body": "Book a demo or sign up. The 50% software discount is for merchants who sign up before that date."
+        },
+        {
+          "n": "3",
+          "title": "Keep the discount while the account is active",
+          "body": "The monthly software subscription stays at 50% off for as long as the account stays active. Processing and hardware are billed on their normal terms."
+        }
+      ],
+      "eligibility": {
+        "yes": {
+          "title": "This offer covers…",
+          "body": "Merchants who sign up for a V2 EPAY POS software plan before January 1, 2028. The 50% discount applies to that monthly software subscription while the account stays active."
+        },
+        "no": {
+          "title": "This offer does not cover…",
+          "body": "Processing rates, hardware, or EPAY Promote. Promote is a waitlist product and is not available yet."
+        },
+        "extra": [
+          {
+            "k": "50%",
+            "title": "Off the software subscription",
+            "body": "Half off the monthly EPAY POS software fee. The page shows the regular V2 price, then the 50% off for life label."
+          },
+          {
+            "k": "2028",
+            "title": "Sign up before January 1",
+            "body": "The signup window closes at the start of 2028. The real end date is January 1, 2028."
+          }
+        ]
+      },
+      "terms": "50% off the monthly EPAY POS software subscription for as long as the account stays active, for merchants who sign up before January 1, 2028. Applies to V2 software plans only. Does not apply to processing rates, hardware, or EPAY Promote.",
+      "form": {
+        "name": "half-off-software",
+        "submit": "Ask about 50% off software",
+        "heading": "Ask about 50% off software",
+        "body": "Tell us about the business. We will confirm the plan and the software discount before you sign.",
+        "current_pos": true
+      },
+      "meta_description": "Sign up before January 1, 2028 for 50% off EPAY POS software for as long as your account stays active. Processing and hardware are not included.",
+      "offer_schema": true
     },
     {
       "slug": "free-placement",

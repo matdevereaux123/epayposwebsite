@@ -464,6 +464,11 @@
           "group": "Get started"
         },
         {
+          "label": "50% off software for life",
+          "href": "/offers/half-off-software",
+          "group": "Get started"
+        },
+        {
           "label": "Savings calculator",
           "href": "/statement-savings-calculator",
           "group": "Get started"
@@ -555,6 +560,7 @@
     "/offers/free-placement",
     "/offers/menu-buildout",
     "/offers/flat-rate",
+    "/offers/half-off-software",
     "/quick-service",
     "/food-truck",
     "/fine-dining",

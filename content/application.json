@@ -41,7 +41,8 @@
       "lt_source",
       "lt_ai_platform",
       "visit_count",
-      "submit_page"
+      "submit_page",
+      "offer_source"
     ]
   },
   "eyebrow": "Apply now",

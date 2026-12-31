@@ -18,6 +18,7 @@ import enquiryData from "../../content/enquiry.json";
 import statementAnalyzerData from "../../content/statement-analyzer.json";
 import statementSavingsCalculatorData from "../../content/statement-savings-calculator.json";
 import partnersData from "../../content/partners.json";
+import offersData from "../../content/offers.json";
 
 export const site = siteData;
 export const pricing = pricingData;
@@ -25,6 +26,8 @@ export const products = productsData.products;
 export const featureCategories = featuresData.categories;
 export const industries = industriesData.industries;
 export const faqs = faqData.faqs;
+export const offers = (offersData as any).offers;
+export const softwarePromo = (offersData as any).promo;
 
 /**
  * FAQPage JSON-LD from a list of {q, a}. Returns null for an empty list, so a
