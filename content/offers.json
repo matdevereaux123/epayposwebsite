@@ -276,7 +276,9 @@
       "eyebrow": "50% off software for life",
       "meta_title": "50% Off POS Software for Life | EPAY POS",
       "heading": "50% off EPAY POS software for life",
-      "lede": "Sign up before January 1, 2028 and pay 50% of the monthly EPAY POS software subscription for as long as the account stays active. The prices below are the regular V2 plan prices. Processing rates and hardware stay the same.",
+      "lede": "Sign up before January 1, 2028 and get 50% off the monthly EPAY POS software subscription for as long as the account stays active. The prices below are the regular V2 plan prices. Processing rates and hardware stay the same.",
+      "llms_lede": "Sign up before January 1, 2028 and get 50% off the monthly EPAY POS software subscription for as long as the account stays active. Processing rates and hardware stay the same.",
+      "steps_heading": "How the software discount works",
       "faqs": [
         {
           "q": "What does 50% off EPAY POS software for life mean?",

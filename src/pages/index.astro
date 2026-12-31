@@ -162,6 +162,12 @@ const terminalPlan = planById(terminalCard.plan_id);
           <span class="card__go" aria-hidden="true">→</span>
         </a>
       </div>
+      <p class="promo-note">
+        <span class="mono-label">{softwarePromo.label}</span>
+        {softwarePromo.notice}
+        {" "}
+        <a href={softwarePromo.href}>See the offer</a>
+      </p>
       <div class="actions">
         <a class="btn btn--primary" href="/hardware/">Shop hardware</a>
         <a class="btn btn--ghost" href="/hardware/#build">Build your system</a>
@@ -175,12 +181,6 @@ const terminalPlan = planById(terminalCard.plan_id);
     <div class="wrap">
       <p class="mono-label">Two ways to pay for processing</p>
       <h2>{headings.home.paths}</h2>
-      <p class="promo-note">
-        <span class="mono-label">{softwarePromo.label}</span>
-        {softwarePromo.notice}
-        {" "}
-        <a href={softwarePromo.href}>See the offer</a>
-      </p>
       <div class="grid grid--2">
         <a class="card card--link reveal path" href="/pricing/"
            aria-label={`${pricing.processing.flat_rate.label} — see full pricing`}>

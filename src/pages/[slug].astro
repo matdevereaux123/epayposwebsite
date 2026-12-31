@@ -261,7 +261,7 @@ const setupHeading = isIndustry
           <p class="rate">
             {pricing.processing.flat_rate.display} processing · or {pricing.processing.cash_discount.display} with cash discount
           </p>
-          {industry.on_home && (
+          {industry.slug !== "salon-spa" && (
             <p class="promo-note">
               <span class="mono-label">{softwarePromo.label}</span>
               {softwarePromo.notice}

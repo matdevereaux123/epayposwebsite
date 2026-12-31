@@ -15,7 +15,7 @@ import ImageSlot from "../../components/ImageSlot.astro";
 import LeadForm from "../../components/LeadForm.astro";
 import offersData from "../../../content/offers.json";
 import FaqBlock from "../../components/FaqBlock.astro";
-import { site, products, pricing, money, headings, enquiry, faqSchema, serviceSchema } from "../../lib/content";
+import { site, products, pricing, money, headings, enquiry, faqSchema, serviceSchema, slash } from "../../lib/content";
 
 export function getStaticPaths() {
   return (offersData as any).offers.map((offer: any) => ({
@@ -31,7 +31,7 @@ const hw = (pricing as any).hardware;
 // pricing program, building a menu — so they carry Service alongside the
 // FAQPage. An assistant asked "who will analyse my processing statement"
 // is matching a service, not a product.
-const canonical = new URL(`/offers/${offer.slug}`, site.brand.domain).href;
+const canonical = new URL(slash(`/offers/${offer.slug}`), site.brand.domain).href;
 const lb = (site as any).local_business ?? {};
 const schema = [
   serviceSchema({
@@ -112,7 +112,7 @@ const actions = offer.actions ?? [
   <section class="band band--dark">
     <div class="wrap">
       <p class="mono-label">How it works</p>
-      <h2>{headings.offers.steps}</h2>
+      <h2>{offer.steps_heading ?? headings.offers.steps}</h2>
       <div class="grid grid--3 steps">
         {offer.steps.map((step: any) => (
           <article class="step reveal">
