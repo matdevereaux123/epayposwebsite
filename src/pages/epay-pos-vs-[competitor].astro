@@ -1,0 +1,163 @@
+---
+// Comparison pages. One template, one page per entry in content/compare.json.
+import Base from "../layouts/Base.astro";
+import FaqBlock from "../components/FaqBlock.astro";
+import compareData from "../../content/compare.json";
+import { pricing, money, faqSchema } from "../lib/content";
+
+export function getStaticPaths() {
+  return (compareData as any).pages.map((page: any) => ({
+    params: { competitor: page.slug },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props as any;
+const shared = (compareData as any).shared;
+const pageFaqs = [page.faqs[0], shared.dual_faq, ...page.faqs.slice(1)];
+const others = (compareData as any).pages.filter((p: any) => p.slug !== page.slug);
+const rows = [
+  ["Monthly software", shared.epay_software, page.competitor.software],
+  ["Card processing", shared.epay_processing, page.competitor.processing],
+  ["Dual pricing", shared.epay_dual, page.competitor.dual],
+  ["Hardware", shared.epay_hardware, page.competitor.hardware],
+  ["Setup", shared.epay_setup, page.competitor.setup],
+  ["Support", shared.epay_support, page.competitor.support],
+  ["Funding", shared.epay_funding, page.competitor.funding],
+  ["Contract", shared.epay_contract, page.competitor.contract],
+];
+const schema = faqSchema(pageFaqs);
+---
+
+<Base title={page.meta_title} description={page.meta_description} schema={schema ?? undefined}>
+  <section class="band band--deck hero">
+    <div class="wrap">
+      <p class="mono-label">{shared.eyebrow}</p>
+      <h1>{page.h1}</h1>
+      <p class="lede">{page.lede}</p>
+      <div class="actions">
+        <a class="btn btn--primary" href={shared.cta_primary.href}>{shared.cta_primary.label}</a>
+        <a class="btn btn--ghost" href={shared.cta_secondary.href}>{shared.cta_secondary.label}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--dark">
+    <div class="wrap">
+      <p class="mono-label">{shared.table_eyebrow}</p>
+      <h2>{page.table_heading}</h2>
+      <div class="cmp__scroll">
+        <table class="cmp">
+          <caption class="cmp__caption">EPAY POS compared with {page.name} on cost, processing, hardware, support and funding</caption>
+          <thead>
+            <tr>
+              <th scope="col"><span class="cmp__sr">Topic</span></th>
+              <th scope="col">EPAY POS</th>
+              <th scope="col">{page.name}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr>
+                <th scope="row">{row[0]}</th>
+                <td data-col="EPAY POS">{row[1]}</td>
+                <td data-col={page.name}>{row[2]}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="cmp__fit">{page.note}</p>
+      {page.note_link && (
+        <p><a href={page.note_link.href}>{page.note_link.label}</a></p>
+      )}
+      <p class="cmp__note">{page.disclaimer}</p>
+    </div>
+  </section>
+
+  <section class="band band--surface">
+    <div class="wrap">
+      <p class="mono-label">{shared.plans_eyebrow}</p>
+      <h2>{shared.plans_heading}</h2>
+      <ul class="plans">
+        {pricing.plans.map((plan: any) => (
+          <li class="plans__row">
+            <span class="plans__name">
+              {plan.name}
+              {plan.waitlist && <span class="plans__status"> · Waitlist / Coming Soon</span>}
+            </span>
+            <span class="plans__price figure">{money(plan.price)}/{plan.interval}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="cmp__note">{shared.plans_lede}</p>
+      <div class="actions">
+        <a class="btn btn--ghost" href={shared.plans_link.href}>{shared.plans_link.label}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--brand">
+    <div class="wrap">
+      <p class="mono-label">{shared.quote_eyebrow}</p>
+      <h2>{page.quote_heading}</h2>
+      <p class="lede">{shared.quote_body}</p>
+      <div class="actions">
+        <a class="btn btn--primary" href={shared.cta_secondary.href}>{shared.cta_secondary.label}</a>
+        <a class="btn btn--ghost" href={shared.cta_primary.href}>{shared.cta_primary.label}</a>
+      </div>
+    </div>
+  </section>
+
+  <FaqBlock faqs={pageFaqs} heading={`${page.h1}: ${shared.faq_heading_suffix}`} moreHref="/pricing/" />
+
+  <section class="band band--dark">
+    <div class="wrap">
+      <p class="mono-label">{shared.others_label}</p>
+      <ul class="cmp__others">
+        {others.map((o: any) => (
+          <li><a href={`/epay-pos-vs-${o.slug}/`}>EPAY POS vs {o.name}</a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-block: clamp(4rem, 10vw, 8rem) clamp(2.5rem, 5vw, 4rem); }
+  .hero h1 { max-width: 18ch; }
+  .cmp__scroll { margin-top: 1.5rem; }
+  .cmp { border-collapse: collapse; width: 100%; font-size: var(--small); line-height: 1.5; }
+  .cmp__caption { text-align: left; color: var(--text-muted); padding-bottom: 0.75rem; }
+  .cmp__sr { clip: rect(0 0 0 0); white-space: nowrap; width: 1px; height: 1px; position: absolute; overflow: hidden; }
+  .cmp th, .cmp td { text-align: left; vertical-align: top; border-top: 1px solid var(--rule); padding: 0.9rem 1rem 0.9rem 0; }
+  .cmp thead th { font-family: var(--font-display); font-size: var(--heading); border-top: 0; border-bottom: 1px solid var(--rule-strong); }
+  .cmp tbody th { width: 18%; font-weight: 600; }
+  .cmp td:nth-child(2) { color: var(--text); width: 44%; }
+  .cmp td:nth-child(3) { color: var(--text-muted); }
+  @media (max-width: 640px) {
+    .cmp thead { clip: rect(0 0 0 0); width: 1px; height: 1px; position: absolute; overflow: hidden; }
+    .cmp, .cmp caption, .cmp tbody, .cmp tr, .cmp th, .cmp td { width: 100%; display: block; }
+    .cmp tr { border-top: 1px solid var(--rule); padding-block: 0.75rem; }
+    .cmp th, .cmp td { border-top: 0; padding: 0.25rem 0; }
+    .cmp tbody th, .cmp td:nth-child(2), .cmp td:nth-child(3) { width: 100%; }
+    .cmp td::before {
+      content: attr(data-col);
+      font-size: var(--mono-label);
+      letter-spacing: var(--track-label);
+      text-transform: uppercase;
+      color: var(--accent-deep);
+      display: block;
+    }
+  }
+  .cmp__fit { max-width: 68ch; margin-top: 1.75rem; }
+  .cmp__note { font-size: var(--small); color: var(--text-muted); max-width: 68ch; margin-top: 1.25rem; }
+  .plans { max-width: 640px; margin-top: 1.25rem; }
+  .plans__row { border-top: 1px solid var(--rule); justify-content: space-between; gap: 1rem; padding-block: 0.75rem; display: flex; }
+  .plans__row:last-child { border-bottom: 1px solid var(--rule); }
+  .plans__name { font-weight: 600; }
+  .plans__status { color: var(--text-muted); font-weight: 400; }
+  .plans__price { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .cmp__others { flex-wrap: wrap; gap: 0.75rem 1.5rem; margin-top: 0.5rem; display: flex; }
+  .cmp__others a { color: var(--accent-deep); }
+</style>

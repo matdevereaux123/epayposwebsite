@@ -32,7 +32,17 @@
       "monthly_sales_average",
       "highest_sale_amount",
       "average_sale_amount",
-      "pricing_plan"
+      "pricing_plan",
+      "ft_source",
+      "ft_medium",
+      "ft_campaign",
+      "ft_landing",
+      "ft_ai_platform",
+      "lt_source",
+      "lt_ai_platform",
+      "visit_count",
+      "submit_page",
+      "offer_source"
     ]
   },
   "eyebrow": "Apply now",

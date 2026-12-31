@@ -5,6 +5,11 @@
 [build.environment]
   NODE_VERSION = "22"
 
+# Runs after the deploy is live. The plugin itself skips every context except
+# production, so a preview never pings IndexNow.
+[[plugins]]
+  package = "/plugins/indexnow"
+
 # Security + caching headers
 [[headers]]
   for = "/*"
@@ -57,6 +62,42 @@
   to = "/sign-up"
   status = 301
   force = true
+
+# Misspelled liquor slug and the old hardware hub. The pages now live at
+# /liquor-stores/ and /hardware/; these 301s keep ranking history.
+[[redirects]]
+  from = "/liqour-stores"
+  to = "/liquor-stores/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/liqour-stores/"
+  to = "/liquor-stores/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/epay-products-1"
+  to = "/hardware/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/epay-products-1/"
+  to = "/hardware/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/epay-products-1/*"
+  to = "/hardware/:splat"
+  status = 301
+
+[[redirects]]
+  from = "/sitemap.xml"
+  to = "/sitemap-index.xml"
+  status = 301
 
 # Partner links. Someone arriving from Palm Tree Pay Tech uses epaypos.net/pt;
 # it lands on the ordinary homepage carrying the tag, which the site stores for

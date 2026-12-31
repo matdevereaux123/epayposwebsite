@@ -1,7 +1,7 @@
 ---
 // Nav is generated entirely from content/site.json.
 // To add or reorder a page, edit that file — never this component.
-import { site } from "../lib/content";
+import { site, slash } from "../lib/content";
 
 const nav = site.nav;
 const clean = (href: string) => (href.split("#")[0].replace(/\/$/, "") || "/");
@@ -59,7 +59,7 @@ function grouped(children: { label: string; href: string; group?: string }[]) {
                     {item.featured.map((f) => (
                       <a
                         class="mega__promo"
-                        href={f.href}
+                        href={slash(f.href)}
                         target={f.href.startsWith("http") ? "_blank" : undefined}
                         rel={f.href.startsWith("http") ? "noopener" : undefined}
                       >
@@ -78,7 +78,7 @@ function grouped(children: { label: string; href: string; group?: string }[]) {
                         {col.items.map((child) => (
                           <li>
                             <a
-                              href={child.href}
+                              href={slash(child.href)}
                               target={child.href.startsWith("http") ? "_blank" : undefined}
                               rel={child.href.startsWith("http") ? "noopener" : undefined}
                               aria-current={path === clean(child.href) && !child.href.includes("#") ? "page" : undefined}
@@ -97,7 +97,7 @@ function grouped(children: { label: string; href: string; group?: string }[]) {
             <li class="hdr__item">
               <a
                 class="hdr__link"
-                href={item.href}
+                href={slash(item.href)}
                 aria-current={item.label === currentLabel ? "page" : undefined}
               >
                 {item.label}
@@ -110,7 +110,7 @@ function grouped(children: { label: string; href: string; group?: string }[]) {
 
     <div class="hdr__actions">
       <a class="hdr__login" href={site.cta.login.href}>{site.cta.login.label}</a>
-      <a class="btn btn--primary hdr__cta" href={site.cta.primary.href}>
+      <a class="btn btn--primary hdr__cta" href={slash(site.cta.primary.href)}>
         {site.cta.primary.label}
       </a>
       <button class="hdr__burger" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
@@ -142,18 +142,18 @@ function grouped(children: { label: string; href: string; group?: string }[]) {
           </summary>
           <ul>
             {item.children.map((c) => (
-              <li><a href={c.href} target={c.href.startsWith("http") ? "_blank" : undefined} rel={c.href.startsWith("http") ? "noopener" : undefined}>{c.label}</a></li>
+              <li><a href={slash(c.href)} target={c.href.startsWith("http") ? "_blank" : undefined} rel={c.href.startsWith("http") ? "noopener" : undefined}>{c.label}</a></li>
             ))}
           </ul>
         </details>
       ) : (
         <div class="mnav__group">
-          <a class="mnav__top" href={item.href}>{item.label}</a>
+          <a class="mnav__top" href={slash(item.href)}>{item.label}</a>
         </div>
       )
     )}
     <div class="mnav__actions">
-      <a class="btn btn--primary" href={site.cta.primary.href}>{site.cta.primary.label}</a>
+      <a class="btn btn--primary" href={slash(site.cta.primary.href)}>{site.cta.primary.label}</a>
       <a class="btn btn--ghost" href={site.cta.login.href}>{site.cta.login.label}</a>
     </div>
   </div>

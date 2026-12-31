@@ -33,8 +33,8 @@
   "local_business": {
     "_note": "Extra fields for the LocalBusiness schema in Base.astro. Anything left empty is omitted from the schema entirely rather than emitted blank — same rule as the `about` block. geo and hours are BLANK ON PURPOSE: Matt has to supply them. Google uses both for the local pack and 'near me' results, and neither may be guessed.",
     "description": "Point-of-sale systems and card processing for independent restaurants and retail stores, based in Troy, Michigan. Flat-rate or 0% Consumer Choice processing, free hardware placement for qualifying merchants, and a statement review before you commit.",
-    "price_range": "$17.99-$74.99/mo",
-    "_note_on_price_range": "Software plan span from pricing.json > plans (Terminal 17.99 to Retail 74.99). Update if a plan price changes. Processing rates are separate.",
+    "price_range": "$14.99-$99.99/mo",
+    "_note_on_price_range": "Software plan span from pricing.json > plans (EPAY Tap 14.99 to EPAY Profit 99.99). Update if a plan price changes. Processing rates are separate.",
     "area_served": [
       "Michigan",
       "United States"
@@ -173,7 +173,7 @@
         },
         {
           "label": "Liquor Stores",
-          "href": "/liqour-stores",
+          "href": "/liquor-stores",
           "group": "Store types"
         },
         {
@@ -348,7 +348,7 @@
         {
           "label": "Build your system",
           "body": "Pick your plan and hardware and see the monthly cost across lease, purchase and free placement.",
-          "href": "/epay-products-1#build"
+          "href": "/hardware/#build"
         },
         {
           "label": "Capital when you need it",
@@ -384,12 +384,12 @@
         },
         {
           "label": "All hardware",
-          "href": "/epay-products-1",
+          "href": "/hardware",
           "group": "Shop"
         },
         {
           "label": "Add-ons and supplies",
-          "href": "/epay-products-1#build",
+          "href": "/hardware/#build",
           "group": "Shop"
         },
         {
@@ -464,6 +464,11 @@
           "group": "Get started"
         },
         {
+          "label": "50% off software for life",
+          "href": "/offers/half-off-software",
+          "group": "Get started"
+        },
+        {
           "label": "Savings calculator",
           "href": "/statement-savings-calculator",
           "group": "Get started"
@@ -515,7 +520,7 @@
     "/pizzeria-s",
     "/cafe-bakery",
     "/convenience-gas",
-    "/liqour-stores",
+    "/liquor-stores",
     "/smoke-shops",
     "/grocery-store",
     "/misc-retail",
@@ -526,7 +531,7 @@
     "/e-commerce-websites",
     "/employee-time-management",
     "/grub-hub-doordash-uber-eats",
-    "/epay-products-1",
+    "/hardware",
     "/pricing",
     "/book-a-demo",
     "/sign-up",
@@ -555,6 +560,7 @@
     "/offers/free-placement",
     "/offers/menu-buildout",
     "/offers/flat-rate",
+    "/offers/half-off-software",
     "/quick-service",
     "/food-truck",
     "/fine-dining",
@@ -594,7 +600,7 @@
     "/shop/golf-tees",
     "/shop/ball-markers"
   ],
-  "_note_on_slugs": "Two slugs are misspelled on the live site (/liqour-stores, /pizzeria-s). They stay as-is because they have ranking history. Display labels are corrected; URLs are not.",
+  "_note_on_slugs": "The liquor page moved from /liquor-stores to /liquor-stores, and the hardware hub moved from /hardware to /hardware, each with a 301. /pizzeria-s stays as-is because it has ranking history.",
   "social": {
     "instagram": "https://www.instagram.com/epaysystems/",
     "facebook": "https://www.facebook.com/envisionprocessing/",
@@ -602,6 +608,24 @@
     "youtube": "https://www.youtube.com/channel/UCrmjAr9xLfwZURmpvzJaxtA",
     "tiktok": "https://www.tiktok.com/@epaysystems"
   },
+  "schema_same_as": [
+    "https://www.instagram.com/epaysystems/",
+    "https://www.youtube.com/channel/UCrmjAr9xLfwZURmpvzJaxtA",
+    "https://www.tiktok.com/@epaysystems",
+    "https://apps.apple.com/us/app/epay-pos/id6708242210",
+    "https://www.crunchbase.com/organization/epay-pos"
+  ],
+  "schema_disambiguating": "EPAY POS (epaypos.net, Troy, Michigan) is a U.S. point-of-sale and payment processing platform and is not affiliated with unrelated companies using similar Epay or EPAY Systems names.",
+  "footer_compare": [
+    {"label": "EPAY POS vs Toast", "href": "/epay-pos-vs-toast/"},
+    {"label": "EPAY POS vs Clover", "href": "/epay-pos-vs-clover/"},
+    {"label": "EPAY POS vs Square", "href": "/epay-pos-vs-square/"},
+    {"label": "EPAY POS vs Heartland", "href": "/epay-pos-vs-heartland/"}
+  ],
+  "footer_partners": [
+    {"label": "Become a sales partner", "href": "/sales-partners/"}
+  ],
+  "footer_social_hide": ["facebook", "linkedin"],
   "apps": {
     "ios": "https://apps.apple.com/us/app/epay-pos/id6708242210",
     "android": "https://portal.epaypos.net/download/",
@@ -704,7 +728,7 @@
         "body": "Receipt paper for your station and your handheld, front of house supplies, hardware add-ons, and branded kits for your team. Order items with a system or on their own.",
         "cta": {
           "label": "Browse the shop",
-          "href": "/epay-products-1#store"
+          "href": "/hardware/#store"
         },
         "image": "/img/pages/shop-promo.jpg"
       },
@@ -1170,7 +1194,7 @@
     },
     "privacy": {
       "heading": "Privacy Policy",
-      "updated": "1/24/24",
+      "updated": "12/28/26",
       "updated_label": "Effective Date",
       "body": [
         {
@@ -1248,6 +1272,26 @@
         {
           "t": "p",
           "x": "If you have any questions or concerns about this Privacy Policy, please contact us at info@envisionprocessing.com."
+        },
+        {
+          "t": "h",
+          "x": "9. EPAY AI"
+        },
+        {
+          "t": "p",
+          "x": "EPAY AI is an optional assistant in EPAY POS and the EPAY Portal. To answer, it uses Claude, an AI service from Anthropic, PBC. When you use it, we send Anthropic what you type or attach, your name, and the business records needed to answer, such as your menu, prices, stock, settings and sales. When the answer needs them, that includes staff names, jobs, pay and shifts."
+        },
+        {
+          "t": "p",
+          "x": "We do not send card numbers or customer details unless you type or attach them."
+        },
+        {
+          "t": "p",
+          "x": "Anthropic handles this for us under its commercial terms, which do not allow it to train its models on what we send."
+        },
+        {
+          "t": "p",
+          "x": "In our iPhone and iPad apps, EPAY AI asks before it sends anything, and you can stop it at any time in EPAY AI. You do not need it to use EPAY POS."
         }
       ],
       "meta_description": "The privacy policy for epaypos.net and EPAY POS. Read how this website handles information and how to reach the EPAY POS team with questions."

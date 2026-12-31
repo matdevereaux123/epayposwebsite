@@ -3,7 +3,7 @@
   "faqs": [
     {
       "q": "How much does EPAY POS cost?",
-      "a": "Software plans run from $17.99/mo for a standalone terminal up to $74.99/mo for full retail. Processing is a flat 2.3% + 5¢, or 0% if you run the cash discount program. Qualifying merchants can get hardware placed at no upfront cost through the Free Placement Program."
+      "a": "Software plans run from $14.99/mo for EPAY Tap up to $99.99/mo for EPAY Profit. EPAY Promote is on a waitlist and not available yet. Processing is a flat 2.3% + 5¢, or 0% on Consumer Choice dual pricing. Qualifying merchants can get hardware placed at no upfront cost through the Free Placement Program."
     },
     {
       "q": "What is cash discount and how does 0% processing work?",
@@ -55,7 +55,7 @@
     },
     {
       "q": "Does EPAY POS work for retail as well as restaurants?",
-      "a": "Yes. The Retail plan covers convenience and gas, liquor stores, smoke shops, grocery, pharmacy, boutiques and pet supply, with high-SKU inventory, scale and scanner support and age verification. Restaurants run on EPAY Table."
+      "a": "Yes. Express / Full Retail covers convenience and gas, liquor stores, smoke shops, grocery, pharmacy, boutiques and pet supply, with high-SKU inventory, scale and scanner support and age verification. Restaurants run on Full Service / Quick Serve Restaurant."
     },
     {
       "q": "Is there a long-term contract?",

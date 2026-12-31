@@ -18,6 +18,7 @@ import enquiryData from "../../content/enquiry.json";
 import statementAnalyzerData from "../../content/statement-analyzer.json";
 import statementSavingsCalculatorData from "../../content/statement-savings-calculator.json";
 import partnersData from "../../content/partners.json";
+import offersData from "../../content/offers.json";
 
 export const site = siteData;
 export const pricing = pricingData;
@@ -25,6 +26,8 @@ export const products = productsData.products;
 export const featureCategories = featuresData.categories;
 export const industries = industriesData.industries;
 export const faqs = faqData.faqs;
+export const offers = (offersData as any).offers;
+export const softwarePromo = (offersData as any).promo;
 
 /**
  * FAQPage JSON-LD from a list of {q, a}. Returns null for an empty list, so a
@@ -226,6 +229,24 @@ export function planById(id: string) {
   return pricing.plans.find((p) => p.id === id);
 }
 
+/** Internal paths get a trailing slash so a click does not take a 301 hop. */
+export function slash(href: string): string {
+  if (!href || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:") || href.startsWith("#")) {
+    return href;
+  }
+  const hash = href.indexOf("#");
+  const query = href.indexOf("?");
+  let cut = href.length;
+  if (hash !== -1) cut = Math.min(cut, hash);
+  if (query !== -1) cut = Math.min(cut, query);
+  const path = href.slice(0, cut);
+  const rest = href.slice(cut);
+  if (path === "/" || path.endsWith("/")) return href;
+  // File URLs keep their extension and must not gain a trailing slash.
+  if (/\.[a-z0-9]+$/i.test(path)) return href;
+  return path + "/" + rest;
+}
+
 /**
  * Monthly lease rate for one unit of a product.
  *
@@ -251,7 +272,8 @@ export function featureCategoryById(id: string) {
 
 /** Cheapest plan — used in hero copy so the number can never go stale. */
 export function startingPrice(): number {
-  return Math.min(...pricing.plans.map((p) => p.price));
+  const live = pricing.plans.filter((p: any) => !p.waitlist);
+  return Math.min(...live.map((p) => p.price));
 }
 
 /** Section headings. Never hardcode a heading into a page — add it to headings.json. */

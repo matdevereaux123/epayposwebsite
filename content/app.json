@@ -2,9 +2,9 @@
   "_instructions": "The app hub at /app — one page carrying every EPAY app, so a field install needs one address. Add an app by adding an entry to `apps`. A `file` of null means there is no download to offer yet: the page shows `not_yet` instead of a button rather than a dead link. `status` is `available`, `on_request` or `coming_soon`; `coming_soon` puts a Coming soon tag on the card. `guide` is the app's own page — the address the back office gives somebody setting that one app up. /kds and /kiosk are their own files; an entry with a `page` block gets its page at /app/<slug> from src/pages/app/[app].astro. Size, date and version are NOT written here — the page reads them off the real files at build time, so they cannot go stale or disagree with what downloads. Do not add them.",
   "eyebrow": "EPAY apps",
   "heading": "Every EPAY app, in one place",
-  "lede": "The kitchen screen, the kiosk and the EPAY app download straight to Android. Each app has its own page with the steps to set it up.",
+  "lede": "The kitchen screen, the kiosk and the EPAY app download straight to Android, and the EPAY app is on the App Store for iPhone. Each app has its own page with the steps to set it up.",
   "title": "EPAY app downloads: kitchen, kiosk, register | EPAY POS",
-  "description": "Download the EPAY app for your phone, the kitchen display and the kiosk for Android, and set up the register.",
+  "description": "Get the EPAY app for iPhone and Android, the kitchen display and the kiosk for Android, and set up the register.",
   "updates_heading": "You only download once",
   "updates_body": "Every EPAY app checks for new software on its own and updates in the background — a kitchen screen does it within seconds and restarts itself; a register and a kiosk pick it up the next time they are opened. So the download below is always current, and nobody needs to reinstall anything to get a fix.",
   "apps": [
@@ -131,35 +131,35 @@
       "page": {
         "slug": "back-office",
         "title": "EPAY app for iPhone and Android | EPAY POS",
-        "description": "Your EPAY back office on your phone: sales, reports, orders and approvals, linked to your stations. Download for Android; iPhone is coming to the App Store.",
+        "description": "Your EPAY back office on your phone: sales, reports, orders and approvals, linked to your stations. On the App Store for iPhone, and a download for Android.",
         "eyebrow": "EPAY app",
         "heading": "Your back office, on your phone",
         "lede": "The same back office you use on a computer, with the same sign-in and the same numbers, made for one hand. Your stations feed it live.",
         "steps": [
           {
-            "title": "Download it on the phone.",
-            "body": "Press Download for Android on the phone itself. It needs Android 8 or newer."
+            "title": "Get it on the phone.",
+            "body": "On an iPhone, press App Store. It is called EPAY Portal there and needs iOS 16 or newer. On Android, press Download for Android on the phone itself. It needs Android 8 or newer."
           },
           {
-            "title": "Allow the install once.",
+            "title": "On Android, allow the install once.",
             "body": "Android asks whether your browser may install apps. Say yes for this one; it does not ask again."
           },
           {
             "title": "Open EPAY and sign in.",
-            "body": "Use the email and password you use for the back office on a computer. After that it opens with your fingerprint or face, on a phone that has one set up (Android 10 or newer)."
+            "body": "Use the email and password you use for the back office on a computer. After that it opens with your face or fingerprint, on a phone that has one set up (on Android, version 10 or newer)."
           },
           {
             "title": "Keep it on your home screen.",
             "body": "It stays up to date by itself: every improvement to the back office is in the app the next time you open it."
           }
         ],
-        "meanwhile_heading": "On a computer, or an iPhone for now",
-        "meanwhile_body": "The back office works in any browser, with the same sign-in. The iPhone app is on its way to the App Store.",
+        "meanwhile_heading": "On a computer",
+        "meanwhile_body": "The back office works in any browser, with the same sign-in.",
         "meanwhile_link": "https://epayportal.epaypos.net",
         "meanwhile_label": "Open the back office",
         "cta_label": "Questions? Talk to us"
       },
-      "app_store": null
+      "app_store": "https://apps.apple.com/us/app/epay-portal/id6851339226"
     }
   ],
   "requirements": "Android 7.0 or newer · free with your EPAY account",

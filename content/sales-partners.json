@@ -1,0 +1,94 @@
+{
+  "_instructions": "Copy for /sales-partners/. Residual splits are not published; they are covered on the intro call.",
+  "meta_title": "POS Sales Partner & ISO Agent Program | EPAY POS",
+  "meta_description": "Sell EPAY POS and EPAY Processing as a 1099 rep or ISO agent. Plans $14.99–$99.99/mo, free hardware placement, 0% dual pricing, next-day funding.",
+  "eyebrow": "Sales partners",
+  "h1": "Sell EPAY POS and EPAY Processing as a 1099 partner",
+  "lede": "For independent merchant services reps, ISO agents and POS sales partners. You bring the merchant. We bring a POS lineup from $14.99 to $99.99 a month, two ways to price processing, and a team in Troy, MI that onboards your merchants and answers their calls 24/7.",
+  "cta_primary": { "label": "Book a Partner Intro Call", "href": "/book-a-demo/" },
+  "cta_secondary": { "label": "Submit a Merchant Statement for a Live Quote", "href": "/offers/statement-review/" },
+  "who_eyebrow": "Who this is for",
+  "who_heading": "Reps who already sell to owners",
+  "who": [
+    "Independent 1099 merchant services reps",
+    "ISO agents",
+    "POS sales partners and resellers"
+  ],
+  "where_label": "Where it sells",
+  "where": [
+    { "label": "Restaurants", "href": "/full-service-restaurant/" },
+    { "label": "Retail stores", "href": "/misc-retail/" },
+    { "label": "Liquor stores", "href": "/liquor-stores/" },
+    { "label": "Salons", "href": "/salon-spa/" }
+  ],
+  "lineup_eyebrow": "What you can sell",
+  "lineup_heading": "One lineup, one monthly price per plan",
+  "lineup_lede": "Every EPAY POS plan has one monthly software price. Merchants who only need card processing can run EPAY Processing without an EPAY POS system.",
+  "promote_note": "EPAY Promote is on a waitlist and not available to sell yet.",
+  "pricing_link": { "label": "See full pricing", "href": "/pricing/" },
+  "why_eyebrow": "Why merchants say yes",
+  "why_heading": "What you put in front of the owner",
+  "why": [
+    {
+      "name": "Free hardware placement",
+      "body": "Qualifying merchants get POS hardware placed at no upfront cost and no monthly lease. It qualifies at $50K+ monthly processing or $20K+ monthly processing on the Consumer Choice program."
+    },
+    {
+      "name": "0% dual pricing or one flat rate",
+      "body": "Consumer Choice dual pricing takes processing to 0%, with card-paying customers covering the cost. Or a flat 2.3% + 5¢ on every card, with no tiers."
+    },
+    {
+      "name": "Next-day funding",
+      "body": "Merchants are funded the next day on every batch, so the owner isn't waiting on their own money."
+    },
+    {
+      "name": "Onboarding and support from Troy, MI",
+      "body": "Our team in Troy, MI handles installation and staff training for your merchants, and merchant support is available 24/7 at 947-228-7226 ext. 5."
+    }
+  ],
+  "residuals_eyebrow": "Residuals and payouts",
+  "residuals_heading": "Splits and bonuses are covered on your intro call",
+  "residuals_body": "We don't publish residual splits, upfront bonuses or portfolio terms on this page. We go through them on your partner intro call, against the merchants you actually sell to.",
+  "steps_eyebrow": "How it starts",
+  "steps_heading": "Three steps to your first merchant",
+  "steps": [
+    { "n": "01", "name": "Book a partner intro call", "body": "Pick a time that works. It's a straight conversation about what you sell and who you sell to." },
+    { "n": "02", "name": "Go through the terms", "body": "Residual splits, upfront bonuses and portfolio terms, covered on the call." },
+    { "n": "03", "name": "Send a merchant statement", "body": "Submit a recent processing statement and we read it line by line, so your merchant gets a live quote on real numbers." }
+  ],
+  "close_eyebrow": "Ready to talk",
+  "close_heading": "Book your partner intro call",
+  "close_body": "Or send a merchant statement now and see the quote we'd put in front of them.",
+  "faq_eyebrow": "Partner questions",
+  "faq_heading": "Questions from reps and ISO agents",
+  "faqs": [
+    {
+      "q": "Who can become an EPAY POS sales partner?",
+      "a": "Independent 1099 merchant services reps, ISO agents and POS sales partners who sell to restaurants, retail stores, liquor stores and salons. Book a partner intro call to talk it through."
+    },
+    {
+      "q": "What are the residual splits and upfront bonuses?",
+      "a": "We don't publish them. Residual splits, upfront bonuses and portfolio terms are covered on your partner intro call."
+    },
+    {
+      "q": "What can I sell as an EPAY POS partner?",
+      "a": "EPAY POS software plans from $14.99/mo for EPAY Tap up to $99.99/mo for EPAY Profit, and EPAY Processing for merchants who only need card processing. EPAY Promote is on a waitlist and not available yet."
+    },
+    {
+      "q": "Which processing options can I offer merchants?",
+      "a": "Two: a flat 2.3% + 5¢ on every card, or 0% processing on Consumer Choice dual pricing, where card-paying customers cover the processing cost. Both come with next-day funding."
+    },
+    {
+      "q": "Is hardware free for my merchants?",
+      "a": "Qualifying merchants can get hardware placed at no upfront cost through the Free Placement Program, at $50K+ monthly processing or $20K+ monthly processing on the Consumer Choice program. Merchants who don't qualify can lease hardware or buy it outright."
+    },
+    {
+      "q": "How do I get a quote for a merchant?",
+      "a": "Submit a recent merchant processing statement. We read it line by line and come back with a live quote."
+    },
+    {
+      "q": "Who supports my merchants after they sign?",
+      "a": "Our team in Troy, MI handles installation and staff training, and merchant support is available 24/7."
+    }
+  ]
+}

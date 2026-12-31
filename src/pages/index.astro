@@ -20,6 +20,7 @@ import {
   planById,
   enquiry,
   leaseMonthly,
+  softwarePromo,
 } from "../lib/content";
 import terminalData from "../../content/terminal.json";
 
@@ -161,9 +162,15 @@ const terminalPlan = planById(terminalCard.plan_id);
           <span class="card__go" aria-hidden="true">→</span>
         </a>
       </div>
+      <p class="promo-note">
+        <span class="mono-label">{softwarePromo.label}</span>
+        {softwarePromo.notice}
+        {" "}
+        <a href={softwarePromo.href}>See the offer</a>
+      </p>
       <div class="actions">
-        <a class="btn btn--primary" href="/epay-products-1">Shop hardware</a>
-        <a class="btn btn--ghost" href="/epay-products-1#build">Build your system</a>
+        <a class="btn btn--primary" href="/hardware/">Shop hardware</a>
+        <a class="btn btn--ghost" href="/hardware/#build">Build your system</a>
       </div>
     </div>
   </section>
@@ -175,14 +182,14 @@ const terminalPlan = planById(terminalCard.plan_id);
       <p class="mono-label">Two ways to pay for processing</p>
       <h2>{headings.home.paths}</h2>
       <div class="grid grid--2">
-        <a class="card card--link reveal path" href="/pricing"
+        <a class="card card--link reveal path" href="/pricing/"
            aria-label={`${pricing.processing.flat_rate.label} — see full pricing`}>
           <p class="rate path__figure">{pricing.processing.flat_rate.display}</p>
           <h3>{pricing.processing.flat_rate.label}</h3>
           <p>{pricing.processing.flat_rate.body}</p>
           <span class="card__go" aria-hidden="true">→</span>
         </a>
-        <a class="card card--link reveal path path--accent" href="/pricing"
+        <a class="card card--link reveal path path--accent" href="/pricing/"
            aria-label={`${pricing.processing.cash_discount.label} — see full pricing`}>
           <p class="rate path__figure">{pricing.processing.cash_discount.display}</p>
           <h3>{pricing.processing.cash_discount.label}</h3>
@@ -203,7 +210,7 @@ const terminalPlan = planById(terminalCard.plan_id);
         <h2>{headings.home.statement}</h2>
         <p class="lede">{(site as any).home_statement.body}</p>
         <div class="actions">
-          <a class="btn btn--primary" href="/contact">Upload a statement</a>
+          <a class="btn btn--primary" href="/contact/">Upload a statement</a>
         </div>
       </div>
       <StatementAnalyzer />
@@ -398,6 +405,15 @@ const terminalPlan = planById(terminalCard.plan_id);
   }
 
   .vertlist span { color: var(--accent-deep); }
+
+  .promo-note {
+    margin: 0.75rem 0 1.5rem;
+    max-width: 68ch;
+    color: var(--text-muted);
+    font-size: var(--small);
+  }
+  .promo-note .mono-label { display: block; margin-bottom: 0.35rem; }
+  .promo-note a { color: var(--accent-deep); }
 
   .cta__grid { display: grid; gap: 2.5rem; align-items: start; }
   @media (min-width: 900px) { .cta__grid { grid-template-columns: 1fr 1fr; gap: 4rem; } }

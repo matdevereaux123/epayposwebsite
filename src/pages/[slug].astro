@@ -23,6 +23,7 @@ import {
   fill,
   capabilitiesFor,
   integrationsFor,
+  softwarePromo,
 } from "../lib/content";
 
 export function getStaticPaths() {
@@ -253,19 +254,27 @@ const setupHeading = isIndustry
         <div>
           <p class="mono-label">Recommended plan</p>
           <h2>{plan.name}</h2>
-          <p class="lede">{plan.best_for}</p>
+          <p class="lede">{industry.plan_lede ?? plan.best_for}</p>
           <p class="price">
             {money(plan.price)}<span class="price__int">/{plan.interval}</span>
           </p>
           <p class="rate">
             {pricing.processing.flat_rate.display} processing · or {pricing.processing.cash_discount.display} with cash discount
           </p>
+          {industry.slug !== "salon-spa" && (
+            <p class="promo-note">
+              <span class="mono-label">{softwarePromo.label}</span>
+              {softwarePromo.notice}
+              {" "}
+              <a href={softwarePromo.href}>See the offer</a>
+            </p>
+          )}
           <div class="actions">
-            <a class="btn btn--primary" href="/pricing">Full pricing</a>
+            <a class="btn btn--primary" href="/pricing/">Full pricing</a>
           </div>
         </div>
         <ul class="planlist">
-          {plan.features.map((f: string) => <li>{f}</li>)}
+          {(industry.plan_features ?? plan.features).map((f: string) => <li>{f}</li>)}
         </ul>
       </div>
     </section>
@@ -379,12 +388,17 @@ const setupHeading = isIndustry
         {shortFaqs.map((faq: any) => (
           <details class="faq">
             <summary>{faq.q}</summary>
-            <p>{faq.a}</p>
+            <p>
+              {faq.a}
+              {faq.links?.map((link: any) => (
+                <a class="faq__link" href={link.href}>{link.label} <span aria-hidden="true">→</span></a>
+              ))}
+            </p>
           </details>
         ))}
       </div>
       <div class="actions">
-        <a class="btn btn--ghost" href="/pricing">{ownFaqs ? "Pricing and more FAQs" : "All pricing and FAQs"}</a>
+        <a class="btn btn--ghost" href="/pricing/">{ownFaqs ? "Pricing and more FAQs" : "All pricing and FAQs"}</a>
       </div>
     </div>
   </section>
@@ -425,13 +439,22 @@ const setupHeading = isIndustry
       </p>
       <div class="actions">
         <a class="btn btn--primary" href={site.cta.primary.href}>{site.cta.primary.label}</a>
-        <a class="btn btn--ghost" href="/contact">Send us a statement</a>
+        <a class="btn btn--ghost" href="/contact/">Send us a statement</a>
       </div>
     </div>
   </section>
 </Base>
 
 <style>
+  .promo-note {
+    margin: 0.85rem 0 0;
+    max-width: 42ch;
+    color: var(--text-muted);
+    font-size: var(--small);
+  }
+  .promo-note .mono-label { display: block; margin-bottom: 0.35rem; }
+  .promo-note a { color: var(--accent-deep); }
+
   .hero { padding-block: clamp(4rem, 10vw, 8rem) clamp(2.5rem, 5vw, 4rem); }
   .hero h1 { max-width: 20ch; }
 
@@ -542,6 +565,8 @@ const setupHeading = isIndustry
     border-top: 1px solid var(--rule);
     color: var(--text-muted);
   }
+
+  .faq__link { display: inline-block; margin: 0.45rem 0.85rem 0 0; color: var(--accent-deep); font-weight: var(--weight-ui); }
 
   .soon {
     margin: 0;

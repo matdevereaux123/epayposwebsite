@@ -83,12 +83,12 @@ const shopCategories = (storeData as any).categories;
         <h2>{shop.teaser.heading}</h2>
         <p class="lede">{shop.teaser.body}</p>
         <div class="actions">
-          <a class="btn btn--primary" href="/shop">{shop.teaser.cta}</a>
+          <a class="btn btn--primary" href="/shop/">{shop.teaser.cta}</a>
         </div>
       </div>
       <ul class="shopteaser__list">
         {shopCategories.map((c: any) => (
-          <li><a href="/shop">{c.name}<span aria-hidden="true">→</span></a></li>
+          <li><a href="/shop/">{c.name}<span aria-hidden="true">→</span></a></li>
         ))}
       </ul>
     </div>
@@ -105,7 +105,7 @@ const shopCategories = (storeData as any).categories;
         processing is {pricing.processing.flat_rate.display} — or 0% on cash discount.
       </p>
       <div class="actions">
-        <a class="btn btn--primary" href="/pricing">See pricing</a>
+        <a class="btn btn--primary" href="/pricing/">See pricing</a>
       </div>
     </div>
   </section>

@@ -23,9 +23,13 @@ const hasSlug = Boolean(a.crm.slug);
   <input type="hidden" name="form-name" value={a.alert.form_name} />
   <input name="bot-field" />
   {a.alert.fields.map((f: string) => <input type="text" name={f} />)}
+  <input type="hidden" name="ft_referrer" value="" />
+  <input type="hidden" name="lt_referrer" value="" />
+  <input type="hidden" name="session_pages" value="" />
+  <input type="hidden" name="offer_source" value="" />
 </form>
 
-<form class="apf" id="applicationForm" novalidate data-slug={a.crm.slug} data-url={a.crm.url} data-key={a.crm.anon_key}>
+<form class="apf" id="applicationForm" novalidate data-slug={a.crm.slug} data-lead-slug={a.crm.lead_slug} data-url={a.crm.url} data-key={a.crm.anon_key}>
   {!hasSlug && (
     <p class="apf__warn" role="status">{a.errors.no_slug}</p>
   )}
@@ -166,6 +170,41 @@ const hasSlug = Boolean(a.crm.slug);
           try { const body = await res.json(); if (body && body.message) message = body.message; } catch (e) {}
           throw new Error(message);
         }
+        // The application RPC has no notes field. After it accepts the
+        // application, record the offer path on a lead note the same way
+        // other forms do. A failed note must never undo the application.
+        try {
+          if (window.epayAttr && typeof window.epayAttr.snapshot === "function") {
+            const snap = window.epayAttr.snapshot();
+            if (snap && snap.offer_source) {
+              const note = typeof window.epayAttr.note === "function"
+                ? window.epayAttr.note(form)
+                : "Offer: " + snap.offer_source;
+              await fetch(form.dataset.url + "/rest/v1/rpc/public_submit_lead_form", {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  apikey: form.dataset.key,
+                  Authorization: "Bearer " + form.dataset.key,
+                },
+                body: JSON.stringify({
+                  p_slug: form.dataset.leadSlug || "website",
+                  p_business_name: (form.querySelector('[name="legal_business_name"]') || {}).value || "",
+                  p_contact_name: [
+                    (form.querySelector('[name="first_name"]') || {}).value || "",
+                    (form.querySelector('[name="last_name"]') || {}).value || "",
+                  ].join(" ").trim(),
+                  p_email: (form.querySelector('[name="email"]') || {}).value || "",
+                  p_phone: (form.querySelector('[name="phone"]') || {}).value || "",
+                  p_business_address: "",
+                  p_business_type: (form.querySelector('[name="business_type"]') || {}).value || "",
+                  p_est_volume: (form.querySelector('[name="monthly_sales_average"]') || {}).value || "",
+                  p_notes: ("Sign-up application. Offer: " + snap.offer_source + " · " + note).slice(0, 1000),
+                }),
+              });
+            }
+          }
+        } catch (e) {}
         // Tell the sales inbox. Sent only after the CRM accepted the
         // application, and only the fields listed in content/application.json
         // — never the SSN, date of birth, licence, tax ID or bank details.
@@ -178,6 +217,20 @@ const hasSlug = Boolean(a.crm.slug);
             const el = form.querySelector('[name="' + name + '"]');
             if (el && el.value.trim()) alertBody.set(name, el.value.trim());
           });
+          try {
+            const alertForm = document.querySelector('form[name="' + copy.alert.form_name + '"]');
+            if (alertForm && window.epayAttr && typeof window.epayAttr.fill === "function") {
+              window.epayAttr.fill(alertForm);
+              copy.alert.fields.forEach((name) => {
+                const el = alertForm.querySelector('[name="' + name + '"]');
+                if (el && el.value.trim()) alertBody.set(name, el.value.trim());
+              });
+              ["ft_referrer", "lt_referrer", "session_pages", "offer_source"].forEach((name) => {
+                const el = alertForm.querySelector('[name="' + name + '"]');
+                if (el && el.value.trim()) alertBody.set(name, el.value.trim());
+              });
+            }
+          } catch (e) {}
           await fetch("/", {
             method: "POST",
             headers: { "Content-Type": "application/x-www-form-urlencoded" },
