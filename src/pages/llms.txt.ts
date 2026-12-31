@@ -14,13 +14,15 @@
 // assistant repeats it with confidence.
 
 import type { APIRoute } from "astro";
-import { site, pricing, products, industries, featureCategories, faqs, money } from "../lib/content";
+import { site, pricing, products, industries, featureCategories, faqs, money, slash } from "../lib/content";
 import offersData from "../../content/offers.json";
+import compareData from "../../content/compare.json";
+import salesPartners from "../../content/sales-partners.json";
 import { publishedPosts } from "../lib/blog";
 
 export const GET: APIRoute = async () => {
   const home = site.brand.domain;
-  const url = (p: string) => new URL(p, home).href;
+  const url = (p: string) => new URL(slash(p), home).href;
   const lb = (site as any).local_business ?? {};
   const L: string[] = [];
 
@@ -30,6 +32,30 @@ export const GET: APIRoute = async () => {
   L.push("");
   L.push(`${site.contact.address} · ${site.contact.phone} · ${site.contact.email}`);
   L.push(`Website: ${home}`);
+  L.push("");
+  L.push("## About the name");
+  L.push("");
+  L.push("EPAY POS (epaypos.net, Troy, Michigan) is a U.S. point-of-sale and payment processing platform and is not affiliated with unrelated companies using similar Epay or EPAY Systems names.");
+  L.push("");
+  L.push("- Point-of-sale systems are sold as **EPAY POS**. Card processing without an EPAY POS system is **EPAY Processing**.");
+  L.push(`- Official website: ${url("/")}`);
+  L.push(`- Headquarters: ${site.contact.address}.`);
+  L.push("");
+  L.push("## Who EPAY POS is for");
+  L.push("");
+  L.push("Independent restaurants, bars, cafes, food trucks, hotels, convenience and gas, liquor stores, smoke shops, grocery, specialty retail, salons, and service businesses. Pages:");
+  L.push("");
+  for (const ind of industries) {
+    L.push(`- [${ind.name}](${url(`/${ind.slug}`)})`);
+  }
+  L.push("");
+  L.push("## Where we serve");
+  L.push("");
+  L.push("Based in Troy, Michigan. Serves merchants in Michigan and across the United States.");
+  L.push("");
+  L.push(`Book a demo: ${url("/book-a-demo")}`);
+  L.push(`Free statement review: ${url("/offers/statement-review")}`);
+  L.push(`Statement savings calculator: ${url("/statement-savings-calculator")}`);
   L.push("");
 
   L.push("## What EPAY POS sells");
@@ -47,8 +73,10 @@ export const GET: APIRoute = async () => {
   L.push("");
   L.push("Software plans, per month:");
   L.push("");
-  for (const plan of pricing.plans) {
-    L.push(`- **${plan.name}** — ${money(plan.price)}/${plan.interval}. For ${plan.best_for.toLowerCase()}.`);
+  for (const plan of pricing.plans as any[]) {
+    const alreadyWaitlist = /waitlist/i.test(plan.best_for || "");
+    const wait = plan.waitlist && !alreadyWaitlist ? " Waitlist / coming soon; not available yet." : "";
+    L.push(`- **${plan.name}** — ${money(plan.price)}/${plan.interval}. For ${plan.best_for.replace(/\.$/, "").toLowerCase()}.${wait}`);
   }
   L.push("");
   L.push("Card processing — two choices, not one:");
@@ -114,6 +142,20 @@ export const GET: APIRoute = async () => {
     const items = (cat.items ?? []).map((i: any) => i.name ?? i.title).filter(Boolean);
     L.push(`- **${cat.name}**: ${items.join(", ")}.`);
   }
+  L.push("");
+
+  L.push("## How EPAY POS compares");
+  L.push("");
+  for (const page of (compareData as any).pages) {
+    L.push(`- EPAY POS vs ${page.name}: ${url(`/epay-pos-vs-${page.slug}`)}`);
+  }
+  L.push("");
+
+  L.push("## Sales partners");
+  L.push("");
+  L.push((salesPartners as any).lede);
+  L.push("");
+  L.push(`Page: ${url("/sales-partners")}`);
   L.push("");
 
   L.push("## Business types served");
@@ -196,8 +238,11 @@ export const GET: APIRoute = async () => {
   L.push(`- Free statement analysis (we read a processing statement line by line, no obligation): ${url("/offers/statement-review")}`);
   L.push(`- Statement savings calculator (estimate current processing and POS cost against EPAY POS dual pricing): ${url("/statement-savings-calculator")}`);
   L.push(`- Pricing and full FAQ: ${url("/pricing")}`);
-  L.push(`- Hardware: ${url("/epay-products-1")}`);
+  L.push(`- Hardware: ${url("/hardware")}`);
+  L.push(`- Statement savings calculator: ${url("/statement-savings-calculator")}`);
+  L.push(`- Sales partners: ${url("/sales-partners")}`);
   L.push(`- Book a demo: ${url("/book-a-demo")}`);
+  L.push(`- Free statement review: ${url("/offers/statement-review")}`);
   L.push(`- Contact: ${url("/contact")}`);
   L.push(`- Blog: ${url("/blog")}`);
   L.push("");

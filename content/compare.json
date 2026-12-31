@@ -1,0 +1,176 @@
+{
+  "_instructions": "Comparison pages at /epay-pos-vs-<slug>/. Copy lives here so a claim can be corrected without touching the template. Competitor details are a general summary of publicly available information as of December 2026 — never invent a competitor price or contract term.",
+  "shared": {
+    "eyebrow": "Compare",
+    "cta_primary": { "label": "Book a Demo", "href": "/book-a-demo/" },
+    "cta_secondary": { "label": "Upload Your Statement for a Free Savings Review", "href": "/offers/statement-review/" },
+    "table_eyebrow": "Side by side",
+    "epay_software": "V2 plans from $14.99/mo (EPAY Tap) to $99.99/mo (EPAY Profit). These are the plans on the pricing page.",
+    "epay_processing": "Flat 2.3% + 5¢ on every card. No tiers.",
+    "epay_dual": "0% processing with Consumer Choice: card-paying customers cover the processing cost. Signage and receipt language set up for you.",
+    "epay_hardware": "Free placement for qualifying merchants — not a lease. Lease or purchase also available.",
+    "epay_setup": "Menu or catalog built before install day. Install and staff training included.",
+    "epay_support": "24/7, from the team in Troy, MI that installs the system. Sales ext. 3, support ext. 5.",
+    "epay_funding": "Next-day funding: batches settle to your bank the next business day.",
+    "epay_contract": "No long-term contract lock-in on the software plans.",
+    "plans_eyebrow": "EPAY POS V2 plans",
+    "plans_heading": "What EPAY POS costs",
+    "plans_lede": "These are the plans and prices on our pricing page.",
+    "plans_link": { "label": "See current pricing", "href": "/pricing/" },
+    "quote_eyebrow": "Compare your own numbers",
+    "quote_body": "We read every line of a recent statement, including the fees on the back pages, and put what you pay now next to what you would pay with EPAY POS. No obligation. If we can't beat it, we'll tell you.",
+    "faq_heading_suffix": "common questions",
+    "others_label": "Other comparisons",
+    "dual_faq": {
+      "q": "Does EPAY POS offer dual pricing?",
+      "a": "Yes. Consumer Choice is our dual pricing program: you post one price, card-paying customers cover the processing cost, and your effective processing rate goes to 0%. We set up the signage and receipt language so it's done correctly for your state."
+    }
+  },
+  "pages": [
+    {
+      "slug": "toast",
+      "name": "Toast",
+      "meta_title": "EPAY POS vs Toast: Pricing, Fees & Support Compared",
+      "meta_description": "EPAY POS vs Toast for restaurants: V2 plans from $14.99/mo, flat 2.3% + 5¢ or 0% dual pricing, free placement and 24/7 support from Troy, MI.",
+      "h1": "EPAY POS vs Toast",
+      "lede": "Toast is a restaurant POS. So is EPAY POS. The difference is in what you pay each month, what you pay on every card, and who picks up the phone. Here is the comparison, without the sales pitch.",
+      "table_heading": "Toast and EPAY POS, line by line",
+      "competitor": {
+        "software": "Published plans include a starter option and paid plans. Final pricing is quoted per restaurant.",
+        "processing": "Rates are quoted and vary by plan, quote and contract.",
+        "dual": "Ask Toast whether it's offered on your plan and how it's set up.",
+        "hardware": "Terms depend on plan and quote.",
+        "setup": "Onboarding options vary by plan.",
+        "support": "Support options vary by plan. Check what yours includes.",
+        "funding": "Payout timing and any faster-payout fees vary. Check your terms.",
+        "contract": "Contract length and early-termination terms vary. Read your agreement."
+      },
+      "note": "Toast is built for restaurants and is widely used in the U.S. If you're on Toast now, the questions worth asking are what your effective processing rate really is, what your contract says about leaving, and what your hardware costs you each month.",
+      "disclaimer": "Toast details are a general summary of publicly available information as of December 2026. Their pricing and terms change, and vary by plan, quote, reseller and contract. Confirm current terms with Toast directly. Toast is a trademark of its owner; EPAY POS is not affiliated with it.",
+      "quote_heading": "Send us your Toast statement",
+      "faqs": [
+        {
+          "q": "How much does EPAY POS cost vs Toast?",
+          "a": "EPAY POS software plans on the pricing page run from $14.99/mo (EPAY Tap) to $99.99/mo (EPAY Profit). Processing is a flat 2.3% + 5¢ on every card, or 0% with Consumer Choice. Toast quotes its pricing per restaurant and its rates vary by plan and contract, so the honest way to compare is with your own numbers: send us a recent Toast statement and we'll put both side by side, line by line."
+        },
+        {
+          "q": "Can I switch from Toast without downtime?",
+          "a": "Yes. We build your menu before the hardware arrives, so the system runs from the first shift. Install and staff training are included, and the switch is scheduled around your service so there is no downtime."
+        },
+        {
+          "q": "Am I locked into a contract with EPAY POS?",
+          "a": "No. There's no long-term lock-in on the software plans, and free placement is not an equipment lease. Check your Toast agreement for its own term and early-termination conditions before you switch."
+        }
+      ]
+    },
+    {
+      "slug": "clover",
+      "name": "Clover",
+      "meta_title": "EPAY POS vs Clover: Pricing, Fees & Support Compared",
+      "meta_description": "EPAY POS vs Clover: V2 plans from $14.99/mo, flat 2.3% + 5¢ or 0% dual pricing, free placement and 24/7 support from Troy, MI. Or keep Clover.",
+      "h1": "EPAY POS vs Clover",
+      "lede": "Clover is sold by a lot of different companies, so two stores on Clover can pay very different amounts. EPAY POS publishes one rate. Here is how the two compare — and what to do if you want to keep your Clover.",
+      "table_heading": "Clover and EPAY POS, line by line",
+      "competitor": {
+        "software": "Plan pricing depends on who sells it — Clover directly, a bank or a reseller.",
+        "processing": "Varies by seller, quote and contract.",
+        "dual": "Depends on the seller. Ask whoever supports your Clover.",
+        "hardware": "Bought, leased or bundled, depending on the seller.",
+        "setup": "Depends on the seller.",
+        "support": "Depends on the seller. Check who you call.",
+        "funding": "Payout timing varies by seller and terms.",
+        "contract": "Contract and early-termination terms vary by seller. Read your agreement."
+      },
+      "note": "Clover is a cloud POS from Fiserv with a large app marketplace. It's sold directly and through banks and resellers, which is why its pricing depends on who sold it to you. If you rely on a Clover app, you don't have to give it up: EPAY supports Clover and can take over the processing and support behind it.",
+      "note_link": { "label": "Keep Clover, change the processing", "href": "/third-party/clover/" },
+      "disclaimer": "Clover details are a general summary of publicly available information as of December 2026. Their pricing and terms change, and vary by plan, quote, reseller and contract. Confirm current terms with Clover directly. Clover is a trademark of its owner; EPAY POS is not affiliated with it.",
+      "quote_heading": "Send us your Clover statement",
+      "faqs": [
+        {
+          "q": "How much does EPAY POS cost vs Clover?",
+          "a": "EPAY POS software plans on the pricing page run from $14.99/mo (EPAY Tap) to $99.99/mo (EPAY Profit). Processing is a flat 2.3% + 5¢ on every card, or 0% with Consumer Choice. Clover pricing depends on who sold you the system, so the reliable comparison is your own statement: send us a recent one and we'll show you both, line by line."
+        },
+        {
+          "q": "Can I switch from Clover without downtime?",
+          "a": "Yes. We build your menu or catalog before the hardware arrives, so the system runs from the first shift. Install and staff training are included, and the switch is scheduled so there is no downtime."
+        },
+        {
+          "q": "Can I keep my Clover and still work with EPAY?",
+          "a": "Yes. EPAY supports Clover. If you want to keep the platform, we can change who prices and supports the processing behind it. Tell us which Clover devices and apps you run and we'll confirm before anything changes."
+        }
+      ]
+    },
+    {
+      "slug": "square",
+      "name": "Square",
+      "meta_title": "EPAY POS vs Square: Pricing, Fees & Support Compared",
+      "meta_description": "EPAY POS vs Square: V2 plans from $14.99/mo, flat 2.3% + 5¢ or 0% dual pricing, free placement for qualifying merchants and 24/7 support.",
+      "h1": "EPAY POS vs Square",
+      "lede": "Square is quick to start with on your own. EPAY POS is set up for you, with one flat rate on every card and a team in Troy, Michigan answering the phone. Here is how they compare.",
+      "table_heading": "Square and EPAY POS, line by line",
+      "competitor": {
+        "software": "A free plan is available; paid plans and add-ons cost more. Check Square's current pricing page.",
+        "processing": "Published per-transaction rates that vary by payment type and plan. Custom rates may be quoted at higher volume.",
+        "dual": "Ask Square whether it's offered on your plan and how it's set up.",
+        "hardware": "Sold by Square. Check its current hardware options.",
+        "setup": "Mostly self-serve.",
+        "support": "Support options vary by plan. Check what yours includes.",
+        "funding": "Standard and faster payout options vary; faster payouts may carry a fee. Check your terms.",
+        "contract": "Terms vary by plan. Read your agreement."
+      },
+      "note": "Square is known for self-serve setup and published per-transaction rates. As volume grows, the number that matters is the effective rate on your statement — total fees divided by total processed — and whether a flat 2.3% + 5¢ or 0% under Consumer Choice would keep more of each sale.",
+      "disclaimer": "Square details are a general summary of publicly available information as of December 2026. Their pricing and terms change, and vary by plan, quote, reseller and contract. Confirm current terms with Square directly. Square is a trademark of its owner; EPAY POS is not affiliated with it.",
+      "quote_heading": "Send us your Square statement",
+      "faqs": [
+        {
+          "q": "How much does EPAY POS cost vs Square?",
+          "a": "EPAY POS software plans on the pricing page run from $14.99/mo (EPAY Tap) to $99.99/mo (EPAY Profit). Processing is a flat 2.3% + 5¢ on every card, or 0% with Consumer Choice. Square publishes its own rates, which vary by payment type and plan and can change, so check its current pricing page — or send us a recent Square statement and we'll compare both, line by line."
+        },
+        {
+          "q": "Can I switch from Square without downtime?",
+          "a": "Yes. We build your menu or catalog before the hardware arrives, so the system runs from the first shift. Install and staff training are included, and the switch is scheduled so there is no downtime."
+        },
+        {
+          "q": "Do I have to buy new hardware to switch from Square?",
+          "a": "Qualifying merchants get hardware placed at no upfront cost through free placement, which is not a lease. Hardware can also be leased or bought outright. Tell us what you run now and we'll confirm what carries over."
+        }
+      ]
+    },
+    {
+      "slug": "heartland",
+      "name": "Heartland",
+      "meta_title": "EPAY POS vs Heartland: Pricing, Fees & Support Compared",
+      "meta_description": "EPAY POS vs Heartland: V2 plans from $14.99/mo, flat 2.3% + 5¢ or 0% dual pricing, free placement and 24/7 support from Troy, MI.",
+      "h1": "EPAY POS vs Heartland",
+      "lede": "Heartland quotes processing merchant by merchant. EPAY POS publishes one flat rate, or 0% with dual pricing. Here is how the two compare, and how to check what you are really paying now.",
+      "table_heading": "Heartland and EPAY POS, line by line",
+      "competitor": {
+        "software": "Generally quoted per merchant; no single published plan price.",
+        "processing": "Quoted per merchant and varies by contract.",
+        "dual": "Ask Heartland whether it's offered on your account and how it's set up.",
+        "hardware": "Terms depend on product and quote.",
+        "setup": "Varies by product and quote.",
+        "support": "Support options vary. Check what your agreement includes.",
+        "funding": "Payout timing varies. Check your terms.",
+        "contract": "Contract length and early-termination terms vary. Read your agreement."
+      },
+      "note": "Heartland is a payment processor that also sells POS systems for restaurants and retail, with pricing generally quoted per merchant. If you're on Heartland, the useful number is your effective rate: total fees divided by total processed in a month. That's what a statement review shows you.",
+      "disclaimer": "Heartland details are a general summary of publicly available information as of December 2026. Their pricing and terms change, and vary by plan, quote, reseller and contract. Confirm current terms with Heartland directly. Heartland is a trademark of its owner; EPAY POS is not affiliated with it.",
+      "quote_heading": "Send us your Heartland statement",
+      "faqs": [
+        {
+          "q": "How much does EPAY POS cost vs Heartland?",
+          "a": "EPAY POS software plans on the pricing page run from $14.99/mo (EPAY Tap) to $99.99/mo (EPAY Profit). Processing is a flat 2.3% + 5¢ on every card, or 0% with Consumer Choice. Heartland generally quotes pricing per merchant, so compare against your own statement: send us a recent one and we'll show you both, line by line."
+        },
+        {
+          "q": "Can I switch from Heartland without downtime?",
+          "a": "Yes. We build your menu or catalog before the hardware arrives, so the system runs from the first shift. Install and staff training are included, and the switch is scheduled so there is no downtime."
+        },
+        {
+          "q": "How do I know if I'm overpaying Heartland?",
+          "a": "Work out your effective rate: the total you paid in fees divided by the total you processed that month. A headline rate hides per-item fees, monthly fees and back-page line items; the effective rate does not. We'll do this read for free from a recent statement."
+        }
+      ]
+    }
+  ]
+}

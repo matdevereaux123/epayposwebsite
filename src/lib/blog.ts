@@ -42,7 +42,8 @@ export function relatedLinks(slugs: string[]): { name: string; href: string }[] 
       if (offer) { out.push({ name: offer.badge.split(" · ")[0], href: `/offers/${offer.slug}` }); continue; }
     }
     const fixed: Record<string, string> = {
-      pricing: "Pricing", "epay-terminal": "EPAY Terminal", "epay-products-1": "EPAY hardware",
+      pricing: "Pricing", "epay-terminal": "EPAY Terminal", hardware: "EPAY hardware",
+      "epay-products-1": "EPAY hardware",
       "epay-software": "EPAY Software", "book-a-demo": "Book a demo", contact: "Contact us",
     };
     if (fixed[slug]) out.push({ name: fixed[slug], href: `/${slug}` });

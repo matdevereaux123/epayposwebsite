@@ -3,8 +3,8 @@
   "plans": [
     {
       "id": "terminal",
-      "name": "Terminal",
-      "price": 17.99,
+      "name": "EPAY Tap",
+      "price": 14.99,
       "interval": "mo",
       "best_for": "Card-present businesses that just need to take payments",
       "highlight": false,
@@ -17,51 +17,80 @@
       ]
     },
     {
-      "id": "lite",
-      "name": "EPAY Table Mobile",
-      "price": 39.99,
-      "interval": "mo",
-      "best_for": "Counter service, cafes, and small shops",
-      "highlight": false,
-      "features": [
-        "Full POS register",
-        "Catalog and inventory basics",
-        "Employee clock-in",
-        "Sales reporting",
-        "Customer-facing display support"
-      ]
-    },
-    {
-      "id": "table",
-      "name": "EPAY Table",
-      "price": 69.99,
-      "interval": "mo",
-      "best_for": "Full service restaurants and bars",
-      "highlight": true,
-      "badge": "MOST POPULAR",
-      "features": [
-        "Table and floor management",
-        "Course firing and kitchen routing",
-        "Server sections and tip handling",
-        "Split checks and seat-level ordering",
-        "Delivery app integrations",
-        "Online ordering"
-      ]
-    },
-    {
       "id": "retail",
-      "name": "Retail",
-      "price": 74.99,
+      "name": "Express / Full Retail",
+      "price": 29.99,
       "interval": "mo",
-      "best_for": "Convenience, liquor, smoke shops, and grocery",
+      "best_for": "Convenience, liquor, smoke shops, and retail stores",
       "highlight": false,
       "features": [
         "Deep inventory and SKU management",
         "Age verification and ID scanning",
         "Promotions, mix-and-match, and combos",
         "Purchase orders and vendor tracking",
-        "Multi-location reporting",
         "Scale and scanner support"
+      ]
+    },
+    {
+      "id": "table",
+      "name": "Full Service / Quick Serve Restaurant",
+      "price": 49.99,
+      "interval": "mo",
+      "best_for": "Full-service dining rooms, bars, cafes, and counter service",
+      "highlight": true,
+      "badge": "MOST POPULAR",
+      "features": [
+        "Table and floor management",
+        "Course firing and kitchen routing",
+        "Split checks and seat-level ordering",
+        "Delivery app integrations",
+        "Online ordering"
+      ]
+    },
+    {
+      "id": "salon",
+      "name": "EPAY Salon",
+      "price": 69.99,
+      "interval": "mo",
+      "best_for": "Salons, barbershops, and spas",
+      "highlight": false,
+      "features": [
+        "Front-desk POS and checkout",
+        "Service menu and add-ons",
+        "Retail product inventory",
+        "Staff reporting and permissions",
+        "Customer-facing display support"
+      ]
+    },
+    {
+      "id": "profit",
+      "name": "EPAY Profit",
+      "price": 99.99,
+      "interval": "mo",
+      "best_for": "High-volume and multi-location operations",
+      "highlight": false,
+      "features": [
+        "Full restaurant and retail POS suite",
+        "Multi-location reporting",
+        "Advanced inventory and margin controls",
+        "Employee roles and permissions",
+        "Priority 24/7 Troy, MI support"
+      ]
+    },
+    {
+      "id": "promote",
+      "name": "EPAY Promote",
+      "price": 29.99,
+      "interval": "mo",
+      "best_for": "Built-in merchant marketing tools. Waitlist only, not available yet.",
+      "highlight": false,
+      "waitlist": true,
+      "status": "Waitlist / Coming Soon",
+      "cta_label": "Join the waitlist",
+      "features": [
+        "Waitlist only",
+        "Not available yet",
+        "No Promote features are live today"
       ]
     }
   ],
@@ -142,7 +171,7 @@
     "PCI compliance assistance",
     "No long-term contract lock-in"
   ],
-  "_note_on_lite": "The plan with id 'lite' is now displayed as 'EPAY Table Mobile'. Its id stays 'lite' so nothing that references it breaks. NOTE: its best_for still reads 'Counter service, cafes, and small shops', which describes a counter plan, not a mobile/handheld one — and the name now sits oddly beside the separate 'Table' plan. Reword best_for, or rethink the pair.",
+  "_note_on_lite": "Plan ids terminal/table/retail stay so industry recommended_plan references keep working. Display names and prices are the V2 lineup. Salon pages recommend id salon.",
   "_note_on_consumer_choice": "The cash discount program is branded Consumer Choice — that is the name used in the Restaurant mega-menu offer, so the whole site now matches. `program_name` is the brand name, `short` is the plain-English version for tight spaces. Compliance note: cash discount / dual pricing carries card-brand and state disclosure requirements, so have someone check the wording of any '0%' or 'keep 100% of your fees' claim before launch.",
   "choose": {
     "_note": "The two processing options on /pricing, presented as a choice with a sign-up CTA on each. Copy comes from processing.flat_rate and processing.cash_discount — this block only adds what is specific to choosing between them.",
@@ -194,7 +223,7 @@
     },
     "secondary": {
       "label": "Price a system yourself",
-      "href": "/epay-products-1#build"
+      "href": "/hardware/#build"
     }
   },
   "subscriptions": {

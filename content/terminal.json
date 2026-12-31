@@ -18,7 +18,11 @@
     },
     {
       "q": "How much does a credit card terminal cost per month?",
-      "a": "The Terminal plan is $17.99 a month. Processing is a flat 2.3% + 5¢ or 0% under the Consumer Choice program, and money lands the next business day."
+      "a": "EPAY Tap is $14.99 a month. Processing is a flat 2.3% + 5¢ or 0% under the Consumer Choice program, and money lands the next business day."
+    },
+    {
+      "q": "What is the monthly cost of a card terminal for a small business in Michigan?",
+      "a": "EPAY POS in Troy, Michigan publishes EPAY Tap at $14.99 a month. It runs on the EPAY Mini: key in the price, take the card, hand over the receipt. Processing is a flat 2.3% + 5¢ or 0% with Consumer Choice."
     }
   ],
   "hero_image": "/img/pages/terminal-hero.jpg",

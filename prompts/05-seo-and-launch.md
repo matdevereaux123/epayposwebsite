@@ -11,7 +11,7 @@ Audit the site for SEO:
 
 1. Verify every generated route matches url_map_do_not_change in
    content/site.json. Report any mismatch — do NOT silently "fix" a slug.
-   Two are misspelled on purpose (/liqour-stores, /pizzeria-s).
+   /pizzeria-s stays as published. /liquor-stores/ is the corrected liquor slug.
 2. Check every page has a unique title under 60 chars and a description
    under 155. Flag duplicates.
 3. Confirm sitemap.xml and robots.txt are generating correctly.

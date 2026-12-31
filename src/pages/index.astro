@@ -162,8 +162,8 @@ const terminalPlan = planById(terminalCard.plan_id);
         </a>
       </div>
       <div class="actions">
-        <a class="btn btn--primary" href="/epay-products-1">Shop hardware</a>
-        <a class="btn btn--ghost" href="/epay-products-1#build">Build your system</a>
+        <a class="btn btn--primary" href="/hardware/">Shop hardware</a>
+        <a class="btn btn--ghost" href="/hardware/#build">Build your system</a>
       </div>
     </div>
   </section>
@@ -175,14 +175,14 @@ const terminalPlan = planById(terminalCard.plan_id);
       <p class="mono-label">Two ways to pay for processing</p>
       <h2>{headings.home.paths}</h2>
       <div class="grid grid--2">
-        <a class="card card--link reveal path" href="/pricing"
+        <a class="card card--link reveal path" href="/pricing/"
            aria-label={`${pricing.processing.flat_rate.label} — see full pricing`}>
           <p class="rate path__figure">{pricing.processing.flat_rate.display}</p>
           <h3>{pricing.processing.flat_rate.label}</h3>
           <p>{pricing.processing.flat_rate.body}</p>
           <span class="card__go" aria-hidden="true">→</span>
         </a>
-        <a class="card card--link reveal path path--accent" href="/pricing"
+        <a class="card card--link reveal path path--accent" href="/pricing/"
            aria-label={`${pricing.processing.cash_discount.label} — see full pricing`}>
           <p class="rate path__figure">{pricing.processing.cash_discount.display}</p>
           <h3>{pricing.processing.cash_discount.label}</h3>
@@ -203,7 +203,7 @@ const terminalPlan = planById(terminalCard.plan_id);
         <h2>{headings.home.statement}</h2>
         <p class="lede">{(site as any).home_statement.body}</p>
         <div class="actions">
-          <a class="btn btn--primary" href="/contact">Upload a statement</a>
+          <a class="btn btn--primary" href="/contact/">Upload a statement</a>
         </div>
       </div>
       <StatementAnalyzer />
