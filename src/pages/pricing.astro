@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import BatchLine from "../components/BatchLine.astro";
-import { pricing, faqs, money, site, startingPrice, headings, slash } from "../lib/content";
+import { pricing, faqs, money, site, startingPrice, headings, slash, softwarePromo } from "../lib/content";
 
 const choose = (pricing as any).choose;
 const custom = (pricing as any).custom;
@@ -33,7 +33,7 @@ const softwareSchema = {
     "Point-of-sale software for independent restaurants, retail stores and salons, with flat 2.3% + 5¢ or 0% Consumer Choice dual-pricing card processing.",
   url: "https://epaypos.net/pricing/",
   publisher: { "@id": "https://epaypos.net/#organization" },
-  offers: pricing.plans.map((plan: any) => ({
+  offers: [...pricing.plans.map((plan: any) => ({
     "@type": "Offer",
     name: plan.name,
     price: plan.price.toFixed(2),
@@ -48,6 +48,15 @@ const softwareSchema = {
       referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" },
     },
   })),
+  {
+    "@type": "Offer",
+    name: softwarePromo.label,
+    description: softwarePromo.notice,
+    url: `https://epaypos.net${softwarePromo.href}`,
+    validThrough: softwarePromo.valid_through,
+    availability: "https://schema.org/InStock",
+    priceCurrency: "USD",
+  }],
 };
 ---
 
@@ -100,11 +109,18 @@ const softwareSchema = {
     <div class="wrap">
       <p class="mono-label">Software plans</p>
       <h2>{headings.shared.plans}</h2>
+      <p class="promo-note">
+        <span class="mono-label">{softwarePromo.label}</span>
+        {softwarePromo.notice}
+        {" "}
+        <a href={softwarePromo.href}>See the offer</a>
+      </p>
       <div class="grid grid--3">
         {pricing.plans.map((plan: any) => (
           <article class={`card reveal plan ${plan.highlight ? "plan--hl" : ""}`}>
             {plan.highlight && <p class="mono-label">{plan.badge}</p>}
             {plan.waitlist && <p class="mono-label plan__status">{plan.status}</p>}
+            {!plan.waitlist && <p class="mono-label">{softwarePromo.label}</p>}
             <h2 class="plan__name">{plan.name}</h2>
             <p class="price">{money(plan.price)}<span class="plan__int">/{plan.interval}</span></p>
             <p class="plan__for">{plan.best_for}</p>
@@ -294,6 +310,15 @@ const softwareSchema = {
   .incl { display: grid; gap: 0.25rem; margin-top: 1.5rem; }
   @media (min-width: 700px) { .incl { grid-template-columns: 1fr 1fr; } }
   .incl li { padding-block: 0.75rem; border-top: 1px solid var(--rule); }
+
+  .promo-note {
+    margin: 1rem 0 1.5rem;
+    max-width: 68ch;
+    color: var(--text-muted);
+    font-size: var(--small);
+  }
+  .promo-note .mono-label { display: block; margin-bottom: 0.35rem; }
+  .promo-note a { color: var(--accent-deep); }
 
   .faqs { margin-top: 2rem; max-width: 760px; }
 

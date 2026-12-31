@@ -151,6 +151,9 @@
     var path = location.pathname;
     if (pages[pages.length - 1] !== path) pages.push(path);
     data.session_pages = pages.slice(-PAGE_CAP);
+    if (path.indexOf("/offers/half-off-software") === 0) {
+      data.offer_source = "/offers/half-off-software/";
+    }
     write(data);
     return data;
   }
@@ -178,6 +181,7 @@
       visit_count: String(data.visit_count || ""),
       session_pages: (data.session_pages || []).join(" > "),
       submit_page: location.pathname,
+      offer_source: data.offer_source || "",
     };
   }
 
@@ -211,6 +215,7 @@
       "Visits: " + (snap.visit_count || "1"),
       snap.ft_time ? "First visit: " + snap.ft_time.slice(0, 10) : "",
       snap.session_pages ? "Pages: " + snap.session_pages : "",
+      snap.offer_source ? "Offer: " + snap.offer_source : "",
     ].filter(Boolean);
     var text = parts.join(" · ");
     return text.length > 900 ? text.slice(0, 897) + "..." : text;
@@ -229,6 +234,7 @@
       ["Visits", snap.visit_count],
       ["Pages viewed", snap.session_pages],
       ["Submit page", snap.submit_page],
+      ["Offer source", snap.offer_source],
     ];
   }
 

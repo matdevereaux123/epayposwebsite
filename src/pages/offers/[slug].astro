@@ -41,11 +41,28 @@ const schema = [
     areaServed: lb.area_served,
   }),
   faqSchema(offer.faqs),
+  offer.offer_schema
+    ? {
+        "@context": "https://schema.org",
+        "@type": "Offer",
+        name: offer.heading,
+        description: offer.meta_description ?? offer.lede,
+        url: canonical,
+        validThrough: (offersData as any).promo?.valid_through,
+        availability: "https://schema.org/InStock",
+        priceCurrency: "USD",
+        seller: { "@id": "https://epaypos.net/#organization" },
+      }
+    : null,
 ].filter(Boolean);
+const actions = offer.actions ?? [
+  { label: offer.cta, href: "#claim", style: "primary" },
+  { label: "Talk to someone", href: "/contact/", style: "ghost" },
+];
 ---
 
 <Base
-  title={`${offer.eyebrow} | ${site.brand.name}`}
+  title={offer.meta_title ?? `${offer.eyebrow} | ${site.brand.name}`}
   description={offer.meta_description ?? offer.lede}
   schema={schema}
 >
@@ -58,8 +75,9 @@ const schema = [
         <h1>{offer.heading}</h1>
         <p class="lede">{offer.lede}</p>
         <div class="actions">
-          <a class="btn btn--primary" href="#claim">{offer.cta}</a>
-          <a class="btn btn--ghost" href="/contact/">Talk to someone</a>
+          {actions.map((action: any) => (
+            <a class={`btn ${action.style === "primary" ? "btn--primary" : "btn--ghost"}`} href={action.href}>{action.label}</a>
+          ))}
         </div>
         <ul class="offer__checks">
           {offer.checks.map((c: string) => <li>{c}</li>)}
@@ -69,7 +87,13 @@ const schema = [
       <aside class="offer__snapshot">
         <p class="mono-label">{offer.snapshot.title}</p>
         <dl class="snap">
-          {offer.snapshot.rows.map((row: any) => (
+          {(offer.show_plans
+            ? pricing.plans.filter((plan: any) => !plan.waitlist).map((plan: any) => ({
+                label: plan.name,
+                value: `${money(plan.price)}/${plan.interval}`,
+              }))
+            : offer.snapshot.rows
+          ).map((row: any) => (
             <div class="snap__row">
               <dt>{row.label}</dt>
               <dd class="figure">{row.value}</dd>

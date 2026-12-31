@@ -23,6 +23,7 @@ import {
   fill,
   capabilitiesFor,
   integrationsFor,
+  softwarePromo,
 } from "../lib/content";
 
 export function getStaticPaths() {
@@ -260,6 +261,14 @@ const setupHeading = isIndustry
           <p class="rate">
             {pricing.processing.flat_rate.display} processing · or {pricing.processing.cash_discount.display} with cash discount
           </p>
+          {industry.on_home && (
+            <p class="promo-note">
+              <span class="mono-label">{softwarePromo.label}</span>
+              {softwarePromo.notice}
+              {" "}
+              <a href={softwarePromo.href}>See the offer</a>
+            </p>
+          )}
           <div class="actions">
             <a class="btn btn--primary" href="/pricing/">Full pricing</a>
           </div>
@@ -437,6 +446,15 @@ const setupHeading = isIndustry
 </Base>
 
 <style>
+  .promo-note {
+    margin: 0.85rem 0 0;
+    max-width: 42ch;
+    color: var(--text-muted);
+    font-size: var(--small);
+  }
+  .promo-note .mono-label { display: block; margin-bottom: 0.35rem; }
+  .promo-note a { color: var(--accent-deep); }
+
   .hero { padding-block: clamp(4rem, 10vw, 8rem) clamp(2.5rem, 5vw, 4rem); }
   .hero h1 { max-width: 20ch; }
 
